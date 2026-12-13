@@ -1,5 +1,6 @@
 from pathlib import Path
 import gzip, re, shutil, sys
+from once_preview import once_preview
 base=Path(__file__).resolve().parent
 out=Path(sys.argv[1]).resolve()
 key=(base/'public-key.txt').read_text().strip()
@@ -229,7 +230,7 @@ window.OneStrideConnectedBridge={
 """
 once('strideInstallStockCoach();strideInstallExerciseGallery();strideBindWakeEvents();',a+'strideInstallStockCoach();strideInstallExerciseGallery();strideBindWakeEvents();')
 once('</head>','<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="onestride-auth-public" content="'+key+'"><style>.stride-home-brand b{font-size:clamp(24px,7.3vw,40px)!important;letter-spacing:-.05em}#createprofile{box-sizing:border-box;width:100%;max-inline-size:100%;padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}#createprofile label:has(>input[type=date]){display:block;width:100%;min-width:0}.onestride-birth-control{box-sizing:border-box;display:flex;align-items:center;width:100%;min-width:0;max-width:100%;min-height:44px;overflow:hidden;isolation:isolate;border:1px solid color-mix(in srgb,currentColor 17%,transparent);border-radius:24px;background:color-mix(in srgb,currentColor 7%,transparent);padding:0 12px;margin:6px 0 0}body .onestride-birth-control>input[type=date]{box-sizing:border-box!important;display:inline-flex!important;flex:1 1 0%!important;width:100%!important;min-width:0!important;max-width:100%!important;min-height:42px;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;outline:none!important}.onestride-birth-control>input[type=date]::-webkit-date-and-time-value{min-width:0;text-align:left}.onestride-birth-control:focus-within{border-color:var(--accent,#79BBA4)}#onestride-account:focus,#onestride-account-title:focus,#onestride-email-return:focus,#onestride-email-return-heading:focus{outline:none!important}#onestride-email-return>small{color:var(--accent,#79BBA4);font-weight:800}#onestride-account button:focus-visible{outline:2px solid var(--accent,#79BBA4);outline-offset:3px}</style><script src="./onestride-journal-swipe.js?v=1"></script><script src="./account-ui.js?v=20261213-7" defer></script><script type="module" src="./connected-entry.bundle.mjs"></script></head>')
-(out/'index.html').write_text(h)
+(out/'index.html').write_text(once_preview(h))
 h=(out/'index.html').read_text()
 assert h.count("const strideStorageKey='stride-officiel-web-v1';")==1
 h=h.replace("const strideStorageKey='stride-officiel-web-v1';","const strideStorageKey=window.OneStridePilotEnabled&&!window.OneStrideAssociationRequired?'onestride-officiel-pilote-v1':'stride-officiel-web-v1';")
@@ -255,7 +256,7 @@ if(window.OneStridePilotEnabled) import('./connected-entry.bundle.mjs?v=20261213
 h=h.replace("OneStrideAccount.show('create'):newProfile()", "OneStrideAccount.show('create'):window.OneStridePilotEnabled?alert('Connexion en cours de chargement. Réessaie dans un instant.'):newProfile()")
 (out/'index.html').write_text(h)
 w=(out/'sw.js').read_text()
-w=w.replace("-catalogue-5-accueil-1';","-catalogue-5-accueil-1-officiel-compte-v10';",1)
+w=w.replace("-catalogue-5-accueil-1';","-catalogue-5-accueil-1-officiel-compte-v11';",1)
 w=w.replace("'./index.html',","'./index.html','./onestride-journal-swipe.js?v=1','./account-ui.js?v=20261213-7','./connected-entry.bundle.mjs?v=20261213-11',",1)
 (out/'sw.js').write_text(w)
 
