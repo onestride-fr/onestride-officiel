@@ -1,9 +1,9 @@
 from pathlib import Path
-src=Path(__file__).with_suffix('.js').read_text()
+src=Path(__file__).with_name('recipient_picker.js').read_text()+'\n'+Path(__file__).with_suffix('.js').read_text()
 css="""<style>
 .stride-shared-card{margin:.75rem 0}.stride-shared-card small{color:var(--accent)}
 [data-share-results] button{display:block;width:100%;margin:.3rem 0}
-</style>"""
+.stride-once-actions .stride-share-mode{white-space:normal!important;text-wrap:balance;min-height:64px}.stride-share-mode b,.stride-share-mode small{display:block}.stride-share-mode small{opacity:.85;font-size:.81em;margin-top:3px}</style>"""
 def official_sharing(html):
     def edit(a,b):
         nonlocal html
@@ -25,7 +25,7 @@ let name=field.value.trim();""")
     edit("function strideSaveOnce(){","function strideSaveOnce(share=false){")
     edit("d.strideOnce=q;dlg.remove();save();show('home');","d.strideOnce=q;dlg.remove();save();show('home');if(share)strideSharedOffer();")
     edit("btn('Préparer cette séance','strideSaveOnce()',true)+btn('Retour aux objectifs'",
-         "btn('Préparer cette séance','strideSaveOnce()',true)+(strideShareAccount()?btn('Préparer et partager','strideSaveOnce(true)'):'')+btn('Retour aux objectifs'")
+         "stridePrepareChoices(!!strideShareAccount())+btn('Retour aux objectifs'")
     edit("function strideOncePrescription(mins,q,preview=false){\n const previous=d.level",
          "function strideOncePrescription(mins,q,preview=false){\n if(q.shareSnapshot)return strideRouteOrdered(strideShareFrozenSpec(q.shareSnapshot,{original:q}),strideRouteOnceKey(q,Number(q.duration)||mins),'preserve');\n const previous=d.level")
     edit("d.active={once:{focus:q.focus,easy:q.easy", "d.active={...(q.shareSnapshot?{isSharedWorkout:true,sharedPeer:(q.shareRecipients||[]).join(', ')}:{}),once:{focus:q.focus,easy:q.easy")
@@ -45,7 +45,7 @@ if(a.once){const q=d.strideOnce||a.once;""")
     edit("function journeyMarkup(p,a,h){let html=routeHeader('Mon parcours',a?'Ta séance en cours':p?'Tes étapes, semaine après semaine':'Ton évolution');",
          "function journeyMarkup(p,a,h){let html=routeHeader('Mon parcours',a?'Ta séance en cours':p?'Tes étapes, semaine après semaine':'Ton évolution')+(!a?strideShareHome():'');")
     marker="""btn('Fermer','this.closest("dialog").close()');\n dlg.addEventListener('close',()=>dlg.remove(),{once:true});document.body.appendChild(dlg);dlg.showModal();\n}\nfunction journeyMarkup"""
-    edit(marker,"""(strideShareAccount()?btn('Partager avec un utilisateur','this.closest("dialog").remove();strideSharedOffer()'):'')+"""+marker)
+    edit(marker,"""(strideShareAccount()?btn('Inviter des utilisateurs OneStride','this.closest("dialog").remove();strideSharedOffer()'):'')+"""+marker)
     edit("strideInstallStockCoach();strideInstallExerciseGallery();strideBindWakeEvents();", """const strideRenderBeforeSharing=render;render=function(){strideRenderBeforeSharing();strideShareAfterRender();};
 strideInstallStockCoach();strideInstallExerciseGallery();strideBindWakeEvents();""")
     edit('</head>',css+'</head>')

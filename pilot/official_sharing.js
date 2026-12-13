@@ -154,41 +154,30 @@ function strideSharedOffer(){
   focus:q.focus,minutes:Math.round(spec.duration),
   steps:spec.plan.map(k=>{const z=spec.details[k];return {k,sets:z.sets,rest:z.rest,reps:String(z.reps||''),minutes:Number(z.minutes.toFixed(3)),...(strideTimedSeries(k)?{holdSeconds:strideHoldSeconds(z)}:{})};})
  };
- const dlg=strideSharedDialog('strideSharingOffer','Partager avec un utilisateur','<label>Rechercher un identifiant<input id="strideShareNeedle" type="search" maxlength="40" placeholder="Ex. Claire" autocomplete="off"></label><p data-share-status role="status">Tape le début de son identifiant.</p><div data-share-results></div>'+btn('Fermer','this.closest("dialog").remove()'));
- const input=dlg.querySelector('input'),status=dlg.querySelector('[role=status]'),results=dlg.querySelector('[data-share-results]');
+ const dlg=strideSharedDialog('strideSharingOffer','Inviter des utilisateurs OneStride',
+  '<p>Choisis une ou plusieurs personnes : chacune recevra la même séance.</p>'+strideRecipientPickerMarkup('strideShareNeedle'));
  const current=()=>dlg.isConnected&&profiles.current===id&&d.strideOnce===q&&!d.active;
- let timer;
- input.addEventListener('input',()=>{
-  clearTimeout(timer);const t=input.value.trim();results.replaceChildren();
-  if(t.length<2){status.textContent='Tape au moins deux caractères.';return;}
-  timer=setTimeout(async()=>{
-   if(!current())return;status.textContent='Recherche…';
+ strideRecipientPicker(dlg,{inputId:'strideShareNeedle',current,lookup:t=>strideShareRpc('onestride_find_identifiants',{t}),async sendBatch(batch){
+  if(!current())return [];
+  q.shareKey??=crypto.randomUUID();
+  save();
+  const result=[];
+  // Each invitation is independent and idempotent on this session + identity.
+  for(const hit of batch){
+   if(!current())break;
    try{
-    const hits=await strideShareRpc('onestride_find_identifiants',{t});
-    if(!current()||input.value.trim()!==t)return;
-    status.textContent=hits.length?'Choisis la bonne personne.':'Aucun identifiant ne commence par ce texte.';
-    for(const hit of hits){
-     const b=document.createElement('button');b.type='button';b.textContent=hit.handle;
-     b.onclick=async()=>{
-      if(!current()||b.disabled)return;
-      if(!confirm('Partager cette séance avec '+hit.handle+' ?'))return;
-      b.disabled=true;input.disabled=true;
-      for(const peer of results.querySelectorAll('button'))peer.disabled=true;
-      status.textContent='Envoi de l’invitation…';
-      try{
-       q.shareKey??=crypto.randomUUID();
-       const sent=await strideShareRpc('onestride_invite_workout',{target:hit.id,source:q.shareKey,payload:snapshot});
-       if(!sent||!current())return;
-       q.shareSnapshot=snapshot;q.shareRecipients=[...new Set([...(q.shareRecipients||[]),hit.handle])];save();
-       results.replaceChildren();status.textContent='Invitation envoyée à '+hit.handle+'. Tu peux commencer sans attendre.';
-      }catch(e){if(current()){strideShareIssue(status,e);input.disabled=false;for(const peer of results.querySelectorAll('button'))peer.disabled=false;}}
-     };
-     results.append(b);
+    const sent=await strideShareRpc('onestride_invite_workout',{target:hit.id,source:q.shareKey,payload:snapshot});
+    if(!sent)throw Error('Envoi non confirmé.');
+    if(current()){
+     q.shareSnapshot=snapshot;q.shareRecipients=[...new Set([...(q.shareRecipients||[]),hit.handle])];save();
     }
-   }catch(e){if(current()&&input.value.trim()===t)strideShareIssue(status,e);}
-  },350);
- });
- dlg.addEventListener('close',()=>{clearTimeout(timer);dlg.remove();},{once:true});
+    result.push({id:hit.id,ok:true});
+   }catch(e){result.push({id:hit.id,ok:false,error:e?.message});}
+  }
+  if(current()&&result.some(x=>x.ok))render();
+  return result;
+ }});
+
 }
 function strideShareAfterRender(){
  if(!window.OneStrideAssociationRequired)return;

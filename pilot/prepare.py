@@ -276,7 +276,7 @@ if(window.OneStridePilotEnabled) import('./connected-entry.bundle.mjs?v=20261213
 h=h.replace("OneStrideAccount.show('create'):newProfile()", "OneStrideAccount.show('create'):window.OneStridePilotEnabled?alert('Connexion en cours de chargement. Réessaie dans un instant.'):newProfile()")
 (out/'index.html').write_text(route_muscle_labels(occupied_group(route_preview(official_sharing(h)))))
 w=(out/'sw.js').read_text()
-w=w.replace("-catalogue-5-accueil-1';","-catalogue-5-accueil-1-officiel-compte-v24';",1)
+w=w.replace("-catalogue-5-accueil-1';","-catalogue-5-accueil-1-officiel-compte-v25';",1)
 w=w.replace("'./index.html',","'./index.html','./onestride-journal-swipe.js?v=3','./account-ui.js?v=20261213-8','./connected-entry.bundle.mjs?v=20261213-17',",1)
 (out/'sw.js').write_text(w)
 
