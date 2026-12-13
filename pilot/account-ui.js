@@ -40,7 +40,7 @@ window.makeOneStrideAccountUI = function({begin, finish, current, configure, app
    const result=await begin({intent,localId:intent==='attach'?ov.id:null});
    if(live(pane)&&result)resultView(result);
   }));
-  if(signUpPassword&&signInPassword)button(pane.actions,intent==='recover'?'Se connecter par e-mail':'Continuer par e-mail',()=>emailForm(intent,ov,intent!=='recover'));
+  if(signUpPassword&&signInPassword)button(pane.actions,intent==='recover'?'Se connecter par e-mail':'Continuer par e-mail',()=>emailForm(intent,ov,intent!=='recover'),true);
   button(pane.actions,'Retour',remove);
  }
  function emailForm(intent,ov,signup){

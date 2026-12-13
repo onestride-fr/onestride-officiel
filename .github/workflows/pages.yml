@@ -59,10 +59,10 @@ jobs:
           python3 release/pilot/prepare.py site
           cd site
           sha256sum --check <<'PILOT_CHECKSUMS'
-          d9b4fb726a3e77eeb30ecbfaa37e749a539f94268c432ddb4d6c91fd9c197f71  account-ui.js
-          fcf2925f91e0a2ee022de83bc9d8556a6afaeb6e0ad34d8649db5ce9269ded99  connected-entry.bundle.mjs
-          093e9158ef0c84787cfd867c3c8bfda7987588759e10414f4c14f017d23dcf53  index.html
-          6dc5a31a9f996aed9ca582dd49af3a9007c82527c75f0aefe74b1be573d51e4d  sw.js
+          faa438b64a4d44b119977c5a898e8d33b922136e28ba541b1a1b2d36bbf11ecc  account-ui.js
+          81cdd9ce23c1dcb8c39dd2b07c67d693073073e9cee1422ab40256529873e670  connected-entry.bundle.mjs
+          2049952e666f461086e6ed8e3524503c76a0b497a1298e9dce459dba9756a8e8  index.html
+          200eed96702dec72eec7ca9045056fb61425a9c856ad983a1666483c4305d919  sw.js
           PILOT_CHECKSUMS
       - name: Configurer Pages
         uses: actions/configure-pages@v5
