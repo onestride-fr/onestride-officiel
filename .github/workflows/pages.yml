@@ -61,18 +61,28 @@ jobs:
           python3 release/pilot/shared_journal.py site
           gzip -dc release/pilot/session_fixes.patch.gz | patch --batch --forward -p1 --directory=site
           gzip -dc release/pilot/rest_preview.patch.gz | patch --batch --forward -p1 --directory=site
+          gzip -dc release/pilot/restore_cards.patch.gz | patch --batch --forward -p1 --directory=site
+          CARD_ART=7c7d6c8927b1a9d5de08840bef3ecc8cd08254a5
+          git -C source fetch --no-tags --depth=1 origin "$CARD_ART"
+          mkdir -p card-art/demo2
+          cp site/stride-home-card-roster.js card-art/demo2/
+          node source/ops/build-stride-home-card-art.cjs source card-art "$CARD_ART"
+          ( cd card-art && echo "b2d01fe7465a68cbaa5b9c151ab0d985ccd69e5763c07e526e9a002f3b2e41f2  home-card-art/v181/manifest.json" | sha256sum --check )
+          test "$(find card-art/home-card-art/v181 -maxdepth 1 -name '*.webp' | wc -l)" -eq 232
+          test ! -e site/home-card-art
+          mv card-art/home-card-art site/
           cd site
           sha256sum --check <<'PILOT_CHECKSUMS'
           77922a8ca08f557c5ab1979324e47f815b604fd6b30b13e287ce80b780d13d90  account-ui.js
           b22ff09e2c6799b766a359b52db3e1a4b65b12f4884c11faa48c0a8346c89a93  connected-entry.bundle.mjs
-          525c318ca45f3947ecd3980475b3ff5e76b0119a2651f4fc98e893cbb9557877  index.html
-          558104ae1cc7d63c616a9f4fe563d56659a75251a44393ddfdf4c4d680c13797  sw.js
+          a18e31a8c361967763544edabbe3efcd16f1b80a9d500cf275e8694feb662d40  index.html
+          f7b530e19e3efebade97ce2b4f58c1ef6f5f1fc935309d2a59dcfeb4a3d81dd3  sw.js
           67b1bc7904e28884d14eca7fec6587a8e115a90bf6534d42f92418a03c0a7a32  onestride-journal-swipe.js
-          d4b6832a0a29975438fc588ba6c755a98b61951e9a6658b909e111851037d69b  CHANGELOG.md
-          1b9f4d2ba590568acd72b6b613c56251387bc7467dcdb7c3eb1275c1210795e2  release-history.json
+          e4eaaf6ade1fd67d77f6e06198a3526bcdb5a6ea3f5077ad61c8d983d389f73a  CHANGELOG.md
+          9306efb7666d5799e1c416d3146cce22cd04e46bff7980954b9d6631dd11a207  release-history.json
           3b3e8b11869dd97325372b0072eb819b0040a009074701ec8521c0fec381de1f  release-history.js
-          563a0b4eec3c77bbc34ac630d4fa5214f5c6726ae01468404fd704473110084e  VERSION
-          b604745c24c1fe13d12138a9ce9b6bbe1420698eb9006ea41208b18b8dc5c0e6  BUILD_REVISION
+          fe2b7c237b5a6e42818aa3e4f7fc5820f49c32289c32c96260ef89a8c8f6d3d7  VERSION
+          10e29d5ac154783a26cd666131d1746cf9ecbd5bf0258c95392426e80b6e739b  BUILD_REVISION
           d4804151ec8ba99d8b5441b2e9d79ab38124c6947e4853c999397b853ee53756  stride-session-ui.js
           01ee74cf0c377e644d2584047bee42a96302b01038303130c06771756182b27c  stride-session-ui.css
           PILOT_CHECKSUMS
