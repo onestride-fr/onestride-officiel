@@ -46,22 +46,15 @@ function strideShareHome(){
 }
 function strideShareJournal(){
  const rows=strideSharedRows('refused');
- return rows.map(x=>'<div class="stride-shared-refusal"><button type="button" class="sessiontile compactjournal" data-stride-refused="'+esc(x.id)+'" onclick="strideSharedPreview(\''+esc(x.id)+'\')"><small>Séance ponctuelle partagée avec '+esc(x.sender)+'</small><strong>'+esc(strideOnceGoals[x.plan.focus]||'Séance')+'</strong><span>Refusée · proposée par '+esc(x.sender)+'</span></button>'+
- '<div class="stride-shared-swipe" hidden>'+btn('Accepter','strideSharedAnswer('+JSON.stringify(x.id)+',"accepted")')+
- '<button type="button" aria-label="Retirer cette invitation" onclick="strideSharedAnswer(\''+esc(x.id)+'\',\'removed\')">🗑</button></div></div>').join('');
+ return rows.map(x=>'<button type="button" class="sessiontile compactjournal" data-stride-refused="'+esc(x.id)+'" onclick="strideSharedPreview(\''+esc(x.id)+'\')"><span class="sessionicon status-cancelled">×</span><span class="sessioninfo"><strong>Séance ponctuelle partagée</strong><span class="journalstatus cancelled">Refusée</span><small>Par '+esc(x.sender)+'</small></span><span class="sessionchevron">›</span></button>').join('');
 }
 function strideShareSwipes(){
  for(const tile of app.querySelectorAll('[data-stride-refused]')){
-  let point=null,skip=false;
-  tile.addEventListener('pointerdown',e=>{point={x:e.clientX,y:e.clientY};skip=false;});
-  tile.addEventListener('pointercancel',()=>{point=null;});
-  tile.addEventListener('pointerup',e=>{
-   if(point&&point.x-e.clientX>35&&Math.abs(point.y-e.clientY)<25){
-    tile.nextElementSibling.hidden=false;skip=true;
-   }
-   point=null;
-  });
-  tile.addEventListener('click',e=>{if(skip){e.preventDefault();e.stopImmediatePropagation();skip=false;}},true);
+  const id=tile.dataset.strideRefused;
+  window.strideBindJournalRow?.(tile,[
+   {icon:'accept',label:'Accepter',act:()=>strideSharedAnswer(id,'accepted')},
+   {icon:'trash',label:'Supprimer cette invitation refusée',act:()=>strideSharedAnswer(id,'removed')}
+  ]);
  }
 }
 function strideSharedDialog(id,heading,body){
@@ -73,14 +66,16 @@ function strideSharedDialog(id,heading,body){
 }
 function strideSharedPreview(id){
  const x=strideSharedEntry(id);if(!x)return;
- const items=x.plan.steps.map(z=>{
-  if(!Object.hasOwn(E,z.k))return '';
-  const label=isTimed(z.k)?journalDuration(z.minutes*60):z.sets+' série'+(z.sets>1?'s':'')+(strideTimedSeries(z.k)?' × '+strideHoldSeconds(z)+' s':z.reps?' × '+(z.reps.endsWith(' par côté')?z.reps.replace(' par côté',' rép. par côté'):z.reps+' rép.'):'');
-  return stridePreviewExercise(z.k,label);
- }).join('');
+ const details=Object.fromEntries(x.plan.steps.filter(z=>Object.hasOwn(E,z.k)).map(z=>[z.k,z]));
+ const key=strideRouteSharedKey(id,x.plan.minutes),editable=x.state==='accepted'&&!d.active&&Object.keys(details).filter(k=>!strideRouteFixed(k)).length>1;
+ const preview=strideRouteOrdered({valid:true,plan:Object.keys(details),details},key,false);
+ const items=strideRouteList(strideRouteRows(preview,editable),editable);
+
  const js=JSON.stringify(id);
  const actions=x.state==='refused'?btn('Accepter','strideSharedAnswer('+js+',"accepted")',true)+btn('Retirer du Journal','strideSharedAnswer('+js+',"removed")'):(!d.active?btn('Commencer la séance partagée','strideSharedBegin('+js+')',true):'');
- return strideSharedDialog('strideSharingPreview','Séance ponctuelle partagée','<p>Proposée par '+esc(x.sender)+' · ≈ '+x.plan.minutes+' min</p>'+items+actions+btn('Fermer','this.closest("dialog").remove()'));
+ const dlg=strideSharedDialog('strideSharingPreview','Séance ponctuelle partagée','<p>Proposée par '+esc(x.sender)+' · ≈ '+x.plan.minutes+' min</p>'+items+actions+btn('Fermer','this.closest("dialog").remove()'));
+ if(editable)strideRouteBindEditor(dlg,preview,key);
+ return dlg;
 }
 function strideSharedPrompt(){
  if(!strideShareAccount()||d.active||!['home','journey','history'].includes(page)||document.querySelector('dialog[open]'))return;
@@ -140,7 +135,7 @@ function strideShareFrozenSpec(snapshot,opts={}){
 }
 function strideSharedBegin(id){
  const row=strideSharedEntry(id);if(!row||row.state!=='accepted'||d.active||!strideSharedRows('accepted').includes(row))return;
- const x=strideShareFrozenSpec(row.plan,{receiver:true});
+ const x=strideRouteOrdered(strideShareFrozenSpec(row.plan,{receiver:true}),strideRouteSharedKey(id,row.plan.minutes),false);
  if(!x.valid){alert(x.warnings[0]);return;}
  if(!confirmInitialCoachScreen())return;
  document.getElementById('strideSharingPreview')?.remove();

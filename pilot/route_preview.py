@@ -3,9 +3,12 @@ JS = Path(__file__).with_suffix('.js').read_text()
 CSS = """<style>
 .stride-route-preview-row{display:flex;align-items:center;gap:.45rem;margin-block:.3rem}
 .stride-route-preview-row>.journey-step{flex:1;min-width:0;margin:0}
-.stride-route-reorder{display:flex;gap:.2rem;flex-shrink:0}
-.stride-route-reorder button{width:44px;min-height:44px;padding:0}
-.stride-route-reorder button:disabled{opacity:.35}
+:is(#strideUpcomingSession,#strideSharingPreview,#strideSharePreview) .stride-route-handle,:is(#strideUpcomingSession,#strideSharingPreview,#strideSharePreview) .stride-route-handle *{touch-action:none!important}
+.stride-route-handle{user-select:none;flex:0 0 44px;width:44px;min-height:44px;padding:0;cursor:grab}
+.stride-route-handle svg{pointer-events:none;display:block;width:21px;height:21px;margin:auto}
+.stride-route-preview-row.stride-route-dragging{position:relative;z-index:3;opacity:.92;pointer-events:none;filter:drop-shadow(0 5px 8px #0006)}
+.stride-route-dragging .stride-route-handle{pointer-events:auto;cursor:grabbing}
+.stride-route-drop{outline:2px solid var(--accent);outline-offset:-2px;border-radius:12px}
 [data-stride-route-status]:empty{display:none}
 </style>"""
 def route_preview(h,demo=False):
@@ -26,17 +29,17 @@ def route_preview(h,demo=False):
         j=fn.index(" }).join(''):'';",i)+len(" }).join(''):'';")
         return fn[:i]+' const entries=strideRouteRows(spec,'+editFlag+');'+fn[j:]
     a=change(a," const selector=document.createElement('template');selector.innerHTML=routeDuration();\n const target=Number(selector.content.querySelector('select')?.value)||strideDefaultDuration();"," const target=strideRouteTarget();")
-    a=change(a,'const spec=strideAtHome()||strideJunior()?strideHomePreview(current,i,target):coachPrescription(target,p);','const key=strideRouteProgramKey(p,target);\n const original=strideAtHome()||strideJunior()?strideHomePreview(current,i,target):coachPrescription(target,p);\n const spec=strideRouteOrdered(original,key,strideRouteFull(original));\n const editable=!future&&!Object.keys(spec.videoMeta||{}).length;')
+    a=change(a,'const spec=strideAtHome()||strideJunior()?strideHomePreview(current,i,target):coachPrescription(target,p);','const key=strideRouteProgramKey(p,target);\n const original=strideAtHome()||strideJunior()?strideHomePreview(current,i,target):coachPrescription(target,p);\n const spec=strideRouteOrdered(original,key,strideRouteFull(original));\n const editable=spec.plan?.filter(k=>!strideRouteFixed(k)).length>1;')
     a=replace_entries(a,'editable')
     a=change(a,"</p>'+entries:","</p>'+strideRouteList(entries,editable):")
     a=change(a,'document.body.appendChild(dlg);dlg.showModal();','document.body.appendChild(dlg);if(editable)strideRouteBindEditor(dlg,spec,key);dlg.showModal();')
     b=replace_entries(b,'editable')
     if demo:
         b=change(b,'const target=q.sharedPlan?.target||strideDemoOnceTarget(q);','const target=q.sharedPlan?.target||strideRouteTarget();\n const key=strideRouteOnceKey(q,target);')
-        b=change(b,'const spec=q.sharedPlan?strideDemoSenderSpec(q):strideOncePrescription(target,q,true);','const spec=q.sharedPlan?strideDemoSenderSpec(q):strideOncePrescription(target,q,true);\n const editable=!q.sharedPlan&&!Object.keys(spec.videoMeta||{}).length;')
+        b=change(b,'const spec=q.sharedPlan?strideDemoSenderSpec(q):strideOncePrescription(target,q,true);','const spec=q.sharedPlan?strideDemoSenderSpec(q):strideOncePrescription(target,q,true);\n const editable=spec.plan?.filter(k=>!strideRouteFixed(k)).length>1;')
     else:
         b=change(b," const selector=document.createElement('template');selector.innerHTML=routeDuration();\n const target=Number(selector.content.querySelector('select')?.value)||strideDefaultDuration();"," const target=(q.shareSnapshot?Number(q.duration):0)||strideRouteTarget();\n const key=strideRouteOnceKey(q,target);")
-        b=change(b,'const spec=strideOncePrescription(target,q,true);','const spec=strideOncePrescription(target,q,true);\n const editable=!q.shareSnapshot&&!Object.keys(spec.videoMeta||{}).length;')
+        b=change(b,'const spec=strideOncePrescription(target,q,true);','const spec=strideOncePrescription(target,q,true);\n const editable=spec.plan?.filter(k=>!strideRouteFixed(k)).length>1;')
     b=change(b,"</p>'+entries:","</p>'+strideRouteList(entries,editable):")
     b=change(b,'document.body.appendChild(dlg);dlg.showModal();','document.body.appendChild(dlg);if(editable)strideRouteBindEditor(dlg,spec,key);dlg.showModal();')
     h=h[:start]+a+b+h[end:]

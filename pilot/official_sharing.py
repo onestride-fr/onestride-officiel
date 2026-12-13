@@ -2,9 +2,6 @@ from pathlib import Path
 src=Path(__file__).with_suffix('.js').read_text()
 css="""<style>
 .stride-shared-card{margin:.75rem 0}.stride-shared-card small{color:var(--accent)}
-.stride-shared-swipe{display:flex;gap:.45rem;justify-content:flex-end;padding:.4rem 0}
-.stride-shared-swipe[hidden]{display:none}
-[data-stride-refused]{touch-action:pan-y}
 [data-share-results] button{display:block;width:100%;margin:.3rem 0}
 </style>"""
 def official_sharing(html):
@@ -30,7 +27,7 @@ let name=field.value.trim();""")
     edit("btn('Préparer cette séance','strideSaveOnce()',true)+btn('Retour aux objectifs'",
          "btn('Préparer cette séance','strideSaveOnce()',true)+(strideShareAccount()?btn('Préparer et partager','strideSaveOnce(true)'):'')+btn('Retour aux objectifs'")
     edit("function strideOncePrescription(mins,q,preview=false){\n const previous=d.level",
-         "function strideOncePrescription(mins,q,preview=false){\n if(q.shareSnapshot)return strideShareFrozenSpec(q.shareSnapshot,{original:q});\n const previous=d.level")
+         "function strideOncePrescription(mins,q,preview=false){\n if(q.shareSnapshot)return strideRouteOrdered(strideShareFrozenSpec(q.shareSnapshot,{original:q}),strideRouteOnceKey(q,Number(q.duration)||mins),false);\n const previous=d.level")
     edit("d.active={once:{focus:q.focus,easy:q.easy", "d.active={...(q.shareSnapshot?{isSharedWorkout:true,sharedPeer:(q.shareRecipients||[]).join(', ')}:{}),once:{focus:q.focus,easy:q.easy")
     edit("if(a.once){const q=d.strideOnce||a.once;", """if(a.sharedInviteId){
  d.strideSharedConsumed=[...new Set([...(d.strideSharedConsumed||[]),a.sharedInviteId])];
