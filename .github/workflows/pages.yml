@@ -71,6 +71,11 @@ jobs:
         uses: actions/upload-pages-artifact@v4
         with:
           path: site
+          name: pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Laisser GitHub indexer la publication
+        run: sleep 15
       - name: Publier
         id: deploy
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: pages-${{ github.run_id }}-${{ github.run_attempt }}
