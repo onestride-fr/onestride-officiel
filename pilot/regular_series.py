@@ -19,7 +19,8 @@ def regular_series(html):
          """ // A regular workout prioritizes three sets on its main work over adding more exercises.
  const main=rows.filter(x=>!x.optional);
  if(preferThree)for(const row of main){if(main.filter(x=>x.n>0).length>=maxExercises)break;if(row.desired>=3&&fits(row,3))assign(row,3)}
- for(const row of main){if(main.filter(x=>x.n>0).length>=maxExercises)break;if(row.n)continue;const n=Math.min(2,row.desired);if(fits(row,n))assign(row,n)}""")
+ const threeAllocated=preferThree&&main.some(x=>x.n>=3);
+ for(const row of main){if(main.filter(x=>x.n>0).length>=maxExercises)break;if(row.n||(threeAllocated&&row.desired>=3))continue;const n=Math.min(2,row.desired);if(fits(row,n))assign(row,n)}""")
     edit("""  const pattern=movementPatterns[row.k];if(usedPatterns.has(pattern)||row.desired<2||!fits(row,2))continue;
   assign(row,2);usedPatterns.add(pattern);extraCount++;""",
          """  const pattern=movementPatterns[row.k],n=preferThree?Math.min(row.desired,3):2;
