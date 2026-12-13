@@ -127,7 +127,10 @@ window.makeOneStrideAccountUI = function({begin, finish, current, configure, app
   }else if(r.action==='offer-restore'){
    const pane=panel('Profil sauvegardé','Retrouve '+r.backup.profile.name+' et sa progression sur cet appareil.');
    const restore=button(pane.actions,r.localId?'Reconnecter ce profil':'Récupérer ce profil',()=>{},true);
-   restore.addEventListener('click',handle(pane,restore,async()=>{await applyRestore(r);if(live(pane))remove()}));
+   restore.addEventListener('click',handle(pane,restore,async()=>{
+    try{await applyRestore(r);if(live(pane))remove()}
+    catch(e){if(live(pane))pane.state.textContent=e.message||'La reconnexion a échoué. Tes profils restent sur cet appareil.'}
+   }));
    button(pane.actions,'Retour',remove);
   }else if(r.action==='offer-initial-backup'){
    const pane=panel('Activer la sauvegarde de ce profil',detail);

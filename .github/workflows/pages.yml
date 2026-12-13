@@ -59,10 +59,10 @@ jobs:
           python3 release/pilot/prepare.py site
           cd site
           sha256sum --check <<'PILOT_CHECKSUMS'
-          faa438b64a4d44b119977c5a898e8d33b922136e28ba541b1a1b2d36bbf11ecc  account-ui.js
-          d857c2c64afb98087c5929cd79f9971ef52b4e5f785a1649f9610cf26aed85d8  connected-entry.bundle.mjs
-          6aae89531d6e0e6b5c45ebc87fa6b01ad230b00a530e8ba80e7c82c43407abe6  index.html
-          0f5170f0d0fb6a493d2d9fd6f730a3f4468b61a796f09f0cd6a3b60c9e5ab152  sw.js
+          77922a8ca08f557c5ab1979324e47f815b604fd6b30b13e287ce80b780d13d90  account-ui.js
+          357c9fd456b7c43c474441f4d1a5288ffde33a706b87452aac716bd10249d755  connected-entry.bundle.mjs
+          2b763602d3a05d38a41ebd0b6c33217afdfc13647a371d6cb7adad6f9d6e8382  index.html
+          82473b9be098709175ad06dc5241440128b0f48951a1f0bc4049ea1367eb4fed  sw.js
           c55ad182782039631552eae22f9aef2f73eb86e3c9273b46e76e611d751ce699  onestride-journal-swipe.js
           PILOT_CHECKSUMS
       - name: Configurer Pages
