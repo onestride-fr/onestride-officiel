@@ -1,3 +1,17 @@
+def once_preview_home(h):
+    before = ("a?'show(&quot;journey&quot;)':once.done?'show(&quot;history&quot;)':'strideOnceDialog()'")
+    after = before.replace("strideOnceDialog()", "stridePreviewPreparedOnce()")
+    assert h.count(before) == 1
+    h = h.replace(before, after)
+    before = "esc(once.done?once.status:'Hors programme')"
+    assert h.count(before) == 1
+    h = h.replace(before, "esc(once.done?once.status:a?'Hors programme':'Hors programme · Voir les exercices')")
+    before = 'aria-label="Retour au parcours" onclick="this.closest('
+    start = h.index('function stridePreviewPreparedOnce(){')
+    end = h.index('function journeyMarkup(', start)
+    assert h[start:end].count(before) == 1
+    return h[:start] + h[start:end].replace(before, 'aria-label="Fermer l’aperçu" onclick="this.closest(') + h[end:]
+
 def once_preview(h):
     def patch(a,b):
         nonlocal h
@@ -31,7 +45,7 @@ function journeyMarkup(p,a,h){""")
 if(a&&p)return html+'<section class="journey-summary">""")
     patch('let selected=Number(d.lastDuration)||strideDefaultDuration();',
           'let selected=Number(d.strideOnce&&!d.strideOnce.done?d.strideOnce.duration:d.lastDuration)||strideDefaultDuration();')
-    return h
+    return once_preview_home(h)
 
 if __name__=='__main__':
     import sys
