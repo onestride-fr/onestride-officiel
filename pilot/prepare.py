@@ -6,6 +6,8 @@ from once_level import once_level
 from finish_bonus import finish_bonus
 from official_sharing import official_sharing
 from route_preview import route_preview
+from occupied_group import occupied_group
+from route_muscle_labels import route_muscle_labels
 base=Path(__file__).resolve().parent
 out=Path(sys.argv[1]).resolve()
 key=(base/'public-key.txt').read_text().strip()
@@ -267,15 +269,15 @@ try{
 assert h.count('<meta name="robots" content="noindex">')==1
 h=h.replace('<meta name="robots" content="noindex">',inline)
 h=h.replace('<script type="module" src="./connected-entry.bundle.mjs"></script>',"""<script type="module">
-if(window.OneStridePilotEnabled) import('./connected-entry.bundle.mjs?v=20261213-16').catch(()=>{
+if(window.OneStridePilotEnabled) import('./connected-entry.bundle.mjs?v=20261213-17').catch(()=>{
  const p=document.createElement('p');p.setAttribute('role','alert');p.textContent='Connexion temporairement indisponible. Réessaie sans effacer tes données.';document.getElementById('app')?.prepend(p);
 });
 </script>""")
 h=h.replace("OneStrideAccount.show('create'):newProfile()", "OneStrideAccount.show('create'):window.OneStridePilotEnabled?alert('Connexion en cours de chargement. Réessaie dans un instant.'):newProfile()")
-(out/'index.html').write_text(route_preview(official_sharing(h)))
+(out/'index.html').write_text(route_muscle_labels(occupied_group(route_preview(official_sharing(h)))))
 w=(out/'sw.js').read_text()
-w=w.replace("-catalogue-5-accueil-1';","-catalogue-5-accueil-1-officiel-compte-v22';",1)
-w=w.replace("'./index.html',","'./index.html','./onestride-journal-swipe.js?v=3','./account-ui.js?v=20261213-8','./connected-entry.bundle.mjs?v=20261213-16',",1)
+w=w.replace("-catalogue-5-accueil-1';","-catalogue-5-accueil-1-officiel-compte-v24';",1)
+w=w.replace("'./index.html',","'./index.html','./onestride-journal-swipe.js?v=3','./account-ui.js?v=20261213-8','./connected-entry.bundle.mjs?v=20261213-17',",1)
 (out/'sw.js').write_text(w)
 
 (out/'connected-entry.bundle.mjs').write_bytes(gzip.decompress((base/'connected-entry.bundle.mjs.gz').read_bytes()))
