@@ -60,19 +60,21 @@ jobs:
           python3 release/pilot/shared_home.py site
           python3 release/pilot/shared_journal.py site
           gzip -dc release/pilot/session_fixes.patch.gz | patch --batch --forward -p1 --directory=site
+          gzip -dc release/pilot/rest_preview.patch.gz | patch --batch --forward -p1 --directory=site
           cd site
           sha256sum --check <<'PILOT_CHECKSUMS'
           77922a8ca08f557c5ab1979324e47f815b604fd6b30b13e287ce80b780d13d90  account-ui.js
           b22ff09e2c6799b766a359b52db3e1a4b65b12f4884c11faa48c0a8346c89a93  connected-entry.bundle.mjs
-          16c7ab7eaf51c4cc83fe73e08f6c06eec4d97d57cb81632edfb72dc5941bd743  index.html
-          6dd8f438e57f2c26bfafb7fcd5310b86cf81302d7f0d35a7150a76c6c4c14d66  sw.js
+          525c318ca45f3947ecd3980475b3ff5e76b0119a2651f4fc98e893cbb9557877  index.html
+          558104ae1cc7d63c616a9f4fe563d56659a75251a44393ddfdf4c4d680c13797  sw.js
           67b1bc7904e28884d14eca7fec6587a8e115a90bf6534d42f92418a03c0a7a32  onestride-journal-swipe.js
-          b42098ea70e7f202041413097bb1c6b53befa3894c11be90116a327daf0e69f3  CHANGELOG.md
-          9c3250ee7f539ed3589053c9b3975c1e0efbe496fb2d94ca43764d1fcf5b9ef4  release-history.json
+          d4b6832a0a29975438fc588ba6c755a98b61951e9a6658b909e111851037d69b  CHANGELOG.md
+          1b9f4d2ba590568acd72b6b613c56251387bc7467dcdb7c3eb1275c1210795e2  release-history.json
           3b3e8b11869dd97325372b0072eb819b0040a009074701ec8521c0fec381de1f  release-history.js
-          d82f34ae9aa41bc4a0cb529a1ac0898fed09d6b479fb1cc44cb66c34f15ee84d  VERSION
-          72abc712e85317e90efd30cd001c80831d01163dde54e466d66b861f457c4115  BUILD_REVISION
-          469f81413a99797f65ac8f6bb4e8bd7c224a57a4b8d05fb813f4d34dcbcb11a2  stride-session-ui.js
+          563a0b4eec3c77bbc34ac630d4fa5214f5c6726ae01468404fd704473110084e  VERSION
+          b604745c24c1fe13d12138a9ce9b6bbe1420698eb9006ea41208b18b8dc5c0e6  BUILD_REVISION
+          d4804151ec8ba99d8b5441b2e9d79ab38124c6947e4853c999397b853ee53756  stride-session-ui.js
+          01ee74cf0c377e644d2584047bee42a96302b01038303130c06771756182b27c  stride-session-ui.css
           PILOT_CHECKSUMS
       - name: Configurer Pages
         uses: actions/configure-pages@v5
