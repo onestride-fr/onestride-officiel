@@ -9,6 +9,78 @@ def once(a,b):
  global h
  assert h.count(a)==1,a
  h=h.replace(a,b)
+# Shared locations only. Keep the existing equipment-report source and private Maison inventory.
+once("const remote=await gymAPI('stride_v1_gyms?select=name,display_name,archived');", "const remote=await strideOfficialCatalogue('stride_v1_gyms?select=name,display_name,archived');")
+once("const rows=await gymAPI('stride_v1_equipment?select=gym,exercise,status');", "const rows=await strideOfficialCatalogue('stride_v1_equipment?select=gym,exercise,status');")
+once("function syncGyms(){", """async function strideOfficialCatalogue(path){
+ const r=await fetch('https://vaosrcohhrootixqugoi.supabase.co/rest/v1/'+path,{signal:AbortSignal.timeout(8000),headers:{apikey:document.querySelector('meta[name=onestride-auth-public]').content}});
+ if(!r.ok)throw Error('Catalogue unavailable');
+ return r.json();
+}
+const strideGymSubmissions=new WeakSet();
+async function stridePickOfficialGym(prefix,dialog){
+ if(!dialog?.isConnected||strideGymSubmissions.has(dialog))return '';
+ const field=document.getElementById(prefix+'gym');
+ const isNew=!field||field.value==='__new__';
+ const label=strideGymInput(prefix);
+ if(!label||label===strideHome||!isNew)return label?strideResolveGym(prefix):'';
+ const known=strideGymFind(label);
+ if(known&&gyms[known]?.shared){strideUnhideGym(known);return known;}
+ const localProfile=profiles.current;
+ let status=dialog.querySelector('[data-onestride-gym-write]');
+ if(!status){status=document.createElement('p');status.dataset.onestrideGymWrite='';status.setAttribute('role','status');document.getElementById(prefix+'gymcity')?.closest('label')?.after(status);}
+ status.textContent='Enregistrement dans le catalogue commun…';
+ strideGymSubmissions.add(dialog);
+ try{
+  if(!window.OneStrideAccount)throw Error('La connexion est encore en cours. Réessaie dans un instant.');
+  const saved=await window.OneStrideAccount.shareGym(label,dialog);
+  if(!dialog.isConnected||profiles.current!==localProfile)return '';
+  const old=Object.hasOwn(gyms,saved)?gyms[saved]:null;
+  Object.defineProperty(gyms,saved,{value:{...(old||{absent:[],present:[]}),displayName:saved,archived:false,shared:true},enumerable:true,writable:true,configurable:true});
+  strideUnhideGym(saved);
+  // A concurrent read may have started before this write; a later refresh can merge it.
+  status.textContent='';
+  return saved;
+ }catch(e){status.textContent=e.message||'La salle n’a pas été ajoutée. Réessaie.';return '';}
+ finally{strideGymSubmissions.delete(dialog);}
+}
+let strideGymCatchUpBusy=false;
+async function strideSharePendingGym(write,owner){
+ const id=profiles.current,g=d.gym;
+ const pending=()=>id===profiles.current&&d.gym===g&&profiles.items[id]?.accountId===owner&&g!==strideHome&&
+  Object.hasOwn(gyms,g)&&!gyms[g]?.shared&&!gyms[g]?.archived&&gymQueue.some(q=>q.name===g&&!q.k);
+ if(strideGymCatchUpBusy||!pending())return;
+ strideGymCatchUpBusy=true;
+ try{
+  await syncGyms();
+  if(!pending())return;
+  const label=strideGymLabel(g);
+  if(!label.includes(' — '))return;
+  const known=Object.keys(gyms).find(id=>gyms[id]?.shared&&!gyms[id].archived&&strideGymKey(strideGymLabel(id))===strideGymKey(label));
+  const saved=known||await write(label,()=>pending()?owner:null);
+  if(!pending())return;
+  // Retain the local ID used by sessions and machine settings, even if server spelling differs.
+  if(!Object.hasOwn(gyms,saved))Object.defineProperty(gyms,saved,{value:{absent:[],present:[],displayName:saved,shared:true},enumerable:true,writable:true,configurable:true});
+  Object.assign(gyms[g],{shared:true,displayName:saved,sharedName:saved});
+  persistProfiles();
+ }catch{/* Leave the original queued request intact for the next reconnect. */}
+ finally{strideGymCatchUpBusy=false;}
+}
+function syncGyms(){""")
+once("const hidden=strideHiddenGyms();return Object.keys(gyms).filter(k=>k!==strideHome", """const hidden=strideHiddenGyms();const list=Object.keys(gyms);
+  return list.filter(k=>{
+   const peer=gyms[k]?.sharedName;
+   if(peer&&peer!==k&&Object.hasOwn(gyms,peer)&&!gyms[peer]?.archived)return includeCurrent&&k===gymName();
+   return !(includeCurrent&&gymName()!==k&&gyms[gymName()]?.sharedName===k);
+  }).filter(k=>k!==strideHome""")
+
+once("async function createNamedProfile(){let name=", "async function createNamedProfile(){const form=document.getElementById('createprofile');if(!form?.isConnected||strideGymSubmissions.has(form))return;let name=")
+once("let gym=strideResolveGym('new');", "let gym=await stridePickOfficialGym('new',form);")
+once("const name=strideResolveGym('add');", "const name=await stridePickOfficialGym('add',dlg);")
+once("const gym=strideResolveGym('confirm');", "const gym=await stridePickOfficialGym('confirm',dialog);")
+once("Les équipements Maison restent privés dans ton profil sur cet appareil.", "Ton matériel Maison reste privé et tu le retrouves quand tu récupères ton profil.")
+once("Les salles ajoutées et les corrections d’équipement restent sur cet appareil.", "Les nouvelles salles de sport sont partagées. Les réglages d’équipement personnels restent sur cet appareil.")
+once("Les salles déjà enregistrées sont réutilisées si le nom correspond.", "Ce nom de salle sera visible par tous. N’indique aucune donnée personnelle.")
 once("function strideDemoAccountCreate(){return window.StrideBackupPreview?window.StrideBackupPreview.show('create'):newProfile()}","function strideDemoAccountCreate(){return window.OneStrideAccount?OneStrideAccount.show('create'):newProfile()}")
 once("function enterHome(){show('home');","function enterHome(){if(strideRequireAssociation())return;show('home');")
 once("function bootProfile(){applyProfileTheme();","function bootProfile(){applyProfileTheme();if(strideRequireAssociation())return;")
@@ -81,6 +153,7 @@ function strideRequireAssociation(){
 }
 window.OneStrideConnectedBridge={
  active(){return profiles.current},
+ sharePendingGym:strideSharePendingGym,
  all(){return profiles.items},
  current(){const id=profiles.current;return id?{id,isLocked:!!profiles.items[id]?.credential}:null},
  configure(){return newProfile()},
@@ -175,15 +248,15 @@ try{
 assert h.count('<meta name="robots" content="noindex">')==1
 h=h.replace('<meta name="robots" content="noindex">',inline)
 h=h.replace('<script type="module" src="./connected-entry.bundle.mjs"></script>',"""<script type="module">
-if(window.OneStridePilotEnabled) import('./connected-entry.bundle.mjs?v=20261213-10').catch(()=>{
+if(window.OneStridePilotEnabled) import('./connected-entry.bundle.mjs?v=20261213-11').catch(()=>{
  const p=document.createElement('p');p.setAttribute('role','alert');p.textContent='Connexion temporairement indisponible. Réessaie sans effacer tes données.';document.getElementById('app')?.prepend(p);
 });
 </script>""")
 h=h.replace("OneStrideAccount.show('create'):newProfile()", "OneStrideAccount.show('create'):window.OneStridePilotEnabled?alert('Connexion en cours de chargement. Réessaie dans un instant.'):newProfile()")
 (out/'index.html').write_text(h)
 w=(out/'sw.js').read_text()
-w=w.replace("-catalogue-5-accueil-1';","-catalogue-5-accueil-1-officiel-compte-v9';",1)
-w=w.replace("'./index.html',","'./index.html','./onestride-journal-swipe.js?v=1','./account-ui.js?v=20261213-7','./connected-entry.bundle.mjs?v=20261213-10',",1)
+w=w.replace("-catalogue-5-accueil-1';","-catalogue-5-accueil-1-officiel-compte-v10';",1)
+w=w.replace("'./index.html',","'./index.html','./onestride-journal-swipe.js?v=1','./account-ui.js?v=20261213-7','./connected-entry.bundle.mjs?v=20261213-11',",1)
 (out/'sw.js').write_text(w)
 
 (out/'connected-entry.bundle.mjs').write_bytes(gzip.decompress((base/'connected-entry.bundle.mjs.gz').read_bytes()))
