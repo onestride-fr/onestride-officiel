@@ -19,6 +19,9 @@ once("+strideRestoreMarkup('welcomeRestore')+'</div>'","+(window.OneStrideAssoci
 once("profiles.items[id]=p;document.getElementById('createprofile').remove();if(first)","profiles.items[id]=p;const createdForm=document.getElementById('createprofile');createdForm.remove();if(first)")
 once("enterHome()}else switchProfile(id)}","if(!window.OneStrideAssociationRequired)enterHome()}else if(window.OneStrideAssociationRequired&&window.OneStrideAccount?.ownsForm(createdForm)){persistProfiles();profiles.current=id;d=p.data;save()}else await switchProfile(id);if(window.OneStrideAssociationRequired&&window.OneStrideAccount?.ownsForm(createdForm))strideFirstSaveScreen();await window.OneStrideAccount?.formCreated(id,createdForm);if(window.OneStrideAssociationRequired&&!profiles.items[id]?.accountId&&!document.getElementById('onestride-first-save'))bootProfile()}")
 once("Bienvenue dans STRIDE':'Ajouter un profil","Bienvenue dans OneStride':'Ajouter un profil")
+once('<b>stride<span>.</span></b>','<b>OneStride<span aria-hidden="true">.</span></b>')
+once('Apparence de STRIDE','Apparence de OneStride')
+
 once("Le coach adapte les séances à ton âge. Cette donnée reste sur ton appareil.","Le coach adapte les séances à ton âge. Si ton profil est sauvegardé en ligne, ta date de naissance l’est aussi.")
 once('Date de naissance<input type="date"', 'Date de naissance<span class="onestride-birth-control"><input type="date"')
 once('"></label><small>Le coach adapte les séances à ton âge.', '"></span></label><small>Le coach adapte les séances à ton âge.')
@@ -108,7 +111,14 @@ window.OneStrideConnectedBridge={
   if(!labels[state])return;
   let p=document.getElementById('onestride-account-status');if(!p){p=document.createElement('p');p.id='onestride-account-status';p.setAttribute('role','status');app.before(p);}
   p.textContent=labels[state];
-  if(state==='not-saved'&&document.getElementById('onestride-first-save'))strideFirstSaveScreen('Ton profil est enregistré ici. La sauvegarde en ligne n’a pas abouti. Tu n’as rien à ressaisir.',true);
+  if(state==='not-saved'&&document.getElementById('onestride-first-save')){
+   strideFirstSaveScreen('Ton profil est enregistré ici. La sauvegarde en ligne n’a pas abouti. Tu n’as rien à ressaisir.',true);
+  }else if((state==='not-saved'||state==='needs-review')&&profiles.items[id]?.accountId){
+   const b=document.createElement('button');b.type='button';
+   b.textContent=state==='not-saved'?'Réessayer la sauvegarde':'Reconnecter ce profil';
+   b.addEventListener('click',()=>{if(profiles.current!==id)return;if(state==='not-saved')OneStrideAccount.queue();else OneStrideAccount.show('recover')});
+   p.append(' ',b);
+  }
  },
  problem(message){
   const p=document.createElement('p');p.setAttribute('role','alert');p.textContent=message;app.prepend(p);
@@ -118,7 +128,7 @@ window.OneStrideConnectedBridge={
 };
 """
 once('strideInstallStockCoach();strideInstallExerciseGallery();strideBindWakeEvents();',a+'strideInstallStockCoach();strideInstallExerciseGallery();strideBindWakeEvents();')
-once('</head>','<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="onestride-auth-public" content="'+key+'"><style>#createprofile{box-sizing:border-box;width:100%;max-inline-size:100%;padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}#createprofile label:has(>input[type=date]){display:block;width:100%;min-width:0}.onestride-birth-control{box-sizing:border-box;display:flex;align-items:center;width:100%;min-width:0;max-width:100%;min-height:44px;overflow:hidden;isolation:isolate;border:1px solid color-mix(in srgb,currentColor 17%,transparent);border-radius:24px;background:color-mix(in srgb,currentColor 7%,transparent);padding:0 12px;margin:6px 0 0}body .onestride-birth-control>input[type=date]{box-sizing:border-box!important;display:inline-flex!important;flex:1 1 0%!important;width:100%!important;min-width:0!important;max-width:100%!important;min-height:42px;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;outline:none!important}.onestride-birth-control>input[type=date]::-webkit-date-and-time-value{min-width:0;text-align:left}.onestride-birth-control:focus-within{border-color:var(--accent,#79BBA4)}#onestride-account:focus,#onestride-account-title:focus{outline:none!important}#onestride-account button:focus-visible{outline:2px solid var(--accent,#79BBA4);outline-offset:3px}</style><script src="./account-ui.js?v=20261213-7" defer></script><script type="module" src="./connected-entry.bundle.mjs"></script></head>')
+once('</head>','<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="onestride-auth-public" content="'+key+'"><style>.stride-home-brand b{font-size:clamp(24px,7.3vw,40px)!important;letter-spacing:-.05em}#createprofile{box-sizing:border-box;width:100%;max-inline-size:100%;padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}#createprofile label:has(>input[type=date]){display:block;width:100%;min-width:0}.onestride-birth-control{box-sizing:border-box;display:flex;align-items:center;width:100%;min-width:0;max-width:100%;min-height:44px;overflow:hidden;isolation:isolate;border:1px solid color-mix(in srgb,currentColor 17%,transparent);border-radius:24px;background:color-mix(in srgb,currentColor 7%,transparent);padding:0 12px;margin:6px 0 0}body .onestride-birth-control>input[type=date]{box-sizing:border-box!important;display:inline-flex!important;flex:1 1 0%!important;width:100%!important;min-width:0!important;max-width:100%!important;min-height:42px;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;outline:none!important}.onestride-birth-control>input[type=date]::-webkit-date-and-time-value{min-width:0;text-align:left}.onestride-birth-control:focus-within{border-color:var(--accent,#79BBA4)}#onestride-account:focus,#onestride-account-title:focus{outline:none!important}#onestride-account button:focus-visible{outline:2px solid var(--accent,#79BBA4);outline-offset:3px}</style><script src="./account-ui.js?v=20261213-7" defer></script><script type="module" src="./connected-entry.bundle.mjs"></script></head>')
 (out/'index.html').write_text(h)
 h=(out/'index.html').read_text()
 assert h.count("const strideStorageKey='stride-officiel-web-v1';")==1
@@ -138,15 +148,15 @@ try{
 assert h.count('<meta name="robots" content="noindex">')==1
 h=h.replace('<meta name="robots" content="noindex">',inline)
 h=h.replace('<script type="module" src="./connected-entry.bundle.mjs"></script>',"""<script type="module">
-if(window.OneStridePilotEnabled) import('./connected-entry.bundle.mjs?v=20261213-8').catch(()=>{
+if(window.OneStridePilotEnabled) import('./connected-entry.bundle.mjs?v=20261213-9').catch(()=>{
  const p=document.createElement('p');p.setAttribute('role','alert');p.textContent='Connexion temporairement indisponible. Réessaie sans effacer tes données.';document.getElementById('app')?.prepend(p);
 });
 </script>""")
 h=h.replace("OneStrideAccount.show('create'):newProfile()", "OneStrideAccount.show('create'):window.OneStridePilotEnabled?alert('Connexion en cours de chargement. Réessaie dans un instant.'):newProfile()")
 (out/'index.html').write_text(h)
 w=(out/'sw.js').read_text()
-w=w.replace("-catalogue-5-accueil-1';","-catalogue-5-accueil-1-officiel-compte-v5';",1)
-w=w.replace("'./index.html',","'./index.html','./account-ui.js?v=20261213-7','./connected-entry.bundle.mjs?v=20261213-8',",1)
+w=w.replace("-catalogue-5-accueil-1';","-catalogue-5-accueil-1-officiel-compte-v6';",1)
+w=w.replace("'./index.html',","'./index.html','./account-ui.js?v=20261213-7','./connected-entry.bundle.mjs?v=20261213-9',",1)
 (out/'sw.js').write_text(w)
 
 (out/'connected-entry.bundle.mjs').write_bytes(gzip.decompress((base/'connected-entry.bundle.mjs.gz').read_bytes()))
