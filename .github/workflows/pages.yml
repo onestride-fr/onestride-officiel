@@ -64,6 +64,7 @@ jobs:
           gzip -dc release/pilot/restore_cards.patch.gz | patch --batch --forward -p1 --directory=site
           gzip -dc release/pilot/workout_lock.patch.gz | patch --batch --forward -p1 --directory=site
           gzip -dc release/pilot/workout_scale.patch.gz | patch --batch --forward -p1 --directory=site
+          gzip -dc release/pilot/workout_parity.patch.gz | patch --batch --forward -p1 --directory=site
           CARD_ART=7c7d6c8927b1a9d5de08840bef3ecc8cd08254a5
           git -C source fetch --no-tags --depth=1 origin "$CARD_ART"
           mkdir -p card-art/demo2
@@ -77,16 +78,16 @@ jobs:
           sha256sum --check <<'PILOT_CHECKSUMS'
           77922a8ca08f557c5ab1979324e47f815b604fd6b30b13e287ce80b780d13d90  account-ui.js
           b22ff09e2c6799b766a359b52db3e1a4b65b12f4884c11faa48c0a8346c89a93  connected-entry.bundle.mjs
-          bf03809974e93217fd4d119fbe41f4cbfe11695711df60c8e09b491e8326263d  index.html
-          23d2f6eb01fbdb0a22ca038817e8a34315c78e5250f6f1b02e4ba2198df18ad7  sw.js
+          555e947c66db0c3259a929fdd4f50f239816f03883d342e9f6ffc4ef908ef12c  index.html
+          a178a2b469adf9a2ea1e319a26027a0ec899fa3acdab4664a7449a1595a23a59  sw.js
           67b1bc7904e28884d14eca7fec6587a8e115a90bf6534d42f92418a03c0a7a32  onestride-journal-swipe.js
-          488582df1192ecf116a4a465d0c6bdd4a2591dec7148b4518b15c0ffc0e5d419  CHANGELOG.md
-          c201842afd4650cde2fbd74b15878fc0bf8c8195a281342d1699bca5fbf3eee9  release-history.json
+          c167e2e93ec42487673bf31c99de1622ccc2b8e0cbe0a038f13d55256f63fea2  CHANGELOG.md
+          6407995534c32d7ee6c50e8687d5f541f3d6f5f80a4d48094b2f0a760c6daa19  release-history.json
           3b3e8b11869dd97325372b0072eb819b0040a009074701ec8521c0fec381de1f  release-history.js
-          d9e8e8429c6a7d0b965e4fac26a5efff7103f055faa98cceb5bd4731fd24603a  VERSION
-          d4784e517b30fa581c36400379c65f40965198ec67152c5443b1754670c39f6c  BUILD_REVISION
-          095d91992d6355bf9d9d68c02c8fc144328f9f5d8dc12f78cda6f3fdbcdd503c  stride-session-ui.js
-          df8a2bdbe8180c927e1c8120527546ee172e015c3e0d7a7cf218c80caef353e4  stride-session-ui.css
+          d2d31534641da01801512a3ec793bc8d57132d4cefa19a5fb503e8995f39eb8f  VERSION
+          7bc484d9aefaecd4826bf552913a41c8b1d10a0369f46460fbe79dc8b3db097a  BUILD_REVISION
+          27d56043698e1212dd60a1f7f9e67a80a5bcc17ae323080e1bc1972c266a4d6b  stride-session-ui.js
+          fabec84c9025804c3fbfc412ce0743142cace0c5d56475f5e6ea124cf85e23ed  stride-session-ui.css
           PILOT_CHECKSUMS
       - name: Configurer Pages
         uses: actions/configure-pages@v5
