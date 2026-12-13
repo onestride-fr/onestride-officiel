@@ -90,7 +90,7 @@ window.OneStrideConnectedBridge={
 };
 """
 once('strideInstallStockCoach();strideInstallExerciseGallery();strideBindWakeEvents();',a+'strideInstallStockCoach();strideInstallExerciseGallery();strideBindWakeEvents();')
-once('</head>','<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="onestride-auth-public" content="'+key+'"><script src="./account-ui.js?v=20261213-2" defer></script><script type="module" src="./connected-entry.bundle.mjs"></script></head>')
+once('</head>','<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="onestride-auth-public" content="'+key+'"><style>#onestride-account:focus,#onestride-account-title:focus{outline:none!important}#onestride-account button:focus-visible{outline:2px solid var(--accent,#79BBA4);outline-offset:3px}</style><script src="./account-ui.js?v=20261213-3" defer></script><script type="module" src="./connected-entry.bundle.mjs"></script></head>')
 (out/'index.html').write_text(h)
 h=(out/'index.html').read_text()
 assert h.count("const strideStorageKey='stride-officiel-web-v1';")==1
@@ -115,8 +115,8 @@ if(window.OneStridePilotEnabled) import('./connected-entry.bundle.mjs?v=20261213
 h=h.replace("OneStrideAccount.show('create'):newProfile()", "OneStrideAccount.show('create'):window.OneStridePilotEnabled?alert('Connexion en cours de chargement. Réessaie dans un instant.'):newProfile()")
 (out/'index.html').write_text(h)
 w=(out/'sw.js').read_text()
-w=w.replace("-catalogue-5-accueil-1';","-catalogue-5-accueil-1-essai-google-complet-v3';",1)
-w=w.replace("'./index.html',","'./index.html','./account-ui.js?v=20261213-2','./connected-entry.bundle.mjs?v=20261213-2',",1)
+w=w.replace("-catalogue-5-accueil-1';","-catalogue-5-accueil-1-essai-google-complet-v4';",1)
+w=w.replace("'./index.html',","'./index.html','./account-ui.js?v=20261213-3','./connected-entry.bundle.mjs?v=20261213-2',",1)
 (out/'sw.js').write_text(w)
 
 (out/'connected-entry.bundle.mjs').write_bytes(gzip.decompress((base/'connected-entry.bundle.mjs.gz').read_bytes()))

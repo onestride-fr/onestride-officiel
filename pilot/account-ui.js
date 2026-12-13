@@ -12,6 +12,8 @@ window.makeOneStrideAccountUI = function({begin, finish, current, configure, app
  function panel(title,line){
   remove();dlg=document.createElement('dialog');dlg.id='onestride-account';
   const heading=document.createElement('h2');heading.textContent=title;
+  heading.id='onestride-account-title';heading.tabIndex=-1;heading.autofocus=true;
+  dlg.setAttribute('aria-labelledby',heading.id);
   const intro=document.createElement('p');intro.textContent=line;
   const actions=document.createElement('div');actions.className='onestride-account-actions';
   const state=document.createElement('p');state.setAttribute('role','status');
