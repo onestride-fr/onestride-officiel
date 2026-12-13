@@ -138,15 +138,15 @@ try{
 assert h.count('<meta name="robots" content="noindex">')==1
 h=h.replace('<meta name="robots" content="noindex">',inline)
 h=h.replace('<script type="module" src="./connected-entry.bundle.mjs"></script>',"""<script type="module">
-if(window.OneStridePilotEnabled) import('./connected-entry.bundle.mjs?v=20261213-7').catch(()=>{
+if(window.OneStridePilotEnabled) import('./connected-entry.bundle.mjs?v=20261213-8').catch(()=>{
  const p=document.createElement('p');p.setAttribute('role','alert');p.textContent='Connexion temporairement indisponible. Réessaie sans effacer tes données.';document.getElementById('app')?.prepend(p);
 });
 </script>""")
 h=h.replace("OneStrideAccount.show('create'):newProfile()", "OneStrideAccount.show('create'):window.OneStridePilotEnabled?alert('Connexion en cours de chargement. Réessaie dans un instant.'):newProfile()")
 (out/'index.html').write_text(h)
 w=(out/'sw.js').read_text()
-w=w.replace("-catalogue-5-accueil-1';","-catalogue-5-accueil-1-officiel-compte-v4';",1)
-w=w.replace("'./index.html',","'./index.html','./account-ui.js?v=20261213-7','./connected-entry.bundle.mjs?v=20261213-7',",1)
+w=w.replace("-catalogue-5-accueil-1';","-catalogue-5-accueil-1-officiel-compte-v5';",1)
+w=w.replace("'./index.html',","'./index.html','./account-ui.js?v=20261213-7','./connected-entry.bundle.mjs?v=20261213-8',",1)
 (out/'sw.js').write_text(w)
 
 (out/'connected-entry.bundle.mjs').write_bytes(gzip.decompress((base/'connected-entry.bundle.mjs.gz').read_bytes()))

@@ -60,9 +60,9 @@ jobs:
           cd site
           sha256sum --check <<'PILOT_CHECKSUMS'
           faa438b64a4d44b119977c5a898e8d33b922136e28ba541b1a1b2d36bbf11ecc  account-ui.js
-          81cdd9ce23c1dcb8c39dd2b07c67d693073073e9cee1422ab40256529873e670  connected-entry.bundle.mjs
-          b133fd52e6e986b6c03d8ded2dd726b2cedda1d3ea5a85d0de940bae53a520b3  index.html
-          d8753f20bd00c1111bd56567c545a4516c6339e5a535cf1693df4edf3cbceef3  sw.js
+          6168323aa3210ca1fb045bc671f21bdec83cab541e34ef887705fa26abab8bbe  connected-entry.bundle.mjs
+          3a415fdbdc9660ef3a99c2feb0a918a0daab40af78d238f9b2fde5cb6a348068  index.html
+          1ffa12b9bae8c833c5acfbde01c79ea7cc5b80567358fc6ae469d5ec1e7efcce  sw.js
           PILOT_CHECKSUMS
       - name: Configurer Pages
         uses: actions/configure-pages@v5
