@@ -57,17 +57,19 @@ jobs:
         run: |
           set -euo pipefail
           python3 release/pilot/prepare.py site
+          python3 release/pilot/shared_home.py site
           cd site
           sha256sum --check <<'PILOT_CHECKSUMS'
           77922a8ca08f557c5ab1979324e47f815b604fd6b30b13e287ce80b780d13d90  account-ui.js
           b22ff09e2c6799b766a359b52db3e1a4b65b12f4884c11faa48c0a8346c89a93  connected-entry.bundle.mjs
-          4a785cbd7783691784697fce1c424c982ac5ffda8f8d81f34e4fb6dbfaf9349c  index.html
-          78da2ddde513290351ca922550f853e2ce29f987c1da4ff3d17ae0bb71aee5b5  sw.js
+          d7269c4d164372ec914be56bc8c2752902e4a6514779afce28164416caae821c  index.html
+          a07623110e337b97f472de7b725724986cb1ebc8d7886502100f4d6dc5de17e2  sw.js
           67b1bc7904e28884d14eca7fec6587a8e115a90bf6534d42f92418a03c0a7a32  onestride-journal-swipe.js
-          941e53251059ecceff0023e366f447f627fa6a4b20dc25a5633f5886daf6f25d  CHANGELOG.md
-          84ea8cfff60ed3b7da128990c3f9f3c733317f211692171574bd94946d387627  release-history.json
+          51f426b3c6f1983ac2c5af45c0152821bf9e179db56ec2ca0634e0f9f18027b0  CHANGELOG.md
+          33a8ae88ed57e8a5cbd3f243a7ccd026a6a4a33d6c80c95f5c1c74bbb2fc39a0  release-history.json
           3b3e8b11869dd97325372b0072eb819b0040a009074701ec8521c0fec381de1f  release-history.js
-          1e5b51cde515396a9fa762909cf8ca6584ccc564b325d2eebeea76175fe95c4d  VERSION
+          6cf4e084b47f33c9b02ef79279d157833868f8f70514169a768be353ee328fea  VERSION
+          3ebfd312dc2af3a70e6bbf218555c8ecefee8482be3e07f0a577f17380dd09a2  BUILD_REVISION
           PILOT_CHECKSUMS
       - name: Configurer Pages
         uses: actions/configure-pages@v5
