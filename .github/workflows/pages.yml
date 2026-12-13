@@ -62,6 +62,7 @@ jobs:
           gzip -dc release/pilot/session_fixes.patch.gz | patch --batch --forward -p1 --directory=site
           gzip -dc release/pilot/rest_preview.patch.gz | patch --batch --forward -p1 --directory=site
           gzip -dc release/pilot/restore_cards.patch.gz | patch --batch --forward -p1 --directory=site
+          gzip -dc release/pilot/workout_lock.patch.gz | patch --batch --forward -p1 --directory=site
           CARD_ART=7c7d6c8927b1a9d5de08840bef3ecc8cd08254a5
           git -C source fetch --no-tags --depth=1 origin "$CARD_ART"
           mkdir -p card-art/demo2
@@ -75,14 +76,14 @@ jobs:
           sha256sum --check <<'PILOT_CHECKSUMS'
           77922a8ca08f557c5ab1979324e47f815b604fd6b30b13e287ce80b780d13d90  account-ui.js
           b22ff09e2c6799b766a359b52db3e1a4b65b12f4884c11faa48c0a8346c89a93  connected-entry.bundle.mjs
-          a18e31a8c361967763544edabbe3efcd16f1b80a9d500cf275e8694feb662d40  index.html
-          f7b530e19e3efebade97ce2b4f58c1ef6f5f1fc935309d2a59dcfeb4a3d81dd3  sw.js
+          616cb9c63d07b112bc29493230d0299f3cb6bfbaa9d04000a8ecbb5fcc2a5e36  index.html
+          14d503b22308f695ae43d811d60432156171ca30dec2dbbb5ddc83df000704f9  sw.js
           67b1bc7904e28884d14eca7fec6587a8e115a90bf6534d42f92418a03c0a7a32  onestride-journal-swipe.js
-          e4eaaf6ade1fd67d77f6e06198a3526bcdb5a6ea3f5077ad61c8d983d389f73a  CHANGELOG.md
-          9306efb7666d5799e1c416d3146cce22cd04e46bff7980954b9d6631dd11a207  release-history.json
+          cf4fb867d9f1abf524edb0546e12058d8a21bd1ab18c0447784b78f8d6d84404  CHANGELOG.md
+          f11b38a3758c4815c5181e7188d769ee0dec819d81d249349a16cb1cce9c49b0  release-history.json
           3b3e8b11869dd97325372b0072eb819b0040a009074701ec8521c0fec381de1f  release-history.js
-          fe2b7c237b5a6e42818aa3e4f7fc5820f49c32289c32c96260ef89a8c8f6d3d7  VERSION
-          10e29d5ac154783a26cd666131d1746cf9ecbd5bf0258c95392426e80b6e739b  BUILD_REVISION
+          5844ffcc346f89c07b13ba7596bfb3788ed73f4755e541182d7822d43b7c7a24  VERSION
+          a3fb092397d52e998b4be0f3d0cc3953714a7624292943a2a189bf3419f86054  BUILD_REVISION
           d4804151ec8ba99d8b5441b2e9d79ab38124c6947e4853c999397b853ee53756  stride-session-ui.js
           01ee74cf0c377e644d2584047bee42a96302b01038303130c06771756182b27c  stride-session-ui.css
           PILOT_CHECKSUMS
