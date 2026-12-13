@@ -14,7 +14,21 @@ once("+strideRestoreMarkup('welcomeRestore')+'</div>'","+(window.OneStrideAccoun
 once("profiles.items[id]=p;document.getElementById('createprofile').remove();if(first)","profiles.items[id]=p;const createdForm=document.getElementById('createprofile');createdForm.remove();if(first)")
 once("enterHome()}else switchProfile(id)}","enterHome()}else await switchProfile(id);window.OneStrideAccount?.formCreated(id,createdForm)}")
 once("window.StrideGooglePilot?.queue();if(profiles.current==='initial')","window.StrideGooglePilot?.queue();window.OneStrideAccount?.queue();if(profiles.current==='initial')")
-once("async function newProfile(){await syncGyms()","async function newProfile(){await syncGyms()")
+# Keep recommendations, machine adjustments and ordinary profiles unchanged.
+once("function last(k){", """function stridePrefillLastSet(k){
+ if(!window.OneStridePilotEnabled)return last(k).at(-1);
+ let latest,stamp=-Infinity;
+ for(const session of d.history||[]){
+  for(const entry of session.logs||[]){
+   if(entry.k!==k||!Number.isFinite(entry.kg)||entry.kg<0||!(entry.reps>0)||entry.feel==='pain'||entry.status==='partial')continue;
+   const at=[entry.date,entry.at,session.end,session.start].find(Number.isFinite)??0;
+   if(at>=stamp){latest=entry;stamp=at;}
+  }
+ }
+ return latest;
+}
+function last(k){""")
+once("a.once?{kg:exerciseDose(k).onceKg||0}:last(k).at(-1)","a.once?{kg:exerciseDose(k).onceKg||0}:stridePrefillLastSet(k)")
 h=h.replace("btn('Modifier mon profil','editLocalProfile()')+","btn('Modifier mon profil','editLocalProfile()')+(window.OneStrideAccount?btn('Récupérer un autre profil',\"document.getElementById('profilepicker').remove();OneStrideAccount.show('recover')\"):'')+(window.OneStrideAccount&&!profiles.items[profiles.current].accountId?btn('Sauvegarder ce profil',\"document.getElementById('profilepicker').remove();OneStrideAccount.show('attach')\"):'')+(window.OneStrideAccount&&profiles.items[profiles.current].accountId&&!profiles.items[profiles.current].fullBackup?btn('Compléter la sauvegarde',\"document.getElementById('profilepicker').remove();OneStrideAccount.fullPanel()\"):'')+",1)
 a="""
 window.OneStrideConnectedBridge={
@@ -101,7 +115,7 @@ if(window.OneStridePilotEnabled) import('./connected-entry.bundle.mjs?v=20261213
 h=h.replace("OneStrideAccount.show('create'):newProfile()", "OneStrideAccount.show('create'):window.OneStridePilotEnabled?alert('Connexion en cours de chargement. Réessaie dans un instant.'):newProfile()")
 (out/'index.html').write_text(h)
 w=(out/'sw.js').read_text()
-w=w.replace("-catalogue-5-accueil-1';","-catalogue-5-accueil-1-essai-google-complet-v2';",1)
+w=w.replace("-catalogue-5-accueil-1';","-catalogue-5-accueil-1-essai-google-complet-v3';",1)
 w=w.replace("'./index.html',","'./index.html','./account-ui.js?v=20261213-2','./connected-entry.bundle.mjs?v=20261213-2',",1)
 (out/'sw.js').write_text(w)
 
