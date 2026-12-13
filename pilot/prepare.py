@@ -21,6 +21,23 @@ once("enterHome()}else switchProfile(id)}","if(!window.OneStrideAssociationRequi
 once("Bienvenue dans STRIDE':'Ajouter un profil","Bienvenue dans OneStride':'Ajouter un profil")
 once('<b>stride<span>.</span></b>','<b>OneStride<span aria-hidden="true">.</span></b>')
 once('Apparence de STRIDE','Apparence de OneStride')
+once("function sessionDetail(i){", """function strideDeleteOnceFromJournal(index,start,end){
+ const row=d.history?.[index],id=profiles.current;
+ if(!row?.once||!id||d.active||row.start!==start||row.end!==end||row.progressionAdvanced)return;
+ if(!confirm('Supprimer cette séance ponctuelle du journal et des statistiques ? La progression de ton programme ne changera pas.'))return;
+ if(profiles.current!==id||d.history?.[index]!==row||d.active)return;
+ const nextData={...d,history:d.history.filter((_,i)=>i!==index)};
+ if(nextData.strideOnce?.done&&nextData.strideOnce.start===start)delete nextData.strideOnce;
+ const next={...profiles,items:{...profiles.items,[id]:{...profiles.items[id],data:nextData}}};
+ try{localStorage.setItem(profileKey,JSON.stringify(next))}
+ catch{alert('La séance n’a pas été supprimée. Le stockage de cet appareil est indisponible.');return;}
+ profiles=next;d=nextData;
+ window.OneStrideAccount?.queue();
+ sessionPage();
+}
+function sessionDetail(i){""")
+once("}).join('')+'</div>'}function statPage()","}).join('')+(x.once&&!x.progressionAdvanced&&!d.active?btn('Supprimer cette séance ponctuelle','strideDeleteOnceFromJournal('+[i,Number(x.start),Number(x.end)].join(',')+')'):'')+'</div>'}function statPage()")
+
 
 once("Le coach adapte les séances à ton âge. Cette donnée reste sur ton appareil.","Le coach adapte les séances à ton âge. Si ton profil est sauvegardé en ligne, ta date de naissance l’est aussi.")
 once('Date de naissance<input type="date"', 'Date de naissance<span class="onestride-birth-control"><input type="date"')
@@ -155,7 +172,7 @@ if(window.OneStridePilotEnabled) import('./connected-entry.bundle.mjs?v=20261213
 h=h.replace("OneStrideAccount.show('create'):newProfile()", "OneStrideAccount.show('create'):window.OneStridePilotEnabled?alert('Connexion en cours de chargement. Réessaie dans un instant.'):newProfile()")
 (out/'index.html').write_text(h)
 w=(out/'sw.js').read_text()
-w=w.replace("-catalogue-5-accueil-1';","-catalogue-5-accueil-1-officiel-compte-v6';",1)
+w=w.replace("-catalogue-5-accueil-1';","-catalogue-5-accueil-1-officiel-compte-v7';",1)
 w=w.replace("'./index.html',","'./index.html','./account-ui.js?v=20261213-7','./connected-entry.bundle.mjs?v=20261213-9',",1)
 (out/'sw.js').write_text(w)
 
