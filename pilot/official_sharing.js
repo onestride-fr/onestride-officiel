@@ -1,5 +1,5 @@
 /* OneStride Official: immutable shared workout plans; private exercise logs stay local to each profile. */
-const strideSharing={id:null,rows:[],pending:false,stamp:0,prompted:new Set()};
+const strideSharing={id:null,rows:[],pending:false,repeat:false,stamp:0,prompted:new Set()};
 function strideShareAccount(){const id=profiles.current;return id&&profiles.items[id]?.accountId?id:null;}
 function strideShareRpc(name,args={},form=null){
  const rpc=window.OneStrideAccount?.sharing;
@@ -24,7 +24,7 @@ async function strideSaveIdentifier(field,form){
 }
 function strideShareState(){
  const id=strideShareAccount();
- if(id!==strideSharing.id)Object.assign(strideSharing,{id,rows:[],stamp:0,pending:false,prompted:new Set()});
+ if(id!==strideSharing.id)Object.assign(strideSharing,{id,rows:[],stamp:0,pending:false,repeat:false,prompted:new Set()});
  return id;
 }
 function strideSharedRows(state){
@@ -75,7 +75,7 @@ function strideSharedPreview(id){
  const x=strideSharedEntry(id);if(!x)return;
  const items=x.plan.steps.map(z=>{
   if(!Object.hasOwn(E,z.k))return '';
-  const label=isTimed(z.k)?journalDuration(z.minutes*60):z.sets+' série'+(z.sets>1?'s':'')+(strideTimedSeries(z.k)?' × '+strideHoldSeconds(z)+' s':z.reps?' × '+z.reps+' rép.':'');
+  const label=isTimed(z.k)?journalDuration(z.minutes*60):z.sets+' série'+(z.sets>1?'s':'')+(strideTimedSeries(z.k)?' × '+strideHoldSeconds(z)+' s':z.reps?' × '+(z.reps.endsWith(' par côté')?z.reps.replace(' par côté',' rép. par côté'):z.reps+' rép.'):'');
   return stridePreviewExercise(z.k,label);
  }).join('');
  const js=JSON.stringify(id);
@@ -93,7 +93,8 @@ function strideSharedPrompt(){
 async function strideSharePoll(force=false){
  const id=strideShareState();
  if(!id||!window.OneStrideAccount?.sharing||d.active||!['home','journey','history'].includes(page)||document.visibilityState==='hidden')return;
- if(strideSharing.pending||!force&&Date.now()-strideSharing.stamp<25000){strideSharedPrompt();return;}
+ if(strideSharing.pending){if(force)strideSharing.repeat=true;strideSharedPrompt();return;}
+ if(!force&&Date.now()-strideSharing.stamp<6000){strideSharedPrompt();return;}
  strideSharing.pending=true;strideSharing.stamp=Date.now();
  try{
   const rows=await strideShareRpc('onestride_workout_inbox');
@@ -102,7 +103,10 @@ async function strideSharePoll(force=false){
   if(JSON.stringify(strideSharing.rows)!==JSON.stringify(sane)){strideSharing.rows=sane;if(!document.querySelector('dialog[open]')&&!d.active)render();}
   strideSharedPrompt();
  }catch{/* Never interrupt a normal workout because invitations are unavailable. */}
- finally{if(strideSharing.id===id)strideSharing.pending=false;}
+ finally{if(strideSharing.id===id){
+   strideSharing.pending=false;
+   if(strideSharing.repeat){strideSharing.repeat=false;queueMicrotask(()=>strideSharePoll(true));}
+  }}
 }
 async function strideSharedAnswer(id,decision){
  const profile=strideShareAccount(),row=strideSharedEntry(id);
@@ -198,6 +202,8 @@ function strideShareAfterRender(){
  }
  strideShareSwipes();
  queueMicrotask(strideSharePoll);
+ queueMicrotask(()=>window.OneStrideAccount?.listenInvites());
 }
-setInterval(()=>{if(!document.querySelector('dialog[open]'))strideSharePoll();},25000);
+window.addEventListener('onestride:inbox-changed',()=>strideSharePoll(true));
+setInterval(()=>{if(!document.querySelector('dialog[open]'))strideSharePoll();},6000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')strideSharePoll(true);});
