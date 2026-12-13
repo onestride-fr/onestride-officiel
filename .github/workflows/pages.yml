@@ -61,8 +61,9 @@ jobs:
           sha256sum --check <<'PILOT_CHECKSUMS'
           faa438b64a4d44b119977c5a898e8d33b922136e28ba541b1a1b2d36bbf11ecc  account-ui.js
           02d01fe5d6386b6d87fea5ba0595c4e5cdcf76da809c3039d78190f6066fb280  connected-entry.bundle.mjs
-          c6c1be8a05a39da708c503046c1850ae7a3080aefc98f177a64cb5cf9a31cbdf  index.html
-          210c09df664540342f1becc2a5b571f93712821946601f9bddbcc3b570b51ffc  sw.js
+          3411427197a59a08acd16edbe0c368bbf334941cd0dea06bc84e694b7b51e99f  index.html
+          b1a5b1a85fa6ec522dd5a08a2a0199b5baac98b3da45ba219594a010ace58dca  sw.js
+          c55ad182782039631552eae22f9aef2f73eb86e3c9273b46e76e611d751ce699  onestride-journal-swipe.js
           PILOT_CHECKSUMS
       - name: Configurer Pages
         uses: actions/configure-pages@v5

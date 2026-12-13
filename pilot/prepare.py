@@ -21,6 +21,8 @@ once("enterHome()}else switchProfile(id)}","if(!window.OneStrideAssociationRequi
 once("Bienvenue dans STRIDE':'Ajouter un profil","Bienvenue dans OneStride':'Ajouter un profil")
 once('<b>stride<span>.</span></b>','<b>OneStride<span aria-hidden="true">.</span></b>')
 once('Apparence de STRIDE','Apparence de OneStride')
+once("return heading+'<button class=\"sessiontile compactjournal\" onclick=\"sessionDetail('+i+')\">", "return heading+'<button class=\"sessiontile compactjournal\" '+(x.once&&!x.progressionAdvanced&&!d.active?'data-stride-once-remove=\"'+[i,Number(x.start),Number(x.end)].join(',')+'\" ':'')+'onclick=\"sessionDetail('+i+')\">")
+once("||'<section>Aucune séance enregistrée.</section>'} function journalDuration", "||'<section>Aucune séance enregistrée.</section>';window.strideMountJournalSwipe?.(el,strideDeleteOnceFromJournal)} function journalDuration")
 once("function sessionDetail(i){", """function strideDeleteOnceFromJournal(index,start,end){
  const row=d.history?.[index],id=profiles.current;
  if(!row?.once||!id||d.active||row.start!==start||row.end!==end||row.progressionAdvanced)return;
@@ -32,7 +34,7 @@ once("function sessionDetail(i){", """function strideDeleteOnceFromJournal(index
  try{localStorage.setItem(profileKey,JSON.stringify(next))}
  catch{alert('La séance n’a pas été supprimée. Le stockage de cet appareil est indisponible.');return;}
  profiles=next;d=nextData;
- window.OneStrideAccount?.queue();
+ window.StrideBackupPilot?.queue();window.StrideGooglePilot?.queue();window.OneStrideAccount?.queue();
  sessionPage();
 }
 function sessionDetail(i){""")
@@ -145,7 +147,7 @@ window.OneStrideConnectedBridge={
 };
 """
 once('strideInstallStockCoach();strideInstallExerciseGallery();strideBindWakeEvents();',a+'strideInstallStockCoach();strideInstallExerciseGallery();strideBindWakeEvents();')
-once('</head>','<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="onestride-auth-public" content="'+key+'"><style>.stride-home-brand b{font-size:clamp(24px,7.3vw,40px)!important;letter-spacing:-.05em}#createprofile{box-sizing:border-box;width:100%;max-inline-size:100%;padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}#createprofile label:has(>input[type=date]){display:block;width:100%;min-width:0}.onestride-birth-control{box-sizing:border-box;display:flex;align-items:center;width:100%;min-width:0;max-width:100%;min-height:44px;overflow:hidden;isolation:isolate;border:1px solid color-mix(in srgb,currentColor 17%,transparent);border-radius:24px;background:color-mix(in srgb,currentColor 7%,transparent);padding:0 12px;margin:6px 0 0}body .onestride-birth-control>input[type=date]{box-sizing:border-box!important;display:inline-flex!important;flex:1 1 0%!important;width:100%!important;min-width:0!important;max-width:100%!important;min-height:42px;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;outline:none!important}.onestride-birth-control>input[type=date]::-webkit-date-and-time-value{min-width:0;text-align:left}.onestride-birth-control:focus-within{border-color:var(--accent,#79BBA4)}#onestride-account:focus,#onestride-account-title:focus{outline:none!important}#onestride-account button:focus-visible{outline:2px solid var(--accent,#79BBA4);outline-offset:3px}</style><script src="./account-ui.js?v=20261213-7" defer></script><script type="module" src="./connected-entry.bundle.mjs"></script></head>')
+once('</head>','<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="onestride-auth-public" content="'+key+'"><style>.stride-home-brand b{font-size:clamp(24px,7.3vw,40px)!important;letter-spacing:-.05em}#createprofile{box-sizing:border-box;width:100%;max-inline-size:100%;padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}#createprofile label:has(>input[type=date]){display:block;width:100%;min-width:0}.onestride-birth-control{box-sizing:border-box;display:flex;align-items:center;width:100%;min-width:0;max-width:100%;min-height:44px;overflow:hidden;isolation:isolate;border:1px solid color-mix(in srgb,currentColor 17%,transparent);border-radius:24px;background:color-mix(in srgb,currentColor 7%,transparent);padding:0 12px;margin:6px 0 0}body .onestride-birth-control>input[type=date]{box-sizing:border-box!important;display:inline-flex!important;flex:1 1 0%!important;width:100%!important;min-width:0!important;max-width:100%!important;min-height:42px;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;outline:none!important}.onestride-birth-control>input[type=date]::-webkit-date-and-time-value{min-width:0;text-align:left}.onestride-birth-control:focus-within{border-color:var(--accent,#79BBA4)}#onestride-account:focus,#onestride-account-title:focus{outline:none!important}#onestride-account button:focus-visible{outline:2px solid var(--accent,#79BBA4);outline-offset:3px}</style><script src="./onestride-journal-swipe.js?v=1"></script><script src="./account-ui.js?v=20261213-7" defer></script><script type="module" src="./connected-entry.bundle.mjs"></script></head>')
 (out/'index.html').write_text(h)
 h=(out/'index.html').read_text()
 assert h.count("const strideStorageKey='stride-officiel-web-v1';")==1
@@ -172,10 +174,11 @@ if(window.OneStridePilotEnabled) import('./connected-entry.bundle.mjs?v=20261213
 h=h.replace("OneStrideAccount.show('create'):newProfile()", "OneStrideAccount.show('create'):window.OneStridePilotEnabled?alert('Connexion en cours de chargement. Réessaie dans un instant.'):newProfile()")
 (out/'index.html').write_text(h)
 w=(out/'sw.js').read_text()
-w=w.replace("-catalogue-5-accueil-1';","-catalogue-5-accueil-1-officiel-compte-v7';",1)
-w=w.replace("'./index.html',","'./index.html','./account-ui.js?v=20261213-7','./connected-entry.bundle.mjs?v=20261213-9',",1)
+w=w.replace("-catalogue-5-accueil-1';","-catalogue-5-accueil-1-officiel-compte-v8';",1)
+w=w.replace("'./index.html',","'./index.html','./onestride-journal-swipe.js?v=1','./account-ui.js?v=20261213-7','./connected-entry.bundle.mjs?v=20261213-9',",1)
 (out/'sw.js').write_text(w)
 
 (out/'connected-entry.bundle.mjs').write_bytes(gzip.decompress((base/'connected-entry.bundle.mjs.gz').read_bytes()))
 shutil.copy(base/'account-ui.js',out/'account-ui.js')
+shutil.copy(base/'onestride-journal-swipe.js',out/'onestride-journal-swipe.js')
 assert not (out/'preview-only.js').exists()
