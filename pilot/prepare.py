@@ -10,7 +10,12 @@ def once(a,b):
  assert h.count(a)==1,a
  h=h.replace(a,b)
 once("function strideDemoAccountCreate(){return window.StrideBackupPreview?window.StrideBackupPreview.show('create'):newProfile()}","function strideDemoAccountCreate(){return window.OneStrideAccount?OneStrideAccount.show('create'):newProfile()}")
+once("function enterHome(){show('home');","function enterHome(){if(strideRequireAssociation())return;show('home');")
+once("function bootProfile(){applyProfileTheme();","function bootProfile(){applyProfileTheme();if(strideRequireAssociation())return;")
+once("function show(p){page=p;","function show(p){if(window.OneStrideAssociationRequired&&strideRequireAssociation())return;page=p;")
+
 once("+strideRestoreMarkup('welcomeRestore')+'</div>'","+(window.OneStrideAccount?btn('Récupérer mon profil',\"OneStrideAccount.show('recover')\"):'')+strideRestoreMarkup('welcomeRestore')+'</div>'")
+once("+strideRestoreMarkup('welcomeRestore')+'</div>'","+(window.OneStrideAssociationRequired?'':strideRestoreMarkup('welcomeRestore'))+'</div>'")
 once("profiles.items[id]=p;document.getElementById('createprofile').remove();if(first)","profiles.items[id]=p;const createdForm=document.getElementById('createprofile');createdForm.remove();if(first)")
 once("enterHome()}else switchProfile(id)}","enterHome()}else await switchProfile(id);window.OneStrideAccount?.formCreated(id,createdForm)}")
 once("window.StrideGooglePilot?.queue();if(profiles.current==='initial')","window.StrideGooglePilot?.queue();window.OneStrideAccount?.queue();if(profiles.current==='initial')")
@@ -31,10 +36,32 @@ function last(k){""")
 once("a.once?{kg:exerciseDose(k).onceKg||0}:last(k).at(-1)","a.once?{kg:exerciseDose(k).onceKg||0}:stridePrefillLastSet(k)")
 h=h.replace("btn('Modifier mon profil','editLocalProfile()')+","btn('Modifier mon profil','editLocalProfile()')+(window.OneStrideAccount?btn('Récupérer un autre profil',\"document.getElementById('profilepicker').remove();OneStrideAccount.show('recover')\"):'')+(window.OneStrideAccount&&!profiles.items[profiles.current].accountId?btn('Sauvegarder ce profil',\"document.getElementById('profilepicker').remove();OneStrideAccount.show('attach')\"):'')+(window.OneStrideAccount&&profiles.items[profiles.current].accountId&&!profiles.items[profiles.current].fullBackup?btn('Compléter la sauvegarde',\"document.getElementById('profilepicker').remove();OneStrideAccount.fullPanel()\"):'')+",1)
 a="""
+let strideAssociationUnlocked=null;
+async function strideUnlockForAssociation(){
+ const id=profiles.current;
+ if(id&&await verifyLocal(id)&&profiles.current===id){
+   strideAssociationUnlocked=id;
+   try{window.OneStrideAccount?.show('attach')}finally{strideAssociationUnlocked=null}
+ }
+}
+function strideRequireAssociation(){
+ if(!window.OneStrideAssociationRequired||!profiles.current)return false;
+ const p=profiles.items[profiles.current];
+ if(p?.accountId&&Number.isSafeInteger(p.backupRevision)&&p.backupRevision>0)return false;
+ if(!p)return false;
+ clearInterval(tick);
+ document.querySelector('nav').style.visibility='hidden';
+ document.body.dataset.page='welcome';
+ app.innerHTML='<section><h2>Protège ton profil</h2><p>Associe ce profil à un compte OneStride pour reprendre ton programme et retrouver tes données sur un autre appareil.</p>'+
+ (p.credential?btn('Déverrouiller puis associer','strideUnlockForAssociation()',true):btn('Associer mon profil',"OneStrideAccount?.show('attach')",true))+
+ btn('Récupérer un autre profil',"OneStrideAccount?.show('recover')")+
+ btn('Choisir un profil','lockedPicker()')+'</section>';
+ return true;
+}
 window.OneStrideConnectedBridge={
  active(){return profiles.current},
  all(){return profiles.items},
- current(){const id=profiles.current;return id?{id,isLocked:!!profiles.items[id]?.credential}:null},
+ current(){const id=profiles.current;return id?{id,isLocked:!!profiles.items[id]?.credential&&strideAssociationUnlocked!==id}:null},
  configure(){return newProfile()},
  grantFull(id){
   const before=profiles.items[id];
@@ -86,37 +113,39 @@ window.OneStrideConnectedBridge={
  problem(message){
   const p=document.createElement('p');p.setAttribute('role','alert');p.textContent=message;app.prepend(p);
  },
- paint(){if(!profiles.current)bootProfile()}
+ paint(force=false){if(force||!profiles.current||window.OneStrideAssociationRequired)bootProfile()}
 };
 """
 once('strideInstallStockCoach();strideInstallExerciseGallery();strideBindWakeEvents();',a+'strideInstallStockCoach();strideInstallExerciseGallery();strideBindWakeEvents();')
-once('</head>','<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="onestride-auth-public" content="'+key+'"><style>#onestride-account:focus,#onestride-account-title:focus{outline:none!important}#onestride-account button:focus-visible{outline:2px solid var(--accent,#79BBA4);outline-offset:3px}</style><script src="./account-ui.js?v=20261213-3" defer></script><script type="module" src="./connected-entry.bundle.mjs"></script></head>')
+once('</head>','<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="onestride-auth-public" content="'+key+'"><style>#onestride-account:focus,#onestride-account-title:focus{outline:none!important}#onestride-account button:focus-visible{outline:2px solid var(--accent,#79BBA4);outline-offset:3px}</style><script src="./account-ui.js?v=20261213-4" defer></script><script type="module" src="./connected-entry.bundle.mjs"></script></head>')
 (out/'index.html').write_text(h)
 h=(out/'index.html').read_text()
 assert h.count("const strideStorageKey='stride-officiel-web-v1';")==1
-h=h.replace("const strideStorageKey='stride-officiel-web-v1';","const strideStorageKey=window.OneStridePilotEnabled?'onestride-officiel-pilote-v1':'stride-officiel-web-v1';")
+h=h.replace("const strideStorageKey='stride-officiel-web-v1';","const strideStorageKey=window.OneStridePilotEnabled&&!window.OneStrideAssociationRequired?'onestride-officiel-pilote-v1':'stride-officiel-web-v1';")
 inline="""<script>
-window.OneStridePilotEnabled=false;
+window.OneStridePilotEnabled=location.origin==='https://onestride.fr';
+window.OneStrideAssociationRequired=window.OneStridePilotEnabled;
 try{
- if(location.origin==='https://onestride.fr'){
+ if(window.OneStridePilotEnabled){
   const url=new URL(location.href),key='onestride-officiel-pilote-actif-v1';
   if(url.searchParams.get('essai-compte')==='google') sessionStorage.setItem(key,'1');
-  window.OneStridePilotEnabled=sessionStorage.getItem(key)==='1';
+  // Existing test tabs keep their own storage and can finish an in-flight return.
+  window.OneStrideAssociationRequired=sessionStorage.getItem(key)!=='1';
  }
 }catch{}
 </script>"""
 assert h.count('<meta name="robots" content="noindex">')==1
 h=h.replace('<meta name="robots" content="noindex">',inline)
 h=h.replace('<script type="module" src="./connected-entry.bundle.mjs"></script>',"""<script type="module">
-if(window.OneStridePilotEnabled) import('./connected-entry.bundle.mjs?v=20261213-2').catch(()=>{
+if(window.OneStridePilotEnabled) import('./connected-entry.bundle.mjs?v=20261213-4').catch(()=>{
  const p=document.createElement('p');p.setAttribute('role','alert');p.textContent='Connexion temporairement indisponible. Réessaie sans effacer tes données.';document.getElementById('app')?.prepend(p);
 });
 </script>""")
 h=h.replace("OneStrideAccount.show('create'):newProfile()", "OneStrideAccount.show('create'):window.OneStridePilotEnabled?alert('Connexion en cours de chargement. Réessaie dans un instant.'):newProfile()")
 (out/'index.html').write_text(h)
 w=(out/'sw.js').read_text()
-w=w.replace("-catalogue-5-accueil-1';","-catalogue-5-accueil-1-essai-google-complet-v4';",1)
-w=w.replace("'./index.html',","'./index.html','./account-ui.js?v=20261213-3','./connected-entry.bundle.mjs?v=20261213-2',",1)
+w=w.replace("-catalogue-5-accueil-1';","-catalogue-5-accueil-1-officiel-compte-v1';",1)
+w=w.replace("'./index.html',","'./index.html','./account-ui.js?v=20261213-4','./connected-entry.bundle.mjs?v=20261213-4',",1)
 (out/'sw.js').write_text(w)
 
 (out/'connected-entry.bundle.mjs').write_bytes(gzip.decompress((base/'connected-entry.bundle.mjs.gz').read_bytes()))

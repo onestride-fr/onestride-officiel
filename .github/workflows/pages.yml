@@ -52,17 +52,17 @@ jobs:
           9aa7a37e75e64f0af51b3eafed6ebaed8f4448cdc4bf23c0498f40d7d8edefc6  sw.js
           085298cdb19827813d62b27931b2a4a179bf192a8302e31cc64295430d898cf7  manifest.webmanifest
           CHECKSUMS
-      - name: Préparer l’essai séparé de connexion Google
+      - name: Activer les comptes OneStride sur le domaine officiel
         shell: bash
         run: |
           set -euo pipefail
           python3 release/pilot/prepare.py site
           cd site
           sha256sum --check <<'PILOT_CHECKSUMS'
-          65426aec70c47221595ce1b388b0772b1701f20ba969721742d4737a8012b69b  account-ui.js
-          2448adef550f1de27d85ad086291086b563863a89843f45394755f91a5ef9928  connected-entry.bundle.mjs
-          01736d9cf1ea82005967248699f1231e180ab2631f4d4182aee2c29dd98ebb24  index.html
-          bf79e8204b1767f08f34fcd69db149b1ee43b9ccf58d1b08d5bbba5baab73c90  sw.js
+          d9b4fb726a3e77eeb30ecbfaa37e749a539f94268c432ddb4d6c91fd9c197f71  account-ui.js
+          fcf2925f91e0a2ee022de83bc9d8556a6afaeb6e0ad34d8649db5ce9269ded99  connected-entry.bundle.mjs
+          093e9158ef0c84787cfd867c3c8bfda7987588759e10414f4c14f017d23dcf53  index.html
+          6dc5a31a9f996aed9ca582dd49af3a9007c82527c75f0aefe74b1be573d51e4d  sw.js
           PILOT_CHECKSUMS
       - name: Configurer Pages
         uses: actions/configure-pages@v5
