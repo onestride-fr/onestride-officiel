@@ -68,6 +68,13 @@ jobs:
           gzip -dc release/pilot/rest_top_hold.patch.gz | patch --batch --forward -p1 --directory=site
           gzip -dc release/pilot/rest_top_approved.patch.gz | patch --batch --forward -p1 --directory=site
           gzip -dc release/pilot/regular_three.patch.gz | patch --batch --forward -p1 --directory=site
+          gzip -dc release/pilot/onestride_icon.patch.gz | patch --batch --forward -p1 --directory=site
+          install -m 0644 release/pilot/onestride-touch-r1.png site/apple-touch-icon.png
+          install -m 0644 release/pilot/onestride-touch-r1.png site/onestride-touch-r1.png
+          install -m 0644 release/pilot/onestride-192-r1.png site/icon-192.png
+          install -m 0644 release/pilot/onestride-192-r1.png site/onestride-192-r1.png
+          install -m 0644 release/pilot/onestride-512-r1.png site/icon-512.png
+          install -m 0644 release/pilot/onestride-512-r1.png site/onestride-512-r1.png
           CARD_ART=7c7d6c8927b1a9d5de08840bef3ecc8cd08254a5
           git -C source fetch --no-tags --depth=1 origin "$CARD_ART"
           mkdir -p card-art/demo2
@@ -81,16 +88,23 @@ jobs:
           sha256sum --check <<'PILOT_CHECKSUMS'
           77922a8ca08f557c5ab1979324e47f815b604fd6b30b13e287ce80b780d13d90  account-ui.js
           b22ff09e2c6799b766a359b52db3e1a4b65b12f4884c11faa48c0a8346c89a93  connected-entry.bundle.mjs
-          2d6b3119f05654dd3bbd73eedcc3f8e8c48281b5a41d10177a29e4d2dff1dec6  index.html
-          ed6cff7162b271d3d53a8248284ec39f82f6dc7c9d5d2c312cf972ea1a691af7  sw.js
+          7006f17e591cc165cc5d07c3751c67bd85ded815f8b2ac7bdd8a894c80f46953  index.html
+          28f5b070758a6363ee5a4a6b32907a8a16c8f8558a362b8259ad88b9a5b6c658  sw.js
           67b1bc7904e28884d14eca7fec6587a8e115a90bf6534d42f92418a03c0a7a32  onestride-journal-swipe.js
-          df272c03e17c4836ed2905cc3a185a0e66260791ccaf285b88648ce974383342  CHANGELOG.md
-          d306f9f3fe59e59cc1dbfab9d70732abf06618ff4791d501fae077279e9429cd  release-history.json
+          80ca3a09ae19ba4217bf810e4115d601ad8dbf0fbd23e14be3ddd370083220bb  CHANGELOG.md
+          4dcd2b72883c1a860052a1e9f3727489ff658d40ceaff0b40ad632c01ab211fb  release-history.json
           3b3e8b11869dd97325372b0072eb819b0040a009074701ec8521c0fec381de1f  release-history.js
-          c808fbaccc0ce69f91e3a684328fc872f2212b4233fbd81c40a076e8032e1236  VERSION
-          e667cf6a76d5f71488729e8570eff5190ef5e598da432c9c2d345bf04ac5a67c  BUILD_REVISION
+          c21698334b1e2308b8556ac1d10402342b8d3e837f65fa1c431eb23392824b1d  VERSION
+          3542344596c6d76dd6d4c3c847d2c5511e85dce77bbc4954574992cdbc543c9c  BUILD_REVISION
           27d56043698e1212dd60a1f7f9e67a80a5bcc17ae323080e1bc1972c266a4d6b  stride-session-ui.js
           e4fd0ed1f1feb0d5f55e9c869f02876e8c5a17ffe546e7254c12810c1b938d3f  stride-session-ui.css
+          7da1ed219ba174357d7c767c760af20cd6d5b93f75173d3af34426569cc41229  manifest.webmanifest
+          73607226576afdc0c2eb3840eb3a3b46040a612cb2288f8b102c7eac3c88f477  apple-touch-icon.png
+          65a5cd67712f8235164796ce88fb71b1eac04c3b81f2f13d6c17717e269fa00e  icon-192.png
+          7f84299a0e781f96b5e6d2588997624f8905eafc87e89f76ec24f4fe93338371  icon-512.png
+          73607226576afdc0c2eb3840eb3a3b46040a612cb2288f8b102c7eac3c88f477  onestride-touch-r1.png
+          65a5cd67712f8235164796ce88fb71b1eac04c3b81f2f13d6c17717e269fa00e  onestride-192-r1.png
+          7f84299a0e781f96b5e6d2588997624f8905eafc87e89f76ec24f4fe93338371  onestride-512-r1.png
           PILOT_CHECKSUMS
       - name: Configurer Pages
         uses: actions/configure-pages@v5
