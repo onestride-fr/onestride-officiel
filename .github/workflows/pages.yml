@@ -69,6 +69,7 @@ jobs:
           gzip -dc release/pilot/rest_top_approved.patch.gz | patch --batch --forward -p1 --directory=site
           gzip -dc release/pilot/regular_three.patch.gz | patch --batch --forward -p1 --directory=site
           gzip -dc release/pilot/onestride_icon.patch.gz | patch --batch --forward -p1 --directory=site
+          gzip -dc release/pilot/regular_recovery.patch.gz | patch --batch --forward -p1 --directory=site
           install -m 0644 release/pilot/onestride-touch-r1.png site/apple-touch-icon.png
           install -m 0644 release/pilot/onestride-touch-r1.png site/onestride-touch-r1.png
           install -m 0644 release/pilot/onestride-192-r1.png site/icon-192.png
@@ -88,14 +89,14 @@ jobs:
           sha256sum --check <<'PILOT_CHECKSUMS'
           77922a8ca08f557c5ab1979324e47f815b604fd6b30b13e287ce80b780d13d90  account-ui.js
           b22ff09e2c6799b766a359b52db3e1a4b65b12f4884c11faa48c0a8346c89a93  connected-entry.bundle.mjs
-          7006f17e591cc165cc5d07c3751c67bd85ded815f8b2ac7bdd8a894c80f46953  index.html
-          28f5b070758a6363ee5a4a6b32907a8a16c8f8558a362b8259ad88b9a5b6c658  sw.js
+          f46eb4d0fd02a229a3613170ca68b9b7b728ec6726ac03b04127f37c4f8fc8f3  index.html
+          72ab805675027852359a371bb25e1c5179c17e1f38f46fa45ca0f5f899f07f3d  sw.js
           67b1bc7904e28884d14eca7fec6587a8e115a90bf6534d42f92418a03c0a7a32  onestride-journal-swipe.js
-          80ca3a09ae19ba4217bf810e4115d601ad8dbf0fbd23e14be3ddd370083220bb  CHANGELOG.md
-          4dcd2b72883c1a860052a1e9f3727489ff658d40ceaff0b40ad632c01ab211fb  release-history.json
+          bfc0482b22585297085f36c29e0371a21d5d518fb1f3a72c73b615fd9f33daea  CHANGELOG.md
+          2fb14ba10c99a1a31386dcdd15c1d972d4dd088082270348fa86ccf0556fac42  release-history.json
           3b3e8b11869dd97325372b0072eb819b0040a009074701ec8521c0fec381de1f  release-history.js
-          c21698334b1e2308b8556ac1d10402342b8d3e837f65fa1c431eb23392824b1d  VERSION
-          3542344596c6d76dd6d4c3c847d2c5511e85dce77bbc4954574992cdbc543c9c  BUILD_REVISION
+          22e988bfb2127d8584cc829f76868c2c85e138af32fe0989b29f7580b88a00a5  VERSION
+          556c3158e0ea3b7f3d6beb2592b5c65cdd1b9f7b9583f7a2b1c6a193f3362059  BUILD_REVISION
           27d56043698e1212dd60a1f7f9e67a80a5bcc17ae323080e1bc1972c266a4d6b  stride-session-ui.js
           e4fd0ed1f1feb0d5f55e9c869f02876e8c5a17ffe546e7254c12810c1b938d3f  stride-session-ui.css
           7da1ed219ba174357d7c767c760af20cd6d5b93f75173d3af34426569cc41229  manifest.webmanifest
