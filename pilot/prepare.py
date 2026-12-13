@@ -1,0 +1,100 @@
+from pathlib import Path
+import gzip, re, shutil, sys
+base=Path(__file__).resolve().parent
+out=Path(sys.argv[1]).resolve()
+key=(base/'public-key.txt').read_text().strip()
+assert re.fullmatch(r'sb_publishable_[A-Za-z0-9_-]+',key)
+h=(out/'index.html').read_text()
+def once(a,b):
+ global h
+ assert h.count(a)==1,a
+ h=h.replace(a,b)
+once("function strideDemoAccountCreate(){return window.StrideBackupPreview?window.StrideBackupPreview.show('create'):newProfile()}","function strideDemoAccountCreate(){return window.OneStrideAccount?OneStrideAccount.show('create'):newProfile()}")
+once("+strideRestoreMarkup('welcomeRestore')+'</div>'","+(window.OneStrideAccount?btn('Récupérer mon profil',\"OneStrideAccount.show('recover')\"):'')+strideRestoreMarkup('welcomeRestore')+'</div>'")
+once("profiles.items[id]=p;document.getElementById('createprofile').remove();if(first)","profiles.items[id]=p;const createdForm=document.getElementById('createprofile');createdForm.remove();if(first)")
+once("enterHome()}else switchProfile(id)}","enterHome()}else await switchProfile(id);window.OneStrideAccount?.formCreated(id,createdForm)}")
+once("window.StrideGooglePilot?.queue();if(profiles.current==='initial')","window.StrideGooglePilot?.queue();window.OneStrideAccount?.queue();if(profiles.current==='initial')")
+once("async function newProfile(){await syncGyms()","async function newProfile(){await syncGyms()")
+h=h.replace("btn('Modifier mon profil','editLocalProfile()')+","btn('Modifier mon profil','editLocalProfile()')+(window.OneStrideAccount?btn('Récupérer un autre profil',\"document.getElementById('profilepicker').remove();OneStrideAccount.show('recover')\"):'')+(window.OneStrideAccount&&!profiles.items[profiles.current].accountId?btn('Sauvegarder ce profil',\"document.getElementById('profilepicker').remove();OneStrideAccount.show('attach')\"):'')+",1)
+a="""
+window.OneStrideConnectedBridge={
+ active(){return profiles.current},
+ all(){return profiles.items},
+ current(){const id=profiles.current;return id?{id,isLocked:!!profiles.items[id]?.credential}:null},
+ configure(){return newProfile()},
+ mark(id,account,rev){
+  const before=profiles.items[id];if(!before||before.accountId&&before.accountId!==account)throw Error('Profil changé');
+  const next={...profiles,items:{...profiles.items,[id]:{...before,accountId:account,backupRevision:rev}}};
+  localStorage.setItem(profileKey,JSON.stringify(next));profiles=next;
+ },
+ restore({account,backup,localId}){
+  if(d.active||localId||Object.values(profiles.items).some(p=>p.accountId===account))throw Error('Ce profil est déjà sur cet appareil.');
+  const id=crypto.randomUUID();
+  const data=strideBackupData(structuredClone(backup.profile.data));
+  const next={...profiles,current:id,items:{...profiles.items,[id]:{name:backup.profile.name,accountId:account,backupRevision:backup.revision,data}}};
+  localStorage.setItem(profileKey,JSON.stringify(next));profiles=next;d=next.items[id].data;bootProfile();
+ },
+ offerDraft(id,read){
+  if(profiles.current!==id||d.active||!d.strideBackupRecovery)return;
+  document.getElementById('onestride-recovery-draft')?.remove();
+  const g=document.createElement('dialog');g.id='onestride-recovery-draft';
+  const heading=document.createElement('h2');heading.textContent='Séance en pause';
+  const hint=document.createElement('p');hint.textContent='Une séance était en cours lors de la dernière sauvegarde. Ne la poursuis pas en même temps sur l’autre appareil.';
+  const primary=document.createElement('button');primary.className='primary';primary.textContent='Reprendre la séance ici';
+  primary.onclick=()=>{
+   if(profiles.current!==id||d.active||!d.strideBackupRecovery)return;
+   const a=read();
+   if(!a||!coachScreenAllows(d.coachScreen)||readinessState().level==='stop'||a.partial||a.feedback?.stopReason==='pain'||a.logs.some(x=>x.feel==='pain')||a.plan.slice(a.i).some(k=>!safeAvailable(k))){
+    hint.textContent='Cette séance ne peut pas être reprise telle quelle. La copie a été conservée.';return;
+   }
+   d.active=a;delete d.strideBackupRecovery;save();g.remove();show('train');
+  };
+  const cancel=document.createElement('button');cancel.textContent='Garder en pause';cancel.onclick=()=>g.remove();
+  g.append(heading,hint,primary,cancel);document.body.appendChild(g);if(!document.querySelector('dialog[open]'))g.showModal();else g.remove();
+ },
+ status(id,state){
+  if(profiles.current!==id)return;
+  const labels={saved:'Sauvegarde en ligne mise à jour',saving:'Sauvegarde en cours…','not-saved':'Sauvegarde non confirmée. Tes données restent sur cet appareil.','needs-review':'Reconnecte ce profil pour vérifier la sauvegarde.','conflict':'Une autre version existe en ligne. Aucune séance locale n’a été écrasée.'};
+  if(!labels[state])return;
+  let p=document.getElementById('onestride-account-status');if(!p){p=document.createElement('p');p.id='onestride-account-status';p.setAttribute('role','status');app.before(p);}
+  p.textContent=labels[state];
+ },
+ problem(message){
+  const p=document.createElement('p');p.setAttribute('role','alert');p.textContent=message;app.prepend(p);
+ },
+ paint(){if(!profiles.current)bootProfile()}
+};
+"""
+once('strideInstallStockCoach();strideInstallExerciseGallery();strideBindWakeEvents();',a+'strideInstallStockCoach();strideInstallExerciseGallery();strideBindWakeEvents();')
+once('</head>','<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="onestride-auth-public" content="'+key+'"><script src="./account-ui.js" defer></script><script type="module" src="./connected-entry.bundle.mjs"></script></head>')
+(out/'index.html').write_text(h)
+h=(out/'index.html').read_text()
+assert h.count("const strideStorageKey='stride-officiel-web-v1';")==1
+h=h.replace("const strideStorageKey='stride-officiel-web-v1';","const strideStorageKey=window.OneStridePilotEnabled?'onestride-officiel-pilote-v1':'stride-officiel-web-v1';")
+inline="""<script>
+window.OneStridePilotEnabled=false;
+try{
+ if(location.origin==='https://onestride.fr'){
+  const url=new URL(location.href),key='onestride-officiel-pilote-actif-v1';
+  if(url.searchParams.get('essai-compte')==='google') sessionStorage.setItem(key,'1');
+  window.OneStridePilotEnabled=sessionStorage.getItem(key)==='1';
+ }
+}catch{}
+</script>"""
+assert h.count('<meta name="robots" content="noindex">')==1
+h=h.replace('<meta name="robots" content="noindex">',inline)
+h=h.replace('<script type="module" src="./connected-entry.bundle.mjs"></script>',"""<script type="module">
+if(window.OneStridePilotEnabled) import('./connected-entry.bundle.mjs').catch(()=>{
+ const p=document.createElement('p');p.setAttribute('role','alert');p.textContent='Connexion temporairement indisponible. Réessaie sans effacer tes données.';document.getElementById('app')?.prepend(p);
+});
+</script>""")
+h=h.replace("OneStrideAccount.show('create'):newProfile()", "OneStrideAccount.show('create'):window.OneStridePilotEnabled?alert('Connexion en cours de chargement. Réessaie dans un instant.'):newProfile()")
+(out/'index.html').write_text(h)
+w=(out/'sw.js').read_text()
+w=w.replace("-catalogue-5-accueil-1';","-catalogue-5-accueil-1-essai-google-v1';",1)
+w=w.replace("'./index.html',","'./index.html','./account-ui.js','./connected-entry.bundle.mjs',",1)
+(out/'sw.js').write_text(w)
+
+(out/'connected-entry.bundle.mjs').write_bytes(gzip.decompress((base/'connected-entry.bundle.mjs.gz').read_bytes()))
+shutil.copy(base/'account-ui.js',out/'account-ui.js')
+assert not (out/'preview-only.js').exists()
