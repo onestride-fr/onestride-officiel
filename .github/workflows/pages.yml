@@ -1,6 +1,9 @@
 name: Publier OneStride officiel
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pages.yml']
 
 permissions:
   contents: read
@@ -19,20 +22,25 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
+      - name: Lire la préparation de la version officielle
+        uses: actions/checkout@v6
+        with:
+          path: release
+          persist-credentials: false
       - name: Préparer le site officiel
         shell: bash
         run: |
           set -euo pipefail
-          SOURCE=2e8bb03d3ffb5670d2c2fb6db5cea30276330afd
-          OFFICIAL=51b90a3cbf847a6ca0a1a994b59227abde82c906
+          SOURCE=c09d7a02c4fd312ed67ed3e0c54ec39e1cf4b6f5
+          OFFICIAL=807ae0648d5354d0847ab6acbc5de8fda3dacfd0
           git init -q source
           git -C source remote add origin https://github.com/onestride-fr/stride.git
           git -C source fetch --no-tags --depth=1 origin "$SOURCE" "$OFFICIAL"
           git -C source checkout -q --detach "$SOURCE"
-          test "$(tr -d '[:space:]' < source/ops/stride-official-source.txt)" = "$OFFICIAL"
+          test "$(git -C source rev-parse "$OFFICIAL:demo2")" = 'fb2fe92c39639e073c6b8fb07b345eb34d1884ca'
           mkdir snapshot
           git -C source archive --format=tar "$OFFICIAL" demo2 | tar -xf - -C snapshot
-          python3 source/ops/build-stride-official.py snapshot/demo2 site --icon source/ops/official-icons
+          python3 release/prepare.py snapshot/demo2 source/ops site
           printf '%s\n' "$OFFICIAL" > site/BUILD.txt
           rm -f site/avatars-test.html
           touch site/.nojekyll
@@ -40,9 +48,9 @@ jobs:
           test ! -d site/animation-lab
           cd site
           sha256sum --check <<'CHECKSUMS'
-          9030d90c12d9eaee6ecdf9067f161dace0996e52b5561708379b6575140b91c5  index.html
-          3f2eb9276817e07fa38d274e62f2b27d1a6313b411f4c825848cf047dbca8747  sw.js
-          88e97c3937b1f88262b6c723e879fd5da2c8e78e27f1a115a89bebd07f05dd13  manifest.webmanifest
+          3db2be9bc59ebec1b1af1d4cf0a67a324c811c23350c2ea90d92a9c6877fd1b5  index.html
+          9aa7a37e75e64f0af51b3eafed6ebaed8f4448cdc4bf23c0498f40d7d8edefc6  sw.js
+          085298cdb19827813d62b27931b2a4a179bf192a8302e31cc64295430d898cf7  manifest.webmanifest
           CHECKSUMS
       - name: Configurer Pages
         uses: actions/configure-pages@v5
