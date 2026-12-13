@@ -67,6 +67,7 @@ jobs:
           gzip -dc release/pilot/workout_parity.patch.gz | patch --batch --forward -p1 --directory=site
           gzip -dc release/pilot/rest_top_hold.patch.gz | patch --batch --forward -p1 --directory=site
           gzip -dc release/pilot/rest_top_approved.patch.gz | patch --batch --forward -p1 --directory=site
+          gzip -dc release/pilot/regular_three.patch.gz | patch --batch --forward -p1 --directory=site
           CARD_ART=7c7d6c8927b1a9d5de08840bef3ecc8cd08254a5
           git -C source fetch --no-tags --depth=1 origin "$CARD_ART"
           mkdir -p card-art/demo2
@@ -80,14 +81,14 @@ jobs:
           sha256sum --check <<'PILOT_CHECKSUMS'
           77922a8ca08f557c5ab1979324e47f815b604fd6b30b13e287ce80b780d13d90  account-ui.js
           b22ff09e2c6799b766a359b52db3e1a4b65b12f4884c11faa48c0a8346c89a93  connected-entry.bundle.mjs
-          bb30900126f278be923dd2b1be4246685c07aef8ddafd27231f66b14a989a687  index.html
-          fff8384028e9a8977e80474e1dcf8dedd10fbb6f9520dc1904127a2afb6e84b5  sw.js
+          2d6b3119f05654dd3bbd73eedcc3f8e8c48281b5a41d10177a29e4d2dff1dec6  index.html
+          ed6cff7162b271d3d53a8248284ec39f82f6dc7c9d5d2c312cf972ea1a691af7  sw.js
           67b1bc7904e28884d14eca7fec6587a8e115a90bf6534d42f92418a03c0a7a32  onestride-journal-swipe.js
-          408964e17017842fec032f486332c1f668807527e2b875923af375d8e69c9d0c  CHANGELOG.md
-          b45ee9575deff817d8e7633ef3ee4cdda9772a2e3ac4771023e697f49ee3726f  release-history.json
+          df272c03e17c4836ed2905cc3a185a0e66260791ccaf285b88648ce974383342  CHANGELOG.md
+          d306f9f3fe59e59cc1dbfab9d70732abf06618ff4791d501fae077279e9429cd  release-history.json
           3b3e8b11869dd97325372b0072eb819b0040a009074701ec8521c0fec381de1f  release-history.js
-          37310c7f348165122ccb9f4a854c29485395bb3af0659ba5a77be066c1511679  VERSION
-          4c032dab531cab577ea009c4104901a3d8cbbe66b8efc6598fe1e52315d80d96  BUILD_REVISION
+          c808fbaccc0ce69f91e3a684328fc872f2212b4233fbd81c40a076e8032e1236  VERSION
+          e667cf6a76d5f71488729e8570eff5190ef5e598da432c9c2d345bf04ac5a67c  BUILD_REVISION
           27d56043698e1212dd60a1f7f9e67a80a5bcc17ae323080e1bc1972c266a4d6b  stride-session-ui.js
           e4fd0ed1f1feb0d5f55e9c869f02876e8c5a17ffe546e7254c12810c1b938d3f  stride-session-ui.css
           PILOT_CHECKSUMS
