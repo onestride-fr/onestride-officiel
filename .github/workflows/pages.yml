@@ -59,18 +59,20 @@ jobs:
           python3 release/pilot/prepare.py site
           python3 release/pilot/shared_home.py site
           python3 release/pilot/shared_journal.py site
+          gzip -dc release/pilot/session_fixes.patch.gz | patch --batch --forward -p1 --directory=site
           cd site
           sha256sum --check <<'PILOT_CHECKSUMS'
           77922a8ca08f557c5ab1979324e47f815b604fd6b30b13e287ce80b780d13d90  account-ui.js
           b22ff09e2c6799b766a359b52db3e1a4b65b12f4884c11faa48c0a8346c89a93  connected-entry.bundle.mjs
-          cbdd21f57ac29e573e6281868ac1359ff3ab997a76b34569cf2e90feb0be6bd3  index.html
-          7a4386019e607458660c43cbd9cbcea1130c55d67de90003aaa5f638f00e6ce1  sw.js
+          16c7ab7eaf51c4cc83fe73e08f6c06eec4d97d57cb81632edfb72dc5941bd743  index.html
+          6dd8f438e57f2c26bfafb7fcd5310b86cf81302d7f0d35a7150a76c6c4c14d66  sw.js
           67b1bc7904e28884d14eca7fec6587a8e115a90bf6534d42f92418a03c0a7a32  onestride-journal-swipe.js
-          4bc8e5c042595eb8541dcc921a0f6ec7283dab702338ff557131c84d70162da8  CHANGELOG.md
-          9e90d528391137449a7678e2c28298ade4ef2e76c57e93810507fc15ef6996ac  release-history.json
+          b42098ea70e7f202041413097bb1c6b53befa3894c11be90116a327daf0e69f3  CHANGELOG.md
+          9c3250ee7f539ed3589053c9b3975c1e0efbe496fb2d94ca43764d1fcf5b9ef4  release-history.json
           3b3e8b11869dd97325372b0072eb819b0040a009074701ec8521c0fec381de1f  release-history.js
-          c62a5cc61ac4525935753f5ec284c0a052a4b1da4b3a3580dce2b7d77a2154ae  VERSION
-          b90206ee63e6dfee2b881817f949b59a1b3bfc08f51027e4ebc83c1284925ebf  BUILD_REVISION
+          d82f34ae9aa41bc4a0cb529a1ac0898fed09d6b479fb1cc44cb66c34f15ee84d  VERSION
+          72abc712e85317e90efd30cd001c80831d01163dde54e466d66b861f457c4115  BUILD_REVISION
+          469f81413a99797f65ac8f6bb4e8bd7c224a57a4b8d05fb813f4d34dcbcb11a2  stride-session-ui.js
           PILOT_CHECKSUMS
       - name: Configurer Pages
         uses: actions/configure-pages@v5
