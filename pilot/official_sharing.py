@@ -27,7 +27,7 @@ let name=field.value.trim();""")
     edit("btn('Préparer cette séance','strideSaveOnce()',true)+btn('Retour aux objectifs'",
          "btn('Préparer cette séance','strideSaveOnce()',true)+(strideShareAccount()?btn('Préparer et partager','strideSaveOnce(true)'):'')+btn('Retour aux objectifs'")
     edit("function strideOncePrescription(mins,q,preview=false){\n const previous=d.level",
-         "function strideOncePrescription(mins,q,preview=false){\n if(q.shareSnapshot)return strideRouteOrdered(strideShareFrozenSpec(q.shareSnapshot,{original:q}),strideRouteOnceKey(q,Number(q.duration)||mins),false);\n const previous=d.level")
+         "function strideOncePrescription(mins,q,preview=false){\n if(q.shareSnapshot)return strideRouteOrdered(strideShareFrozenSpec(q.shareSnapshot,{original:q}),strideRouteOnceKey(q,Number(q.duration)||mins),'preserve');\n const previous=d.level")
     edit("d.active={once:{focus:q.focus,easy:q.easy", "d.active={...(q.shareSnapshot?{isSharedWorkout:true,sharedPeer:(q.shareRecipients||[]).join(', ')}:{}),once:{focus:q.focus,easy:q.easy")
     edit("if(a.once){const q=d.strideOnce||a.once;", """if(a.sharedInviteId){
  d.strideSharedConsumed=[...new Set([...(d.strideSharedConsumed||[]),a.sharedInviteId])];

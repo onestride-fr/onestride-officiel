@@ -29,7 +29,7 @@ def route_preview(h,demo=False):
         j=fn.index(" }).join(''):'';",i)+len(" }).join(''):'';")
         return fn[:i]+' const entries=strideRouteRows(spec,'+editFlag+');'+fn[j:]
     a=change(a," const selector=document.createElement('template');selector.innerHTML=routeDuration();\n const target=Number(selector.content.querySelector('select')?.value)||strideDefaultDuration();"," const target=strideRouteTarget();")
-    a=change(a,'const spec=strideAtHome()||strideJunior()?strideHomePreview(current,i,target):coachPrescription(target,p);','const key=strideRouteProgramKey(p,target);\n const original=strideAtHome()||strideJunior()?strideHomePreview(current,i,target):coachPrescription(target,p);\n const spec=strideRouteOrdered(original,key,strideRouteFull(original));\n const editable=spec.plan?.filter(k=>!strideRouteFixed(k)).length>1;')
+    a=change(a,'const spec=strideAtHome()||strideJunior()?strideHomePreview(current,i,target):coachPrescription(target,p);','const key=strideRouteProgramKey(p,target);\n const spec=strideRouteProgramAt(current,i,target);\n const editable=spec.plan?.filter(k=>!strideRouteFixed(k)).length>1;')
     a=replace_entries(a,'editable')
     a=change(a,"</p>'+entries:","</p>'+strideRouteList(entries,editable):")
     a=change(a,'document.body.appendChild(dlg);dlg.showModal();','document.body.appendChild(dlg);if(editable)strideRouteBindEditor(dlg,spec,key);dlg.showModal();')
@@ -53,5 +53,7 @@ def route_preview(h,demo=False):
     fixed='q.sharedPlan' if demo else 'q.shareSnapshot'
     edit("choice.addEventListener('change',()=>{q.duration=Number(choice.value)||60;save();renderOnce();});", "if("+fixed+"){choice.disabled=true;choice.title='La durée de la séance partagée est fixée.';}else choice.addEventListener('change',()=>{q.duration=Number(choice.value)||60;save();renderOnce();});")
     edit("strideOnceEffortLabel(q))+'</p>'+btn('Voir les exercices','stridePreviewPreparedOnce()')","strideOnceEffortLabel(q))+' · '+strideRouteTarget()+' min</p>'+btn('Voir les exercices','stridePreviewPreparedOnce()')")
+    edit("const preview=home&&upcoming&&!active?strideHomePreview(p,i):null;", "const preview=upcoming&&!active?strideRouteProgramAt(p,i,strideRouteTarget()):null;")
+    edit("preview?.warnings.length","preview?.warnings?.length")
     edit('</head>',CSS+'</head>')
     return h

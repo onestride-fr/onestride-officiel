@@ -2,8 +2,16 @@
 function strideRouteFixed(k){
  return ['strideWarm','strideCool'].includes(k)||String(k).startsWith('strideVid')||(isTimed(k)&&!strideTimedSeries(k));
 }
-function strideRouteRegion(k){
+function strideRouteMuscle(k){
  const area=strideOncePlain(E[k]?.[1]||'');
+ if(/\bdos\b|dorsaux/.test(area))return 'dos';
+ if(/epaule/.test(area))return 'epaules';
+ if(/pec/.test(area))return 'pectoraux';
+ return area||'autres';
+}
+function strideRouteBlock(muscle){return /biceps|triceps|bras/.test(muscle)?'bras':muscle}
+function strideRouteRegion(k){
+ const area=strideRouteMuscle(k);
  if(/pec|\bdos\b|dorsaux|biceps|triceps|epaule|bras/.test(area))return 0;
  if(/cuisse|fessier|mollet|hanche|jambe|adduct|abduct/.test(area))return 1;
  return 2;
@@ -21,13 +29,24 @@ function strideRouteTarget(){
  const template=document.createElement('template');template.innerHTML=routeDuration();
  return Number(template.content.querySelector('select')?.value)||strideDefaultDuration();
 }
+function strideRouteProgramAt(program,i,target){
+ const p={...program,completed:i};
+ const spec=strideAtHome()||strideJunior()?strideHomePreview(program,i,target):coachPrescription(target,p);
+ return strideRouteOrdered(spec,strideRouteProgramKey(p,target),strideRouteFull(spec));
+}
 function strideRouteOrdered(spec,key,group){
  if(!spec?.valid||!spec.plan?.length)return spec;
  let plan=[...spec.plan];
  const indices=plan.flatMap((k,i)=>strideRouteFixed(k)?[]:[i]);
- if(group&&!Object.keys(spec.videoMeta||{}).length){
-  const sorted=indices.map(i=>plan[i]).sort((a,b)=>strideRouteRegion(a)-strideRouteRegion(b));
-  indices.forEach((i,j)=>{plan[i]=sorted[j]});
+ if(group!=='preserve'&&!Object.keys(spec.videoMeta||{}).length){
+  const blocks=new Map(), muscles=new Map();
+  const sorted=indices.map((i,order)=>{
+   const k=plan[i],muscle=strideRouteMuscle(k),block=strideRouteBlock(muscle);
+   if(!blocks.has(block))blocks.set(block,order);
+   if(!muscles.has(muscle))muscles.set(muscle,order);
+   return {k,region:group===true?strideRouteRegion(k):0,block:blocks.get(block),muscle:muscles.get(muscle),order};
+  }).sort((a,b)=>a.region-b.region||a.block-b.block||a.muscle-b.muscle||a.order-b.order);
+  indices.forEach((i,j)=>{plan[i]=sorted[j].k});
  }
  const order=d.strideSessionOrders?.[key];
  if(Array.isArray(order)&&order.length===indices.length&&new Set(order).size===indices.length&&indices.every(i=>order.includes(plan[i])))

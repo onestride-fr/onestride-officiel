@@ -68,7 +68,7 @@ function strideSharedPreview(id){
  const x=strideSharedEntry(id);if(!x)return;
  const details=Object.fromEntries(x.plan.steps.filter(z=>Object.hasOwn(E,z.k)).map(z=>[z.k,z]));
  const key=strideRouteSharedKey(id,x.plan.minutes),editable=x.state==='accepted'&&!d.active&&Object.keys(details).filter(k=>!strideRouteFixed(k)).length>1;
- const preview=strideRouteOrdered({valid:true,plan:Object.keys(details),details},key,false);
+ const preview=strideRouteOrdered({valid:true,plan:Object.keys(details),details},key,'preserve');
  const items=strideRouteList(strideRouteRows(preview,editable),editable);
 
  const js=JSON.stringify(id);
@@ -135,7 +135,7 @@ function strideShareFrozenSpec(snapshot,opts={}){
 }
 function strideSharedBegin(id){
  const row=strideSharedEntry(id);if(!row||row.state!=='accepted'||d.active||!strideSharedRows('accepted').includes(row))return;
- const x=strideRouteOrdered(strideShareFrozenSpec(row.plan,{receiver:true}),strideRouteSharedKey(id,row.plan.minutes),false);
+ const x=strideRouteOrdered(strideShareFrozenSpec(row.plan,{receiver:true}),strideRouteSharedKey(id,row.plan.minutes),'preserve');
  if(!x.valid){alert(x.warnings[0]);return;}
  if(!confirmInitialCoachScreen())return;
  document.getElementById('strideSharingPreview')?.remove();
