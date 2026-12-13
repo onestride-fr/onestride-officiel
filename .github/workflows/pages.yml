@@ -61,9 +61,13 @@ jobs:
           sha256sum --check <<'PILOT_CHECKSUMS'
           77922a8ca08f557c5ab1979324e47f815b604fd6b30b13e287ce80b780d13d90  account-ui.js
           b22ff09e2c6799b766a359b52db3e1a4b65b12f4884c11faa48c0a8346c89a93  connected-entry.bundle.mjs
-          8b8c6764375d812910b5497880f6c23605a80c2666e5b858f9701345449841c2  index.html
-          2e677d331cf3f75c3e637791c62df43f30432888d2e6d826fa9fac54dbd0d837  sw.js
+          4a785cbd7783691784697fce1c424c982ac5ffda8f8d81f34e4fb6dbfaf9349c  index.html
+          78da2ddde513290351ca922550f853e2ce29f987c1da4ff3d17ae0bb71aee5b5  sw.js
           67b1bc7904e28884d14eca7fec6587a8e115a90bf6534d42f92418a03c0a7a32  onestride-journal-swipe.js
+          941e53251059ecceff0023e366f447f627fa6a4b20dc25a5633f5886daf6f25d  CHANGELOG.md
+          84ea8cfff60ed3b7da128990c3f9f3c733317f211692171574bd94946d387627  release-history.json
+          3b3e8b11869dd97325372b0072eb819b0040a009074701ec8521c0fec381de1f  release-history.js
+          1e5b51cde515396a9fa762909cf8ca6584ccc564b325d2eebeea76175fe95c4d  VERSION
           PILOT_CHECKSUMS
       - name: Configurer Pages
         uses: actions/configure-pages@v5
