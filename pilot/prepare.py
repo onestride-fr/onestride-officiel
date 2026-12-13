@@ -37,6 +37,10 @@ window.OneStrideConnectedBridge={
  offerDraft(id,read){
   if(profiles.current!==id||d.active||!d.strideBackupRecovery)return;
   document.getElementById('onestride-recovery-draft')?.remove();
+  let open=document.getElementById('onestride-recovery-open');
+  if(!open){open=document.createElement('button');open.id='onestride-recovery-open';open.type='button';app.before(open);}
+  open.textContent='Une séance est en pause · voir la reprise';
+  open.onclick=()=>{if(profiles.current===id&&!d.active&&!g.open)g.showModal();};
   const g=document.createElement('dialog');g.id='onestride-recovery-draft';
   const heading=document.createElement('h2');heading.textContent='Séance en pause';
   const hint=document.createElement('p');hint.textContent='Une séance était en cours lors de la dernière sauvegarde. Ne la poursuis pas en même temps sur l’autre appareil.';
@@ -47,10 +51,10 @@ window.OneStrideConnectedBridge={
    if(!a||!coachScreenAllows(d.coachScreen)||readinessState().level==='stop'||a.partial||a.feedback?.stopReason==='pain'||a.logs.some(x=>x.feel==='pain')||a.plan.slice(a.i).some(k=>!safeAvailable(k))){
     hint.textContent='Cette séance ne peut pas être reprise telle quelle. La copie a été conservée.';return;
    }
-   d.active=a;delete d.strideBackupRecovery;save();g.remove();show('train');
+   d.active=a;delete d.strideBackupRecovery;save();g.remove();open.remove();show('train');
   };
-  const cancel=document.createElement('button');cancel.textContent='Garder en pause';cancel.onclick=()=>g.remove();
-  g.append(heading,hint,primary,cancel);document.body.appendChild(g);if(!document.querySelector('dialog[open]'))g.showModal();else g.remove();
+  const cancel=document.createElement('button');cancel.textContent='Garder en pause';cancel.onclick=()=>g.close();
+  g.append(heading,hint,primary,cancel);document.body.appendChild(g);if(!document.querySelector('dialog[open]'))g.showModal();
  },
  status(id,state){
   if(profiles.current!==id)return;
