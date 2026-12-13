@@ -15,13 +15,19 @@ once("profiles.items[id]=p;document.getElementById('createprofile').remove();if(
 once("enterHome()}else switchProfile(id)}","enterHome()}else await switchProfile(id);window.OneStrideAccount?.formCreated(id,createdForm)}")
 once("window.StrideGooglePilot?.queue();if(profiles.current==='initial')","window.StrideGooglePilot?.queue();window.OneStrideAccount?.queue();if(profiles.current==='initial')")
 once("async function newProfile(){await syncGyms()","async function newProfile(){await syncGyms()")
-h=h.replace("btn('Modifier mon profil','editLocalProfile()')+","btn('Modifier mon profil','editLocalProfile()')+(window.OneStrideAccount?btn('Récupérer un autre profil',\"document.getElementById('profilepicker').remove();OneStrideAccount.show('recover')\"):'')+(window.OneStrideAccount&&!profiles.items[profiles.current].accountId?btn('Sauvegarder ce profil',\"document.getElementById('profilepicker').remove();OneStrideAccount.show('attach')\"):'')+",1)
+h=h.replace("btn('Modifier mon profil','editLocalProfile()')+","btn('Modifier mon profil','editLocalProfile()')+(window.OneStrideAccount?btn('Récupérer un autre profil',\"document.getElementById('profilepicker').remove();OneStrideAccount.show('recover')\"):'')+(window.OneStrideAccount&&!profiles.items[profiles.current].accountId?btn('Sauvegarder ce profil',\"document.getElementById('profilepicker').remove();OneStrideAccount.show('attach')\"):'')+(window.OneStrideAccount&&profiles.items[profiles.current].accountId&&!profiles.items[profiles.current].fullBackup?btn('Compléter la sauvegarde',\"document.getElementById('profilepicker').remove();OneStrideAccount.fullPanel()\"):'')+",1)
 a="""
 window.OneStrideConnectedBridge={
  active(){return profiles.current},
  all(){return profiles.items},
  current(){const id=profiles.current;return id?{id,isLocked:!!profiles.items[id]?.credential}:null},
  configure(){return newProfile()},
+ grantFull(id){
+  const before=profiles.items[id];
+  if(!before||profiles.current!==id)throw Error('Profil changé.');
+  const next={...profiles,items:{...profiles.items,[id]:{...before,fullBackup:true}}};
+  localStorage.setItem(profileKey,JSON.stringify(next));profiles=next;
+ },
  mark(id,account,rev){
   const before=profiles.items[id];if(!before||before.accountId&&before.accountId!==account)throw Error('Profil changé');
   const next={...profiles,items:{...profiles.items,[id]:{...before,accountId:account,backupRevision:rev}}};
@@ -31,7 +37,7 @@ window.OneStrideConnectedBridge={
   if(d.active||localId||Object.values(profiles.items).some(p=>p.accountId===account))throw Error('Ce profil est déjà sur cet appareil.');
   const id=crypto.randomUUID();
   const data=strideBackupData(structuredClone(backup.profile.data));
-  const next={...profiles,current:id,items:{...profiles.items,[id]:{name:backup.profile.name,accountId:account,backupRevision:backup.revision,data}}};
+  const next={...profiles,current:id,items:{...profiles.items,[id]:{name:backup.profile.name,accountId:account,backupRevision:backup.revision,...(backup.profile.fullBackup?{fullBackup:true}:{}),data}}};
   localStorage.setItem(profileKey,JSON.stringify(next));profiles=next;d=next.items[id].data;bootProfile();
  },
  offerDraft(id,read){
@@ -70,7 +76,7 @@ window.OneStrideConnectedBridge={
 };
 """
 once('strideInstallStockCoach();strideInstallExerciseGallery();strideBindWakeEvents();',a+'strideInstallStockCoach();strideInstallExerciseGallery();strideBindWakeEvents();')
-once('</head>','<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="onestride-auth-public" content="'+key+'"><script src="./account-ui.js" defer></script><script type="module" src="./connected-entry.bundle.mjs"></script></head>')
+once('</head>','<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="onestride-auth-public" content="'+key+'"><script src="./account-ui.js?v=20261213-2" defer></script><script type="module" src="./connected-entry.bundle.mjs"></script></head>')
 (out/'index.html').write_text(h)
 h=(out/'index.html').read_text()
 assert h.count("const strideStorageKey='stride-officiel-web-v1';")==1
@@ -88,15 +94,15 @@ try{
 assert h.count('<meta name="robots" content="noindex">')==1
 h=h.replace('<meta name="robots" content="noindex">',inline)
 h=h.replace('<script type="module" src="./connected-entry.bundle.mjs"></script>',"""<script type="module">
-if(window.OneStridePilotEnabled) import('./connected-entry.bundle.mjs').catch(()=>{
+if(window.OneStridePilotEnabled) import('./connected-entry.bundle.mjs?v=20261213-2').catch(()=>{
  const p=document.createElement('p');p.setAttribute('role','alert');p.textContent='Connexion temporairement indisponible. Réessaie sans effacer tes données.';document.getElementById('app')?.prepend(p);
 });
 </script>""")
 h=h.replace("OneStrideAccount.show('create'):newProfile()", "OneStrideAccount.show('create'):window.OneStridePilotEnabled?alert('Connexion en cours de chargement. Réessaie dans un instant.'):newProfile()")
 (out/'index.html').write_text(h)
 w=(out/'sw.js').read_text()
-w=w.replace("-catalogue-5-accueil-1';","-catalogue-5-accueil-1-essai-google-v1';",1)
-w=w.replace("'./index.html',","'./index.html','./account-ui.js','./connected-entry.bundle.mjs',",1)
+w=w.replace("-catalogue-5-accueil-1';","-catalogue-5-accueil-1-essai-google-complet-v2';",1)
+w=w.replace("'./index.html',","'./index.html','./account-ui.js?v=20261213-2','./connected-entry.bundle.mjs?v=20261213-2',",1)
 (out/'sw.js').write_text(w)
 
 (out/'connected-entry.bundle.mjs').write_bytes(gzip.decompress((base/'connected-entry.bundle.mjs.gz').read_bytes()))

@@ -1,7 +1,7 @@
 /* OneStride auth UI; no OAuth or database implementation in the view. */
 (function(){
 'use strict';
-window.makeOneStrideAccountUI = function({begin, finish, current, configure, applyRestore, attach}){
+window.makeOneStrideAccountUI = function({begin, finish, current, configure, applyRestore, attach, enableFull}){
  let dlg, serial=0;
  const remove=()=>{dlg?.remove();dlg=null;serial++};
  const button=(area,title,fn,primary=false)=>{
@@ -32,7 +32,7 @@ window.makeOneStrideAccountUI = function({begin, finish, current, configure, app
   const ov=current();
   if(intent==='attach'&&(!ov||ov.isLocked))return;
   const pane=panel(intent==='create'?'Créer ton compte':intent==='recover'?'Récupérer ton profil':'Sauvegarder ce profil',
-   'Connecte-toi pour retrouver ton programme et tes séances sur un autre appareil. Tes photos et mesures restent ici.');
+   'Connecte-toi pour sauvegarder ou récupérer ton profil. Les photos restent sur cet appareil.');
   const google=button(pane.actions,'Continuer avec Google',()=>{},true);
   google.addEventListener('click',handle(pane,google,async()=>{
    const result=await begin({intent,localId:intent==='attach'?ov.id:null});
@@ -40,10 +40,17 @@ window.makeOneStrideAccountUI = function({begin, finish, current, configure, app
   }));
   button(pane.actions,'Retour',remove);
  }
+ const detail='OneStride sauvegardera sur ton compte privé ton programme, tes séances, tes statistiques, tes réglages et tes mesures, dont le poids et les mensurations. Les photos restent sur cet appareil.';
+ function fullPanel(){
+  const pane=panel('Sauvegarder toutes mes données',detail);
+  const allow=button(pane.actions,'J’accepte la sauvegarde complète',()=>{},true);
+  allow.addEventListener('click',handle(pane,allow,async()=>{await enableFull();if(live(pane))remove()}));
+  button(pane.actions,'Retour',remove);
+ }
  function resultView(r){
   if(r.action==='configure-new'){
-   const pane=panel('Compte connecté','Tu peux maintenant créer ton profil sportif.');
-   const next=button(pane.actions,'Configurer mon profil',()=>{},true);
+   const pane=panel('Compte connecté',detail);
+   const next=button(pane.actions,'J’accepte et je configure mon profil',()=>{},true);
    next.addEventListener('click',handle(pane,next,async()=>{await configure(r);if(live(pane))remove()}));
    button(pane.actions,'Retour',remove);
   }else if(r.action==='offer-restore'){
@@ -52,8 +59,8 @@ window.makeOneStrideAccountUI = function({begin, finish, current, configure, app
    restore.addEventListener('click',handle(pane,restore,async()=>{await applyRestore(r);if(live(pane))remove()}));
    button(pane.actions,'Retour',remove);
   }else if(r.action==='offer-initial-backup'){
-   const pane=panel('Activer la sauvegarde','Ce compte sauvegardera uniquement le profil que tu as sélectionné.');
-   const activate=button(pane.actions,'Activer pour ce profil',()=>{},true);
+   const pane=panel('Activer la sauvegarde de ce profil',detail);
+   const activate=button(pane.actions,'J’accepte et j’active la sauvegarde',()=>{},true);
    activate.addEventListener('click',handle(pane,activate,async()=>{await attach(r);if(live(pane))remove()}));
    button(pane.actions,'Retour',remove);
   }else if(r.action==='no-backup'){
@@ -64,6 +71,6 @@ window.makeOneStrideAccountUI = function({begin, finish, current, configure, app
    button(pane.actions,'Retour',remove,true);
   }
  }
- return {show, async resume(){const r=await finish();if(r)resultView(r)}};
+ return {show,fullPanel, async resume(){const r=await finish();if(r)resultView(r)}};
 };
 })();
