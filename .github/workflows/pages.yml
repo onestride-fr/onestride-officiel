@@ -151,6 +151,21 @@ jobs:
             text = text.replace(old, old + '-restore1')
            path.write_text(text)
           PY
+      - name: Intégrer le correctif des statistiques et tester le seuil de trois séances
+        shell: bash
+        run: |
+          set -euo pipefail
+          gzip -dc release/pilot/personal_index.patch.gz | patch --batch --forward -p1 --directory=site
+          node release/pilot/personal-index-test.cjs site
+          cd site
+          sha256sum --check <<'STATS_CHECKSUMS'
+          a61f2411fa85f4f0e1578763ef51538dfa920119b19cb078b0b158f368a84008  index.html
+          8c39106d9d95158ada3feb8deceb258701802b7c905fc09c15f81db0ae61eec0  sw.js
+          091d55b64de2013341ba60beea22ca1392e1c258d68ff2aa2e8f901cf9723d63  VERSION
+          3d4341b573a5f0b1b76f3c37086bc51ef2bab0d143f9605286ff8f63081944d7  BUILD_REVISION
+          e9193d45a4116abf08de3445b46c9143fd90130c27e427f9fcf1f565f212d455  CHANGELOG.md
+          aef1fc1324e8cbaa30e3b95d109414dbea48e68590820223b72268ceb71b8a10  release-history.json
+          STATS_CHECKSUMS
       - name: Configurer Pages
         uses: actions/configure-pages@v5
       - name: Charger uniquement le site officiel
