@@ -106,6 +106,17 @@ jobs:
           73607226576afdc0c2eb3840eb3a3b46040a612cb2288f8b102c7eac3c88f477  onestride-touch-r1.png
           65a5cd67712f8235164796ce88fb71b1eac04c3b81f2f13d6c17717e269fa00e  onestride-192-r1.png
           7f84299a0e781f96b5e6d2588997624f8905eafc87e89f76ec24f4fe93338371  onestride-512-r1.png
+          c020ed6f81c0f42e916ec728e484df2c61a2271a09f89cdb8a89dab086083e2f  avatar-amethyste-v1.js
+          f6e3d631873a4858a38ff8ae08bfce1b660769b76687ebae5dad39ae2f4f3b05  avatar-roster-v1.js
+          bc0768ffc1dbf1b1627e03d3df9c3780b967a6e6b1a80567c26a123b4c21edb6  avatars-validated.js
+          adb6c9e0b7bc7dea11dde111411af4f9dc5e460889603ac8f684ee98913cb645  exercise-mannequins-v7.js
+          0944b0f6058ea6b8aaa140c4139aa4b78af5e7ea7070b231cacd1d9cf9db9dad  stride-coach-stock.js
+          f9f48d2e1327d30a2d36c80bf373cd81a2a27089574d0c2da551c55efe235f4b  stride-gym-reports.js
+          b514363a59bd1e287433101ebc91dfb6399971d07ee35988add543b2b1d0304e  stride-home-card-roster.js
+          e19bfc8d1a191a79ebb7a79b170889160efb7a3440320c1935062f5bf05ec341  stride-home-card.js
+          4ac11a2492773f9e40522a19ed4e5c3706035a1c8a2649b6c8d743dca1bfa80b  stride-muscle-zone-data.js
+          911cbaaa696e31b4d01701207b0d5d18b598125c8c4d352147ef95ba14249074  stride-muscle-zone-display.js
+          709bc4bb84b203ef85d04ef30fb19ba9e7f31e063469589b1828ef24c9b534ad  stride-offline-media.js
           PILOT_CHECKSUMS
       - name: Configurer Pages
         uses: actions/configure-pages@v5
