@@ -118,6 +118,39 @@ jobs:
           911cbaaa696e31b4d01701207b0d5d18b598125c8c4d352147ef95ba14249074  stride-muscle-zone-display.js
           709bc4bb84b203ef85d04ef30fb19ba9e7f31e063469589b1828ef24c9b534ad  stride-offline-media.js
           PILOT_CHECKSUMS
+      - name: Rafraîchir les URL des trois scripts affectés
+        shell: bash
+        run: |
+          python3 - site <<'PY'
+          from pathlib import Path
+          import hashlib, sys
+          root = Path(sys.argv[1])
+          aliases = {
+           'release-history.js': 'release-history.js',
+           'stride-coach-stock.js?v=1.1.2': 'stride-coach-stock.js',
+           'stride-session-ui.js?v=r68-demo-framing': 'stride-session-ui.js',
+          }
+          for file in ('index.html', 'sw.js'):
+           path = root / file
+           text = path.read_text()
+           for old, original in aliases.items():
+            data = (root / original).read_bytes()
+            if not data:
+             raise RuntimeError(f'Empty script: {original}')
+            name = original[:-3] + '.' + hashlib.sha256(data).hexdigest()[:12] + '.js'
+            (root / name).write_bytes(data)
+            closing = chr(34) if file == 'index.html' else chr(39)
+            token = './' + old + closing
+            if text.count(token) != 1:
+             raise RuntimeError(f'Unexpected script reference in {file}: {old}')
+            text = text.replace(token, './' + name + closing)
+           if file == 'sw.js':
+            old = 'stride-officiel-shell-v1.2.14-catalogue-5-accueil-1-officiel-compte-v26'
+            if text.count(old) != 1:
+             raise RuntimeError('Unexpected shell cache key')
+            text = text.replace(old, old + '-restore1')
+           path.write_text(text)
+          PY
       - name: Configurer Pages
         uses: actions/configure-pages@v5
       - name: Charger uniquement le site officiel
