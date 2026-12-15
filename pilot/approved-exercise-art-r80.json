@@ -1,0 +1,6481 @@
+{
+  "sourceCommit": "042497dd514495f59de2bd50de0771a8b049e3da",
+  "sourceRegistry": "46adb67fa58ac1b4bed844263bed90f07331573c",
+  "sourceOfficial": "717181c5ba83c1b3c995649d58ee3f03bed373e7",
+  "version": "1.2.20",
+  "revision": "r80",
+  "avatars": {
+    "emerald-h": {
+      "entries": {
+        "bike": [
+          [
+            "emerald-h-bike-fixed-r4.webp",
+            0,
+            720,
+            720,
+            720,
+            ""
+          ]
+        ],
+        "press": [
+          [
+            "emerald-press-r6.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-press-r6.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "row": [
+          [
+            "emerald-row-r2.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-row-r2.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "leg": [
+          [
+            "emerald-leg-r2.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-leg-r2.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "curl": [
+          [
+            "emerald-curl-r3.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-curl-r3.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "dead": [
+          [
+            "emerald-dead-r5.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Centre"
+          ],
+          [
+            "emerald-dead-r5.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Côté A"
+          ],
+          [
+            "emerald-dead-r5.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Centre"
+          ],
+          [
+            "emerald-dead-opposite-r6.webp",
+            0,
+            887,
+            887,
+            887,
+            "Côté B"
+          ]
+        ],
+        "lat": [
+          [
+            "emerald-lat-r6.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-lat-r6.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "pec": [
+          [
+            "emerald-pec-r1.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-pec-r1.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "ham": [
+          [
+            "emerald-ham-r4.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-ham-r4.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "tri": [
+          [
+            "emerald-tri-r4.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-tri-r4.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "pal": [
+          [
+            "emerald-pal-r3.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-pal-r3.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "cardio-1": [
+          [
+            "emerald-cardio-1-r2.webp",
+            0,
+            960,
+            960,
+            960,
+            ""
+          ]
+        ],
+        "cardio-2": [
+          [
+            "emerald-h-ergellip-fixed-r7.webp",
+            0,
+            887,
+            887,
+            887,
+            ""
+          ]
+        ],
+        "hip": [
+          [
+            "emerald-hip-r3.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-hip-r3.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "abduct": [
+          [
+            "emerald-abduct-r4.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-abduct-r4.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "kick": [
+          [
+            "emerald-kick-r5.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-kick-r5.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "shoulder": [
+          [
+            "emerald-shoulder-r2.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-shoulder-r2.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "rear": [
+          [
+            "emerald-rear-r1.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-rear-r1.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "calf": [
+          [
+            "emerald-calf-r5.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-calf-r5.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "incline": [
+          [
+            "emerald-incline-r4.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-incline-r4.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "decline": [
+          [
+            "emerald-decline-r2.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-decline-r2.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "cablefly": [
+          [
+            "emerald-cablefly-r2.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-cablefly-r2.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "dbpress": [
+          [
+            "emerald-dbpress-r5.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-dbpress-r5.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "highrow": [
+          [
+            "emerald-highrow-r1.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-highrow-r1.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "lowrow": [
+          [
+            "emerald-lowrow-r3.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-lowrow-r3.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "pullover": [
+          [
+            "emerald-pullover-r4.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-pullover-r4.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "assistpull": [
+          [
+            "emerald-assistpull-r2.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-assistpull-r2.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "straightpull": [
+          [
+            "emerald-straightpull-r4.webp",
+            0,
+            941,
+            1882,
+            836,
+            "Avant"
+          ],
+          [
+            "emerald-straightpull-r4.webp",
+            941,
+            941,
+            1882,
+            836,
+            "Après"
+          ]
+        ],
+        "lateral": [
+          [
+            "emerald-lateral-r4.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-lateral-r4.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "dblateral": [
+          [
+            "emerald-dblateral-r1.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-dblateral-r1.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "facepull": [
+          [
+            "emerald-facepull-r7.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-facepull-r7.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "preacher": [
+          [
+            "emerald-preacher-r1.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-preacher-r1.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "hammercurl": [
+          [
+            "emerald-hammercurl-r3.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-hammercurl-r3.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "cablecurl": [
+          [
+            "emerald-cablecurl-r5.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-cablecurl-r5.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "triext": [
+          [
+            "emerald-triext-r1.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-triext-r1.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "overheadtri": [
+          [
+            "emerald-overheadtri-r2.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-overheadtri-r2.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "assistdip": [
+          [
+            "emerald-assistdip-r4.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-assistdip-r4.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "legext": [
+          [
+            "emerald-legext-r2.webp",
+            0,
+            720,
+            1440,
+            720,
+            "Avant"
+          ],
+          [
+            "emerald-legext-r2.webp",
+            720,
+            720,
+            1440,
+            720,
+            "Après"
+          ]
+        ],
+        "hack": [
+          [
+            "emerald-hack-r4.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-hack-r4.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "belt": [
+          [
+            "emerald-belt-r3.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-belt-r3.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "adduct": [
+          [
+            "emerald-adduct-r4.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-adduct-r4.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "lyingham": [
+          [
+            "emerald-lyingham-r3.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-lyingham-r3.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "standingham": [
+          [
+            "emerald-standingham-r3.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-standingham-r3.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "glutebridge": [
+          [
+            "emerald-glutebridge-r1.webp",
+            0,
+            1086,
+            2172,
+            724,
+            "Avant"
+          ],
+          [
+            "emerald-glutebridge-r1.webp",
+            1086,
+            1086,
+            2172,
+            724,
+            "Après"
+          ]
+        ],
+        "cablekick": [
+          [
+            "emerald-cablekick-r6.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-cablekick-r6.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "seatedcalf": [
+          [
+            "emerald-seatedcalf-r3.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-seatedcalf-r3.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "crunch": [
+          [
+            "emerald-crunch-r3.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-crunch-r3.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "plank": [
+          [
+            "emerald-plank-r1.webp",
+            0,
+            1774,
+            1774,
+            887,
+            ""
+          ]
+        ],
+        "bird": [
+          [
+            "emerald-strideCorePlay-2-r5.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Centre"
+          ],
+          [
+            "emerald-strideCorePlay-2-r5.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Côté A"
+          ],
+          [
+            "emerald-strideCorePlay-2-r5.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Centre"
+          ],
+          [
+            "emerald-h-bird-opposite-r6.webp",
+            0,
+            768,
+            768,
+            768,
+            "Côté B"
+          ]
+        ],
+        "backext": [
+          [
+            "emerald-backext-r1.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-backext-r1.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "cablepress": [
+          [
+            "emerald-cablepress-r2.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-cablepress-r2.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "cableflylow": [
+          [
+            "emerald-cableflylow-r3.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-cableflylow-r3.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "cableflyhigh": [
+          [
+            "emerald-cableflyhigh-r2.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-cableflyhigh-r2.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "cablebarcurl": [
+          [
+            "emerald-cablebarcurl-r5.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-cablebarcurl-r5.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "cableezcurl": [
+          [
+            "emerald-cableezcurl-r4.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-cableezcurl-r4.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "cablebartri": [
+          [
+            "emerald-tri-r1.webp",
+            0,
+            768,
+            1536,
+            1024,
+            "Avant"
+          ],
+          [
+            "emerald-tri-r1.webp",
+            768,
+            768,
+            1536,
+            1024,
+            "Après"
+          ]
+        ],
+        "cableone": [
+          [
+            "emerald-cableone-r3.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-cableone-r3.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "cablelat": [
+          [
+            "emerald-cablelat-r3.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-cablelat-r3.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "cablecrunch": [
+          [
+            "emerald-cablecrunch-r2.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-cablecrunch-r2.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "kbdead": [
+          [
+            "emerald-kbdead-r3.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-kbdead-r3.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "kbgoblet": [
+          [
+            "emerald-kbgoblet-r2.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-kbgoblet-r2.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "trxrow": [
+          [
+            "emerald-trxrow-r6.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-trxrow-r6.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "trxpress": [
+          [
+            "emerald-trxpress-r5.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-trxpress-r5.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "stepup": [
+          [
+            "emerald-stepup-r10.webp",
+            0,
+            887,
+            2661,
+            887,
+            "Départ au sol"
+          ],
+          [
+            "emerald-stepup-r10.webp",
+            887,
+            887,
+            2661,
+            887,
+            "Appui côté A"
+          ],
+          [
+            "emerald-stepup-r10.webp",
+            1774,
+            887,
+            2661,
+            887,
+            "Debout sur la marche"
+          ],
+          [
+            "emerald-stepup-r10.webp",
+            887,
+            887,
+            2661,
+            887,
+            "Appui côté A"
+          ],
+          [
+            "emerald-stepup-r10.webp",
+            0,
+            887,
+            2661,
+            887,
+            "Départ au sol"
+          ],
+          [
+            "emerald-h-stepup-opposite-r8.webp",
+            0,
+            887,
+            887,
+            887,
+            "Appui côté B"
+          ],
+          [
+            "emerald-stepup-r10.webp",
+            1774,
+            887,
+            2661,
+            887,
+            "Debout sur la marche"
+          ],
+          [
+            "emerald-h-stepup-opposite-r8.webp",
+            0,
+            887,
+            887,
+            887,
+            "Appui côté B"
+          ]
+        ],
+        "sledpush": [
+          [
+            "emerald-sledpush-r3.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-sledpush-r3.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "sandbaglift": [
+          [
+            "emerald-sandbaglift-r2.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-sandbaglift-r2.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "dbrow": [
+          [
+            "emerald-dbrow-r1.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-dbrow-r1.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "dbshoulder": [
+          [
+            "emerald-dbshoulder-r2.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-dbshoulder-r2.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "barbench": [
+          [
+            "emerald-barbench-r2.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-barbench-r2.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "ergrow": [
+          [
+            "emerald-ergrow-r1.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-ergrow-r1.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "ergski": [
+          [
+            "emerald-ergski-r4.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-ergski-r4.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "ergair": [
+          [
+            "emerald-ergair-r2.webp",
+            0,
+            960,
+            960,
+            960,
+            ""
+          ]
+        ],
+        "walkmill": [
+          [
+            "emerald-walkmill-r2.webp",
+            0,
+            1254,
+            1254,
+            1254,
+            ""
+          ]
+        ],
+        "ergellip": [
+          [
+            "emerald-h-ergellip-fixed-r7.webp",
+            0,
+            887,
+            887,
+            887,
+            ""
+          ]
+        ],
+        "ergstairs": [
+          [
+            "emerald-ergstairs-r2.webp",
+            0,
+            1254,
+            1254,
+            1254,
+            ""
+          ]
+        ],
+        "ropewaves": [
+          [
+            "emerald-ropewaves-r1.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-ropewaves-r1.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "wallpress": [
+          [
+            "emerald-wallpress-r2.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-wallpress-r2.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "cablelatbar": [
+          [
+            "emerald-cablelatbar-r4.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-cablelatbar-r4.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "mobilityShoulder": [
+          [
+            "emerald-mobilityShoulder-r1.webp",
+            0,
+            724,
+            2172,
+            724,
+            "Avant"
+          ],
+          [
+            "emerald-mobilityShoulder-r1.webp",
+            724,
+            724,
+            2172,
+            724,
+            "Milieu"
+          ],
+          [
+            "emerald-mobilityShoulder-r1.webp",
+            1448,
+            724,
+            2172,
+            724,
+            "Après"
+          ]
+        ],
+        "mobilityHip": [
+          [
+            "emerald-mobilityHip-r7.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-mobilityHip-r7.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "mobilityAnkle": [
+          [
+            "emerald-mobilityAnkle-r1.webp",
+            0,
+            724,
+            2172,
+            724,
+            "Avant"
+          ],
+          [
+            "emerald-mobilityAnkle-r1.webp",
+            724,
+            724,
+            2172,
+            724,
+            "Milieu"
+          ],
+          [
+            "emerald-mobilityAnkle-r1.webp",
+            1448,
+            724,
+            2172,
+            724,
+            "Après"
+          ]
+        ],
+        "strideWarm-1": [
+          [
+            "emerald-strideMarch-r2.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-strideMarch-r2.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "strideWarm-2": [
+          [
+            "emerald-mobilityShoulder-r1.webp",
+            0,
+            724,
+            2172,
+            724,
+            "Avant"
+          ],
+          [
+            "emerald-mobilityShoulder-r1.webp",
+            724,
+            724,
+            2172,
+            724,
+            "Milieu"
+          ],
+          [
+            "emerald-mobilityShoulder-r1.webp",
+            1448,
+            724,
+            2172,
+            724,
+            "Après"
+          ]
+        ],
+        "strideWarm-3": [
+          [
+            "emerald-strideWarm-3-r1.webp",
+            0,
+            724,
+            2172,
+            724,
+            "Avant"
+          ],
+          [
+            "emerald-strideWarm-3-r1.webp",
+            724,
+            724,
+            2172,
+            724,
+            "Milieu"
+          ],
+          [
+            "emerald-strideWarm-3-r1.webp",
+            1448,
+            724,
+            2172,
+            724,
+            "Après"
+          ]
+        ],
+        "strideCoord-1": [
+          [
+            "emerald-strideMarch-r2.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-strideMarch-r2.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "strideCoord-2": [
+          [
+            "emerald-strideCoord-2-r3.webp",
+            0,
+            724,
+            2172,
+            724,
+            "Avant"
+          ],
+          [
+            "emerald-strideCoord-2-r3.webp",
+            724,
+            724,
+            2172,
+            724,
+            "Milieu"
+          ],
+          [
+            "emerald-strideCoord-2-r3.webp",
+            1448,
+            724,
+            2172,
+            724,
+            "Après"
+          ]
+        ],
+        "strideBalance": [
+          [
+            "emerald-strideBalance-r2.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-strideBalance-r2.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "strideCool-1": [
+          [
+            "emerald-strideMarch-r2.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-strideMarch-r2.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "strideCool-2": [
+          [
+            "emerald-mobilityShoulder-r1.webp",
+            0,
+            724,
+            2172,
+            724,
+            "Avant"
+          ],
+          [
+            "emerald-mobilityShoulder-r1.webp",
+            724,
+            724,
+            2172,
+            724,
+            "Milieu"
+          ],
+          [
+            "emerald-mobilityShoulder-r1.webp",
+            1448,
+            724,
+            2172,
+            724,
+            "Après"
+          ]
+        ],
+        "strideCool-3": [
+          [
+            "emerald-strideWarm-3-r1.webp",
+            0,
+            724,
+            2172,
+            724,
+            "Avant"
+          ],
+          [
+            "emerald-strideWarm-3-r1.webp",
+            724,
+            724,
+            2172,
+            724,
+            "Milieu"
+          ],
+          [
+            "emerald-strideWarm-3-r1.webp",
+            1448,
+            724,
+            2172,
+            724,
+            "Après"
+          ]
+        ],
+        "strideDance": [
+          [
+            "emerald-strideDance-r2.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-strideDance-r2.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "strideRope": [
+          [
+            "emerald-strideRope-r2.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-strideRope-r2.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "strideSquat": [
+          [
+            "emerald-strideSquat-r1.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-strideSquat-r1.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "strideHinge": [
+          [
+            "emerald-strideHinge-r1.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-strideHinge-r1.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "strideMarch": [
+          [
+            "emerald-strideMarch-r2.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-strideMarch-r2.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "strideBox": [
+          [
+            "emerald-strideBox-r2.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Centre"
+          ],
+          [
+            "emerald-strideBox-r2.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Côté A"
+          ],
+          [
+            "emerald-strideBox-r2.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Centre"
+          ],
+          [
+            "emerald-strideBox-opposite-r3.webp",
+            0,
+            887,
+            887,
+            887,
+            "Côté B"
+          ]
+        ],
+        "strideCircuit-1": [
+          [
+            "emerald-strideSquat-r1.webp",
+            0,
+            887,
+            1774,
+            887,
+            "Avant"
+          ],
+          [
+            "emerald-strideSquat-r1.webp",
+            887,
+            887,
+            1774,
+            887,
+            "Après"
+          ]
+        ],
+        "strideCircuit-2": [
+          [
+            "emerald-strideWallPush-r1.webp",
+            0,
+            768,
+            1536,
+            1024,
+            "Avant"
+          ],
+          [
+            "emerald-strideWallPush-r1.webp",
+            768,
+            768,
+            1536,
+            1024,
+            "Après"
+          ]
+        ],
+        "strideCircuit-3": [
+          [
+            "emerald-strideCircuit-3-r2.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-strideCircuit-3-r2.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "strideAgility": [
+          [
+            "emerald-strideCoord-2-r2.webp",
+            0,
+            724,
+            2172,
+            724,
+            "Avant"
+          ],
+          [
+            "emerald-strideCoord-2-r2.webp",
+            724,
+            724,
+            2172,
+            724,
+            "Milieu"
+          ],
+          [
+            "emerald-strideCoord-2-r2.webp",
+            1448,
+            724,
+            2172,
+            724,
+            "Après"
+          ]
+        ],
+        "strideCorePlay-1": [
+          [
+            "emerald-glutebridge-r1.webp",
+            0,
+            1086,
+            2172,
+            724,
+            "Avant"
+          ],
+          [
+            "emerald-glutebridge-r1.webp",
+            1086,
+            1086,
+            2172,
+            724,
+            "Après"
+          ]
+        ],
+        "strideCorePlay-2": [
+          [
+            "emerald-strideCorePlay-2-r5.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Centre"
+          ],
+          [
+            "emerald-strideCorePlay-2-r5.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Côté A"
+          ],
+          [
+            "emerald-strideCorePlay-2-r5.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Centre"
+          ],
+          [
+            "emerald-bird-opposite-r5.webp",
+            0,
+            768,
+            768,
+            768,
+            "Côté B"
+          ]
+        ],
+        "strideCorePlay-3": [
+          [
+            "emerald-strideCorePlay-3-r2.webp",
+            0,
+            960,
+            960,
+            960,
+            ""
+          ]
+        ],
+        "strideWallPush": [
+          [
+            "emerald-strideWallPush-r1.webp",
+            0,
+            768,
+            1536,
+            1024,
+            "Avant"
+          ],
+          [
+            "emerald-strideWallPush-r1.webp",
+            768,
+            768,
+            1536,
+            1024,
+            "Après"
+          ]
+        ]
+      },
+      "files": [
+        "emerald-abduct-r4.webp",
+        "emerald-adduct-r4.webp",
+        "emerald-assistdip-r4.webp",
+        "emerald-assistpull-r2.webp",
+        "emerald-backext-r1.webp",
+        "emerald-barbench-r2.webp",
+        "emerald-belt-r3.webp",
+        "emerald-bird-opposite-r5.webp",
+        "emerald-cablebarcurl-r5.webp",
+        "emerald-cablecrunch-r2.webp",
+        "emerald-cablecurl-r5.webp",
+        "emerald-cableezcurl-r4.webp",
+        "emerald-cablefly-r2.webp",
+        "emerald-cableflyhigh-r2.webp",
+        "emerald-cableflylow-r3.webp",
+        "emerald-cablekick-r6.webp",
+        "emerald-cablelat-r3.webp",
+        "emerald-cablelatbar-r4.webp",
+        "emerald-cableone-r3.webp",
+        "emerald-cablepress-r2.webp",
+        "emerald-calf-r5.webp",
+        "emerald-cardio-1-r2.webp",
+        "emerald-crunch-r3.webp",
+        "emerald-curl-r3.webp",
+        "emerald-dblateral-r1.webp",
+        "emerald-dbpress-r5.webp",
+        "emerald-dbrow-r1.webp",
+        "emerald-dbshoulder-r2.webp",
+        "emerald-dead-opposite-r6.webp",
+        "emerald-dead-r5.webp",
+        "emerald-decline-r2.webp",
+        "emerald-ergair-r2.webp",
+        "emerald-ergrow-r1.webp",
+        "emerald-ergski-r4.webp",
+        "emerald-ergstairs-r2.webp",
+        "emerald-facepull-r7.webp",
+        "emerald-glutebridge-r1.webp",
+        "emerald-h-bike-fixed-r4.webp",
+        "emerald-h-bird-opposite-r6.webp",
+        "emerald-h-ergellip-fixed-r7.webp",
+        "emerald-h-stepup-opposite-r8.webp",
+        "emerald-hack-r4.webp",
+        "emerald-ham-r4.webp",
+        "emerald-hammercurl-r3.webp",
+        "emerald-highrow-r1.webp",
+        "emerald-hip-r3.webp",
+        "emerald-incline-r4.webp",
+        "emerald-kbdead-r3.webp",
+        "emerald-kbgoblet-r2.webp",
+        "emerald-kick-r5.webp",
+        "emerald-lat-r6.webp",
+        "emerald-lateral-r4.webp",
+        "emerald-leg-r2.webp",
+        "emerald-legext-r2.webp",
+        "emerald-lowrow-r3.webp",
+        "emerald-lyingham-r3.webp",
+        "emerald-mobilityAnkle-r1.webp",
+        "emerald-mobilityHip-r7.webp",
+        "emerald-mobilityShoulder-r1.webp",
+        "emerald-overheadtri-r2.webp",
+        "emerald-pal-r3.webp",
+        "emerald-pec-r1.webp",
+        "emerald-plank-r1.webp",
+        "emerald-preacher-r1.webp",
+        "emerald-press-r6.webp",
+        "emerald-pullover-r4.webp",
+        "emerald-rear-r1.webp",
+        "emerald-ropewaves-r1.webp",
+        "emerald-row-r2.webp",
+        "emerald-sandbaglift-r2.webp",
+        "emerald-seatedcalf-r3.webp",
+        "emerald-shoulder-r2.webp",
+        "emerald-sledpush-r3.webp",
+        "emerald-standingham-r3.webp",
+        "emerald-stepup-r10.webp",
+        "emerald-straightpull-r4.webp",
+        "emerald-strideBalance-r2.webp",
+        "emerald-strideBox-opposite-r3.webp",
+        "emerald-strideBox-r2.webp",
+        "emerald-strideCircuit-3-r2.webp",
+        "emerald-strideCoord-2-r2.webp",
+        "emerald-strideCoord-2-r3.webp",
+        "emerald-strideCorePlay-2-r5.webp",
+        "emerald-strideCorePlay-3-r2.webp",
+        "emerald-strideDance-r2.webp",
+        "emerald-strideHinge-r1.webp",
+        "emerald-strideMarch-r2.webp",
+        "emerald-strideRope-r2.webp",
+        "emerald-strideSquat-r1.webp",
+        "emerald-strideWallPush-r1.webp",
+        "emerald-strideWarm-3-r1.webp",
+        "emerald-tri-r1.webp",
+        "emerald-tri-r4.webp",
+        "emerald-triext-r1.webp",
+        "emerald-trxpress-r5.webp",
+        "emerald-trxrow-r6.webp",
+        "emerald-walkmill-r2.webp",
+        "emerald-wallpress-r2.webp"
+      ]
+    },
+    "emerald-f": {
+      "entries": {
+        "bike": [
+          [
+            "emerald-f-bike-r2.webp",
+            0,
+            768,
+            768,
+            768,
+            ""
+          ]
+        ],
+        "press": [
+          [
+            "emerald-f-press-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-press-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "row": [
+          [
+            "emerald-f-row-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-row-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "leg": [
+          [
+            "emerald-f-leg-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-leg-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "curl": [
+          [
+            "emerald-f-curl-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-curl-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "dead": [
+          [
+            "emerald-f-dead-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Centre"
+          ],
+          [
+            "emerald-f-dead-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Côté A"
+          ],
+          [
+            "emerald-f-dead-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Centre"
+          ],
+          [
+            "emerald-f-dead-opposite-r2.webp",
+            0,
+            768,
+            768,
+            768,
+            "Côté B"
+          ]
+        ],
+        "lat": [
+          [
+            "emerald-f-lat-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-lat-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "pec": [
+          [
+            "emerald-f-pec-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-pec-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "ham": [
+          [
+            "emerald-f-ham-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-ham-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "tri": [
+          [
+            "emerald-f-tri-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-tri-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "pal": [
+          [
+            "emerald-f-pal-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-pal-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "cardio-1": [
+          [
+            "emerald-f-cardio-1-r1.webp",
+            0,
+            960,
+            960,
+            960,
+            ""
+          ]
+        ],
+        "cardio-2": [
+          [
+            "emerald-f-ergellip-r2.webp",
+            0,
+            768,
+            768,
+            768,
+            ""
+          ]
+        ],
+        "hip": [
+          [
+            "emerald-f-hip-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-hip-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "abduct": [
+          [
+            "emerald-f-abduct-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-abduct-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "kick": [
+          [
+            "emerald-f-kick-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-kick-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "shoulder": [
+          [
+            "emerald-f-shoulder-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-shoulder-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "rear": [
+          [
+            "emerald-f-rear-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-rear-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "calf": [
+          [
+            "emerald-f-calf-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-calf-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "incline": [
+          [
+            "emerald-f-incline-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-incline-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "decline": [
+          [
+            "emerald-f-decline-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-decline-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "cablefly": [
+          [
+            "emerald-f-cablefly-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-cablefly-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "dbpress": [
+          [
+            "emerald-f-dbpress-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-dbpress-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "highrow": [
+          [
+            "emerald-f-highrow-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-highrow-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "lowrow": [
+          [
+            "emerald-f-lowrow-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-lowrow-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "pullover": [
+          [
+            "emerald-f-pullover-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-pullover-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "assistpull": [
+          [
+            "emerald-f-assistpull-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-assistpull-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "straightpull": [
+          [
+            "emerald-f-straightpull-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-straightpull-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "lateral": [
+          [
+            "emerald-f-lateral-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-lateral-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "dblateral": [
+          [
+            "emerald-f-dblateral-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-dblateral-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "facepull": [
+          [
+            "emerald-f-facepull-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-facepull-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "preacher": [
+          [
+            "emerald-f-preacher-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-preacher-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "hammercurl": [
+          [
+            "emerald-f-hammercurl-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-hammercurl-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "cablecurl": [
+          [
+            "emerald-f-cablecurl-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-cablecurl-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "triext": [
+          [
+            "emerald-f-triext-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-triext-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "overheadtri": [
+          [
+            "emerald-f-overheadtri-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-overheadtri-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "assistdip": [
+          [
+            "emerald-f-assistdip-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-assistdip-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "legext": [
+          [
+            "emerald-f-legext-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-legext-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "hack": [
+          [
+            "emerald-f-hack-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-hack-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "belt": [
+          [
+            "emerald-f-belt-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-belt-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "adduct": [
+          [
+            "emerald-f-adduct-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-adduct-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "lyingham": [
+          [
+            "emerald-f-lyingham-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-lyingham-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "standingham": [
+          [
+            "emerald-f-standingham-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-standingham-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "glutebridge": [
+          [
+            "emerald-f-glutebridge-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-glutebridge-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "cablekick": [
+          [
+            "emerald-f-cablekick-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-cablekick-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "seatedcalf": [
+          [
+            "emerald-f-seatedcalf-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-seatedcalf-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "crunch": [
+          [
+            "emerald-f-crunch-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-crunch-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "plank": [
+          [
+            "emerald-f-plank-r1.webp",
+            0,
+            960,
+            960,
+            960,
+            ""
+          ]
+        ],
+        "bird": [
+          [
+            "emerald-f-bird-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Centre"
+          ],
+          [
+            "emerald-f-bird-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Côté A"
+          ],
+          [
+            "emerald-f-bird-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Centre"
+          ],
+          [
+            "emerald-f-bird-opposite-r3.webp",
+            0,
+            768,
+            768,
+            768,
+            "Côté B"
+          ]
+        ],
+        "backext": [
+          [
+            "emerald-f-backext-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-backext-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "cablepress": [
+          [
+            "emerald-f-cablepress-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-cablepress-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "cableflylow": [
+          [
+            "emerald-f-cableflylow-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-cableflylow-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "cableflyhigh": [
+          [
+            "emerald-f-cableflyhigh-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-cableflyhigh-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "cablebarcurl": [
+          [
+            "emerald-f-cablebarcurl-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-cablebarcurl-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "cableezcurl": [
+          [
+            "emerald-f-cableezcurl-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-cableezcurl-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "cablebartri": [
+          [
+            "emerald-f-cablebartri-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-cablebartri-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "cableone": [
+          [
+            "emerald-f-cableone-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-cableone-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "cablelat": [
+          [
+            "emerald-f-cablelat-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-cablelat-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "cablecrunch": [
+          [
+            "emerald-f-cablecrunch-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-cablecrunch-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "kbdead": [
+          [
+            "emerald-f-kbdead-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-kbdead-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "kbgoblet": [
+          [
+            "emerald-f-kbgoblet-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-kbgoblet-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "trxrow": [
+          [
+            "emerald-f-trxrow-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-trxrow-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "trxpress": [
+          [
+            "emerald-f-trxpress-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-trxpress-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "stepup": [
+          [
+            "emerald-f-stepup-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Centre"
+          ],
+          [
+            "emerald-f-stepup-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Côté A"
+          ],
+          [
+            "emerald-f-stepup-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Centre"
+          ],
+          [
+            "emerald-f-stepup-opposite-r2.webp",
+            0,
+            768,
+            768,
+            768,
+            "Côté B"
+          ]
+        ],
+        "sledpush": [
+          [
+            "emerald-f-sledpush-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-sledpush-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "sandbaglift": [
+          [
+            "emerald-f-sandbaglift-r1.webp",
+            0,
+            640,
+            1280,
+            640,
+            "Avant"
+          ],
+          [
+            "emerald-f-sandbaglift-r1.webp",
+            640,
+            640,
+            1280,
+            640,
+            "Après"
+          ]
+        ],
+        "dbrow": [
+          [
+            "emerald-f-dbrow-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-dbrow-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "dbshoulder": [
+          [
+            "emerald-f-dbshoulder-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-dbshoulder-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "barbench": [
+          [
+            "emerald-f-barbench-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-barbench-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "ergrow": [
+          [
+            "emerald-f-ergrow-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-ergrow-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "ergski": [
+          [
+            "emerald-f-ergski-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-ergski-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "ergair": [
+          [
+            "emerald-f-ergair-r1.webp",
+            0,
+            960,
+            960,
+            960,
+            ""
+          ]
+        ],
+        "walkmill": [
+          [
+            "emerald-f-walkmill-r1.webp",
+            0,
+            960,
+            960,
+            960,
+            ""
+          ]
+        ],
+        "ergellip": [
+          [
+            "emerald-f-ergellip-r2.webp",
+            0,
+            768,
+            768,
+            768,
+            ""
+          ]
+        ],
+        "ergstairs": [
+          [
+            "emerald-f-ergstairs-r1.webp",
+            0,
+            960,
+            960,
+            960,
+            ""
+          ]
+        ],
+        "ropewaves": [
+          [
+            "emerald-f-ropewaves-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-ropewaves-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "wallpress": [
+          [
+            "emerald-f-wallpress-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-wallpress-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "cablelatbar": [
+          [
+            "emerald-f-cablelatbar-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-cablelatbar-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "mobilityShoulder": [
+          [
+            "emerald-f-mobilityShoulder-r1.webp",
+            0,
+            724,
+            2172,
+            724,
+            "Avant"
+          ],
+          [
+            "emerald-f-mobilityShoulder-r1.webp",
+            724,
+            724,
+            2172,
+            724,
+            "Milieu"
+          ],
+          [
+            "emerald-f-mobilityShoulder-r1.webp",
+            1448,
+            724,
+            2172,
+            724,
+            "Après"
+          ]
+        ],
+        "mobilityHip": [
+          [
+            "emerald-f-mobilityHip-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-mobilityHip-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "mobilityAnkle": [
+          [
+            "emerald-f-mobilityAnkle-r1.webp",
+            0,
+            724,
+            2172,
+            724,
+            "Avant"
+          ],
+          [
+            "emerald-f-mobilityAnkle-r1.webp",
+            724,
+            724,
+            2172,
+            724,
+            "Milieu"
+          ],
+          [
+            "emerald-f-mobilityAnkle-r1.webp",
+            1448,
+            724,
+            2172,
+            724,
+            "Après"
+          ]
+        ],
+        "strideWarm-1": [
+          [
+            "emerald-f-strideMarch-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-strideMarch-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "strideWarm-2": [
+          [
+            "emerald-f-mobilityShoulder-r1.webp",
+            0,
+            724,
+            2172,
+            724,
+            "Avant"
+          ],
+          [
+            "emerald-f-mobilityShoulder-r1.webp",
+            724,
+            724,
+            2172,
+            724,
+            "Milieu"
+          ],
+          [
+            "emerald-f-mobilityShoulder-r1.webp",
+            1448,
+            724,
+            2172,
+            724,
+            "Après"
+          ]
+        ],
+        "strideWarm-3": [
+          [
+            "emerald-f-strideWarm-3-r1.webp",
+            0,
+            724,
+            2172,
+            724,
+            "Avant"
+          ],
+          [
+            "emerald-f-strideWarm-3-r1.webp",
+            724,
+            724,
+            2172,
+            724,
+            "Milieu"
+          ],
+          [
+            "emerald-f-strideWarm-3-r1.webp",
+            1448,
+            724,
+            2172,
+            724,
+            "Après"
+          ]
+        ],
+        "strideCoord-1": [
+          [
+            "emerald-f-strideMarch-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-strideMarch-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "strideCoord-2": [
+          [
+            "emerald-f-strideCoord-2-r1.webp",
+            0,
+            724,
+            2172,
+            724,
+            "Avant"
+          ],
+          [
+            "emerald-f-strideCoord-2-r1.webp",
+            724,
+            724,
+            2172,
+            724,
+            "Milieu"
+          ],
+          [
+            "emerald-f-strideCoord-2-r1.webp",
+            1448,
+            724,
+            2172,
+            724,
+            "Après"
+          ]
+        ],
+        "strideBalance": [
+          [
+            "emerald-f-strideBalance-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-strideBalance-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "strideCool-1": [
+          [
+            "emerald-f-strideMarch-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-strideMarch-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "strideCool-2": [
+          [
+            "emerald-f-mobilityShoulder-r1.webp",
+            0,
+            724,
+            2172,
+            724,
+            "Avant"
+          ],
+          [
+            "emerald-f-mobilityShoulder-r1.webp",
+            724,
+            724,
+            2172,
+            724,
+            "Milieu"
+          ],
+          [
+            "emerald-f-mobilityShoulder-r1.webp",
+            1448,
+            724,
+            2172,
+            724,
+            "Après"
+          ]
+        ],
+        "strideCool-3": [
+          [
+            "emerald-f-strideWarm-3-r1.webp",
+            0,
+            724,
+            2172,
+            724,
+            "Avant"
+          ],
+          [
+            "emerald-f-strideWarm-3-r1.webp",
+            724,
+            724,
+            2172,
+            724,
+            "Milieu"
+          ],
+          [
+            "emerald-f-strideWarm-3-r1.webp",
+            1448,
+            724,
+            2172,
+            724,
+            "Après"
+          ]
+        ],
+        "strideDance": [
+          [
+            "emerald-f-strideDance-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-strideDance-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "strideRope": [
+          [
+            "emerald-f-strideRope-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-strideRope-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "strideSquat": [
+          [
+            "emerald-f-strideSquat-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-strideSquat-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "strideHinge": [
+          [
+            "emerald-f-strideHinge-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-strideHinge-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "strideMarch": [
+          [
+            "emerald-f-strideMarch-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-strideMarch-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "strideBox": [
+          [
+            "emerald-f-strideBox-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Centre"
+          ],
+          [
+            "emerald-f-strideBox-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Côté A"
+          ],
+          [
+            "emerald-f-strideBox-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Centre"
+          ],
+          [
+            "emerald-f-strideBox-opposite-r2.webp",
+            0,
+            768,
+            768,
+            768,
+            "Côté B"
+          ]
+        ],
+        "strideCircuit-1": [
+          [
+            "emerald-f-strideSquat-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-strideSquat-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "strideCircuit-2": [
+          [
+            "emerald-f-strideWallPush-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-strideWallPush-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "strideCircuit-3": [
+          [
+            "emerald-f-strideCircuit-3-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-strideCircuit-3-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "strideAgility": [
+          [
+            "emerald-f-strideAgility-r1.webp",
+            0,
+            724,
+            2172,
+            724,
+            "Avant"
+          ],
+          [
+            "emerald-f-strideAgility-r1.webp",
+            724,
+            724,
+            2172,
+            724,
+            "Milieu"
+          ],
+          [
+            "emerald-f-strideAgility-r1.webp",
+            1448,
+            724,
+            2172,
+            724,
+            "Après"
+          ]
+        ],
+        "strideCorePlay-1": [
+          [
+            "emerald-f-glutebridge-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-glutebridge-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "strideCorePlay-2": [
+          [
+            "emerald-f-strideCorePlay-2-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Centre"
+          ],
+          [
+            "emerald-f-strideCorePlay-2-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Côté A"
+          ],
+          [
+            "emerald-f-strideCorePlay-2-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Centre"
+          ],
+          [
+            "emerald-f-bird-opposite-r3.webp",
+            0,
+            768,
+            768,
+            768,
+            "Côté B"
+          ]
+        ],
+        "strideCorePlay-3": [
+          [
+            "emerald-f-strideCorePlay-3-r1.webp",
+            0,
+            960,
+            960,
+            960,
+            ""
+          ]
+        ],
+        "strideWallPush": [
+          [
+            "emerald-f-strideWallPush-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "emerald-f-strideWallPush-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ]
+      },
+      "files": [
+        "emerald-f-abduct-r1.webp",
+        "emerald-f-adduct-r1.webp",
+        "emerald-f-assistdip-r1.webp",
+        "emerald-f-assistpull-r1.webp",
+        "emerald-f-backext-r1.webp",
+        "emerald-f-barbench-r1.webp",
+        "emerald-f-belt-r1.webp",
+        "emerald-f-bike-r2.webp",
+        "emerald-f-bird-opposite-r3.webp",
+        "emerald-f-bird-r1.webp",
+        "emerald-f-cablebarcurl-r1.webp",
+        "emerald-f-cablebartri-r1.webp",
+        "emerald-f-cablecrunch-r1.webp",
+        "emerald-f-cablecurl-r1.webp",
+        "emerald-f-cableezcurl-r1.webp",
+        "emerald-f-cablefly-r1.webp",
+        "emerald-f-cableflyhigh-r1.webp",
+        "emerald-f-cableflylow-r1.webp",
+        "emerald-f-cablekick-r1.webp",
+        "emerald-f-cablelat-r1.webp",
+        "emerald-f-cablelatbar-r1.webp",
+        "emerald-f-cableone-r1.webp",
+        "emerald-f-cablepress-r1.webp",
+        "emerald-f-calf-r1.webp",
+        "emerald-f-cardio-1-r1.webp",
+        "emerald-f-crunch-r1.webp",
+        "emerald-f-curl-r1.webp",
+        "emerald-f-dblateral-r1.webp",
+        "emerald-f-dbpress-r1.webp",
+        "emerald-f-dbrow-r1.webp",
+        "emerald-f-dbshoulder-r1.webp",
+        "emerald-f-dead-opposite-r2.webp",
+        "emerald-f-dead-r1.webp",
+        "emerald-f-decline-r1.webp",
+        "emerald-f-ergair-r1.webp",
+        "emerald-f-ergellip-r2.webp",
+        "emerald-f-ergrow-r1.webp",
+        "emerald-f-ergski-r1.webp",
+        "emerald-f-ergstairs-r1.webp",
+        "emerald-f-facepull-r1.webp",
+        "emerald-f-glutebridge-r1.webp",
+        "emerald-f-hack-r1.webp",
+        "emerald-f-ham-r1.webp",
+        "emerald-f-hammercurl-r1.webp",
+        "emerald-f-highrow-r1.webp",
+        "emerald-f-hip-r1.webp",
+        "emerald-f-incline-r1.webp",
+        "emerald-f-kbdead-r1.webp",
+        "emerald-f-kbgoblet-r1.webp",
+        "emerald-f-kick-r1.webp",
+        "emerald-f-lat-r1.webp",
+        "emerald-f-lateral-r1.webp",
+        "emerald-f-leg-r1.webp",
+        "emerald-f-legext-r1.webp",
+        "emerald-f-lowrow-r1.webp",
+        "emerald-f-lyingham-r1.webp",
+        "emerald-f-mobilityAnkle-r1.webp",
+        "emerald-f-mobilityHip-r1.webp",
+        "emerald-f-mobilityShoulder-r1.webp",
+        "emerald-f-overheadtri-r1.webp",
+        "emerald-f-pal-r1.webp",
+        "emerald-f-pec-r1.webp",
+        "emerald-f-plank-r1.webp",
+        "emerald-f-preacher-r1.webp",
+        "emerald-f-press-r1.webp",
+        "emerald-f-pullover-r1.webp",
+        "emerald-f-rear-r1.webp",
+        "emerald-f-ropewaves-r1.webp",
+        "emerald-f-row-r1.webp",
+        "emerald-f-sandbaglift-r1.webp",
+        "emerald-f-seatedcalf-r1.webp",
+        "emerald-f-shoulder-r1.webp",
+        "emerald-f-sledpush-r1.webp",
+        "emerald-f-standingham-r1.webp",
+        "emerald-f-stepup-opposite-r2.webp",
+        "emerald-f-stepup-r1.webp",
+        "emerald-f-straightpull-r1.webp",
+        "emerald-f-strideAgility-r1.webp",
+        "emerald-f-strideBalance-r1.webp",
+        "emerald-f-strideBox-opposite-r2.webp",
+        "emerald-f-strideBox-r1.webp",
+        "emerald-f-strideCircuit-3-r1.webp",
+        "emerald-f-strideCoord-2-r1.webp",
+        "emerald-f-strideCorePlay-2-r1.webp",
+        "emerald-f-strideCorePlay-3-r1.webp",
+        "emerald-f-strideDance-r1.webp",
+        "emerald-f-strideHinge-r1.webp",
+        "emerald-f-strideMarch-r1.webp",
+        "emerald-f-strideRope-r1.webp",
+        "emerald-f-strideSquat-r1.webp",
+        "emerald-f-strideWallPush-r1.webp",
+        "emerald-f-strideWarm-3-r1.webp",
+        "emerald-f-tri-r1.webp",
+        "emerald-f-triext-r1.webp",
+        "emerald-f-trxpress-r1.webp",
+        "emerald-f-trxrow-r1.webp",
+        "emerald-f-walkmill-r1.webp",
+        "emerald-f-wallpress-r1.webp"
+      ]
+    },
+    "amethyst-h": {
+      "entries": {
+        "bike": [
+          [
+            "amethyst-h-bike-r2.webp",
+            0,
+            768,
+            768,
+            768,
+            ""
+          ]
+        ],
+        "press": [
+          [
+            "amethyst-h-press-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-press-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "row": [
+          [
+            "amethyst-h-row-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-row-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "leg": [
+          [
+            "amethyst-h-leg-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-leg-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "curl": [
+          [
+            "amethyst-h-curl-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-curl-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "dead": [
+          [
+            "amethyst-h-dead-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Centre"
+          ],
+          [
+            "amethyst-h-dead-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Côté A"
+          ],
+          [
+            "amethyst-h-dead-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Centre"
+          ],
+          [
+            "amethyst-h-dead-opposite-r2.webp",
+            0,
+            768,
+            768,
+            768,
+            "Côté B"
+          ]
+        ],
+        "lat": [
+          [
+            "amethyst-h-lat-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-lat-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "pec": [
+          [
+            "amethyst-h-pec-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-pec-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "ham": [
+          [
+            "amethyst-h-ham-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-ham-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "tri": [
+          [
+            "amethyst-h-tri-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-tri-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "pal": [
+          [
+            "amethyst-h-pal-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-pal-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "cardio-1": [
+          [
+            "amethyst-h-cardio-1-r1.webp",
+            0,
+            960,
+            960,
+            960,
+            ""
+          ]
+        ],
+        "cardio-2": [
+          [
+            "amethyst-h-ergellip-r2.webp",
+            0,
+            768,
+            768,
+            768,
+            ""
+          ]
+        ],
+        "hip": [
+          [
+            "amethyst-h-hip-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-hip-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "abduct": [
+          [
+            "amethyst-h-abduct-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-abduct-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "kick": [
+          [
+            "amethyst-h-kick-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-kick-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "shoulder": [
+          [
+            "amethyst-h-shoulder-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-shoulder-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "rear": [
+          [
+            "amethyst-h-rear-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-rear-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "calf": [
+          [
+            "amethyst-h-calf-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-calf-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "incline": [
+          [
+            "amethyst-h-incline-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-incline-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "decline": [
+          [
+            "amethyst-h-decline-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-decline-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "cablefly": [
+          [
+            "amethyst-h-cablefly-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-cablefly-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "dbpress": [
+          [
+            "amethyst-h-dbpress-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-dbpress-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "highrow": [
+          [
+            "amethyst-h-highrow-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-highrow-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "lowrow": [
+          [
+            "amethyst-h-lowrow-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-lowrow-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "pullover": [
+          [
+            "amethyst-h-pullover-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-pullover-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "assistpull": [
+          [
+            "amethyst-h-assistpull-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-assistpull-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "straightpull": [
+          [
+            "amethyst-h-straightpull-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-straightpull-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "lateral": [
+          [
+            "amethyst-h-lateral-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-lateral-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "dblateral": [
+          [
+            "amethyst-h-dblateral-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-dblateral-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "facepull": [
+          [
+            "amethyst-h-facepull-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-facepull-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "preacher": [
+          [
+            "amethyst-h-preacher-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-preacher-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "hammercurl": [
+          [
+            "amethyst-h-hammercurl-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-hammercurl-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "cablecurl": [
+          [
+            "amethyst-h-cablecurl-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-cablecurl-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "triext": [
+          [
+            "amethyst-h-triext-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-triext-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "overheadtri": [
+          [
+            "amethyst-h-overheadtri-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-overheadtri-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "assistdip": [
+          [
+            "amethyst-h-assistdip-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-assistdip-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "legext": [
+          [
+            "amethyst-h-legext-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-legext-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "hack": [
+          [
+            "amethyst-h-hack-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-hack-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "belt": [
+          [
+            "amethyst-h-belt-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-belt-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "adduct": [
+          [
+            "amethyst-h-adduct-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-adduct-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "lyingham": [
+          [
+            "amethyst-h-lyingham-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-lyingham-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "standingham": [
+          [
+            "amethyst-h-standingham-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-standingham-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "glutebridge": [
+          [
+            "amethyst-h-glutebridge-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-glutebridge-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "cablekick": [
+          [
+            "amethyst-h-cablekick-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-cablekick-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "seatedcalf": [
+          [
+            "amethyst-h-seatedcalf-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-seatedcalf-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "crunch": [
+          [
+            "amethyst-h-crunch-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-crunch-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "plank": [
+          [
+            "amethyst-h-plank-r1.webp",
+            0,
+            960,
+            960,
+            960,
+            ""
+          ]
+        ],
+        "bird": [
+          [
+            "amethyst-h-bird-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Centre"
+          ],
+          [
+            "amethyst-h-bird-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Côté A"
+          ],
+          [
+            "amethyst-h-bird-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Centre"
+          ],
+          [
+            "amethyst-h-bird-opposite-r3.webp",
+            0,
+            768,
+            768,
+            768,
+            "Côté B"
+          ]
+        ],
+        "backext": [
+          [
+            "amethyst-h-backext-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-backext-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "cablepress": [
+          [
+            "amethyst-h-cablepress-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-cablepress-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "cableflylow": [
+          [
+            "amethyst-h-cableflylow-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-cableflylow-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "cableflyhigh": [
+          [
+            "amethyst-h-cableflyhigh-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-cableflyhigh-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "cablebarcurl": [
+          [
+            "amethyst-h-cablebarcurl-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-cablebarcurl-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "cableezcurl": [
+          [
+            "amethyst-h-cableezcurl-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-cableezcurl-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "cablebartri": [
+          [
+            "amethyst-h-cablebartri-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-cablebartri-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "cableone": [
+          [
+            "amethyst-h-cableone-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-cableone-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "cablelat": [
+          [
+            "amethyst-h-cablelat-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-cablelat-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "cablecrunch": [
+          [
+            "amethyst-h-cablecrunch-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-cablecrunch-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "kbdead": [
+          [
+            "amethyst-h-kbdead-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-kbdead-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "kbgoblet": [
+          [
+            "amethyst-h-kbgoblet-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-kbgoblet-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "trxrow": [
+          [
+            "amethyst-h-trxrow-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-trxrow-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "trxpress": [
+          [
+            "amethyst-h-trxpress-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-trxpress-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "stepup": [
+          [
+            "amethyst-h-stepup-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Centre"
+          ],
+          [
+            "amethyst-h-stepup-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Côté A"
+          ],
+          [
+            "amethyst-h-stepup-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Centre"
+          ],
+          [
+            "amethyst-h-stepup-opposite-r2.webp",
+            0,
+            768,
+            768,
+            768,
+            "Côté B"
+          ]
+        ],
+        "sledpush": [
+          [
+            "amethyst-h-sledpush-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-sledpush-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "sandbaglift": [
+          [
+            "amethyst-h-sandbaglift-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-sandbaglift-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "dbrow": [
+          [
+            "amethyst-h-dbrow-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-dbrow-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "dbshoulder": [
+          [
+            "amethyst-h-dbshoulder-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-dbshoulder-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "barbench": [
+          [
+            "amethyst-h-barbench-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-barbench-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "ergrow": [
+          [
+            "amethyst-h-ergrow-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-ergrow-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "ergski": [
+          [
+            "amethyst-h-ergski-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-ergski-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "ergair": [
+          [
+            "amethyst-h-ergair-r1.webp",
+            0,
+            960,
+            960,
+            960,
+            ""
+          ]
+        ],
+        "walkmill": [
+          [
+            "amethyst-h-walkmill-r1.webp",
+            0,
+            960,
+            960,
+            960,
+            ""
+          ]
+        ],
+        "ergellip": [
+          [
+            "amethyst-h-ergellip-r2.webp",
+            0,
+            768,
+            768,
+            768,
+            ""
+          ]
+        ],
+        "ergstairs": [
+          [
+            "amethyst-h-ergstairs-r1.webp",
+            0,
+            960,
+            960,
+            960,
+            ""
+          ]
+        ],
+        "ropewaves": [
+          [
+            "amethyst-h-ropewaves-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-ropewaves-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "wallpress": [
+          [
+            "amethyst-h-wallpress-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-wallpress-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "cablelatbar": [
+          [
+            "amethyst-h-cablelatbar-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-cablelatbar-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "mobilityShoulder": [
+          [
+            "amethyst-h-mobilityShoulder-r1.webp",
+            0,
+            724,
+            2172,
+            724,
+            "Avant"
+          ],
+          [
+            "amethyst-h-mobilityShoulder-r1.webp",
+            724,
+            724,
+            2172,
+            724,
+            "Milieu"
+          ],
+          [
+            "amethyst-h-mobilityShoulder-r1.webp",
+            1448,
+            724,
+            2172,
+            724,
+            "Après"
+          ]
+        ],
+        "mobilityHip": [
+          [
+            "amethyst-h-mobilityHip-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-mobilityHip-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "mobilityAnkle": [
+          [
+            "amethyst-h-mobilityAnkle-r1.webp",
+            0,
+            724,
+            2172,
+            724,
+            "Avant"
+          ],
+          [
+            "amethyst-h-mobilityAnkle-r1.webp",
+            724,
+            724,
+            2172,
+            724,
+            "Milieu"
+          ],
+          [
+            "amethyst-h-mobilityAnkle-r1.webp",
+            1448,
+            724,
+            2172,
+            724,
+            "Après"
+          ]
+        ],
+        "strideWarm-1": [
+          [
+            "amethyst-h-strideMarch-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-strideMarch-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "strideWarm-2": [
+          [
+            "amethyst-h-mobilityShoulder-r1.webp",
+            0,
+            724,
+            2172,
+            724,
+            "Avant"
+          ],
+          [
+            "amethyst-h-mobilityShoulder-r1.webp",
+            724,
+            724,
+            2172,
+            724,
+            "Milieu"
+          ],
+          [
+            "amethyst-h-mobilityShoulder-r1.webp",
+            1448,
+            724,
+            2172,
+            724,
+            "Après"
+          ]
+        ],
+        "strideWarm-3": [
+          [
+            "amethyst-h-strideWarm-3-r1.webp",
+            0,
+            724,
+            2172,
+            724,
+            "Avant"
+          ],
+          [
+            "amethyst-h-strideWarm-3-r1.webp",
+            724,
+            724,
+            2172,
+            724,
+            "Milieu"
+          ],
+          [
+            "amethyst-h-strideWarm-3-r1.webp",
+            1448,
+            724,
+            2172,
+            724,
+            "Après"
+          ]
+        ],
+        "strideCoord-1": [
+          [
+            "amethyst-h-strideMarch-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-strideMarch-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "strideCoord-2": [
+          [
+            "amethyst-h-strideCoord-2-r1.webp",
+            0,
+            724,
+            2172,
+            724,
+            "Avant"
+          ],
+          [
+            "amethyst-h-strideCoord-2-r1.webp",
+            724,
+            724,
+            2172,
+            724,
+            "Milieu"
+          ],
+          [
+            "amethyst-h-strideCoord-2-r1.webp",
+            1448,
+            724,
+            2172,
+            724,
+            "Après"
+          ]
+        ],
+        "strideBalance": [
+          [
+            "amethyst-h-strideBalance-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-strideBalance-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "strideCool-1": [
+          [
+            "amethyst-h-strideMarch-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-strideMarch-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "strideCool-2": [
+          [
+            "amethyst-h-mobilityShoulder-r1.webp",
+            0,
+            724,
+            2172,
+            724,
+            "Avant"
+          ],
+          [
+            "amethyst-h-mobilityShoulder-r1.webp",
+            724,
+            724,
+            2172,
+            724,
+            "Milieu"
+          ],
+          [
+            "amethyst-h-mobilityShoulder-r1.webp",
+            1448,
+            724,
+            2172,
+            724,
+            "Après"
+          ]
+        ],
+        "strideCool-3": [
+          [
+            "amethyst-h-strideWarm-3-r1.webp",
+            0,
+            724,
+            2172,
+            724,
+            "Avant"
+          ],
+          [
+            "amethyst-h-strideWarm-3-r1.webp",
+            724,
+            724,
+            2172,
+            724,
+            "Milieu"
+          ],
+          [
+            "amethyst-h-strideWarm-3-r1.webp",
+            1448,
+            724,
+            2172,
+            724,
+            "Après"
+          ]
+        ],
+        "strideDance": [
+          [
+            "amethyst-h-strideDance-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-strideDance-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "strideRope": [
+          [
+            "amethyst-h-strideRope-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-strideRope-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "strideSquat": [
+          [
+            "amethyst-h-strideSquat-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-strideSquat-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "strideHinge": [
+          [
+            "amethyst-h-strideHinge-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-strideHinge-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "strideMarch": [
+          [
+            "amethyst-h-strideMarch-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-strideMarch-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "strideBox": [
+          [
+            "amethyst-h-strideBox-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Centre"
+          ],
+          [
+            "amethyst-h-strideBox-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Côté A"
+          ],
+          [
+            "amethyst-h-strideBox-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Centre"
+          ],
+          [
+            "amethyst-h-strideBox-opposite-r2.webp",
+            0,
+            768,
+            768,
+            768,
+            "Côté B"
+          ]
+        ],
+        "strideCircuit-1": [
+          [
+            "amethyst-h-strideSquat-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-strideSquat-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "strideCircuit-2": [
+          [
+            "amethyst-h-strideWallPush-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-strideWallPush-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "strideCircuit-3": [
+          [
+            "amethyst-h-strideCircuit-3-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-strideCircuit-3-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "strideAgility": [
+          [
+            "amethyst-h-strideAgility-r1.webp",
+            0,
+            724,
+            2172,
+            724,
+            "Avant"
+          ],
+          [
+            "amethyst-h-strideAgility-r1.webp",
+            724,
+            724,
+            2172,
+            724,
+            "Milieu"
+          ],
+          [
+            "amethyst-h-strideAgility-r1.webp",
+            1448,
+            724,
+            2172,
+            724,
+            "Après"
+          ]
+        ],
+        "strideCorePlay-1": [
+          [
+            "amethyst-h-glutebridge-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-glutebridge-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ],
+        "strideCorePlay-2": [
+          [
+            "amethyst-h-strideCorePlay-2-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Centre"
+          ],
+          [
+            "amethyst-h-strideCorePlay-2-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Côté A"
+          ],
+          [
+            "amethyst-h-strideCorePlay-2-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Centre"
+          ],
+          [
+            "amethyst-h-bird-opposite-r3.webp",
+            0,
+            768,
+            768,
+            768,
+            "Côté B"
+          ]
+        ],
+        "strideCorePlay-3": [
+          [
+            "amethyst-h-strideCorePlay-3-r1.webp",
+            0,
+            960,
+            960,
+            960,
+            ""
+          ]
+        ],
+        "strideWallPush": [
+          [
+            "amethyst-h-strideWallPush-r1.webp",
+            0,
+            768,
+            1536,
+            768,
+            "Avant"
+          ],
+          [
+            "amethyst-h-strideWallPush-r1.webp",
+            768,
+            768,
+            1536,
+            768,
+            "Après"
+          ]
+        ]
+      },
+      "files": [
+        "amethyst-h-abduct-r1.webp",
+        "amethyst-h-adduct-r1.webp",
+        "amethyst-h-assistdip-r1.webp",
+        "amethyst-h-assistpull-r1.webp",
+        "amethyst-h-backext-r1.webp",
+        "amethyst-h-barbench-r1.webp",
+        "amethyst-h-belt-r1.webp",
+        "amethyst-h-bike-r2.webp",
+        "amethyst-h-bird-opposite-r3.webp",
+        "amethyst-h-bird-r1.webp",
+        "amethyst-h-cablebarcurl-r1.webp",
+        "amethyst-h-cablebartri-r1.webp",
+        "amethyst-h-cablecrunch-r1.webp",
+        "amethyst-h-cablecurl-r1.webp",
+        "amethyst-h-cableezcurl-r1.webp",
+        "amethyst-h-cablefly-r1.webp",
+        "amethyst-h-cableflyhigh-r1.webp",
+        "amethyst-h-cableflylow-r1.webp",
+        "amethyst-h-cablekick-r1.webp",
+        "amethyst-h-cablelat-r1.webp",
+        "amethyst-h-cablelatbar-r1.webp",
+        "amethyst-h-cableone-r1.webp",
+        "amethyst-h-cablepress-r1.webp",
+        "amethyst-h-calf-r1.webp",
+        "amethyst-h-cardio-1-r1.webp",
+        "amethyst-h-crunch-r1.webp",
+        "amethyst-h-curl-r1.webp",
+        "amethyst-h-dblateral-r1.webp",
+        "amethyst-h-dbpress-r1.webp",
+        "amethyst-h-dbrow-r1.webp",
+        "amethyst-h-dbshoulder-r1.webp",
+        "amethyst-h-dead-opposite-r2.webp",
+        "amethyst-h-dead-r1.webp",
+        "amethyst-h-decline-r1.webp",
+        "amethyst-h-ergair-r1.webp",
+        "amethyst-h-ergellip-r2.webp",
+        "amethyst-h-ergrow-r1.webp",
+        "amethyst-h-ergski-r1.webp",
+        "amethyst-h-ergstairs-r1.webp",
+        "amethyst-h-facepull-r1.webp",
+        "amethyst-h-glutebridge-r1.webp",
+        "amethyst-h-hack-r1.webp",
+        "amethyst-h-ham-r1.webp",
+        "amethyst-h-hammercurl-r1.webp",
+        "amethyst-h-highrow-r1.webp",
+        "amethyst-h-hip-r1.webp",
+        "amethyst-h-incline-r1.webp",
+        "amethyst-h-kbdead-r1.webp",
+        "amethyst-h-kbgoblet-r1.webp",
+        "amethyst-h-kick-r1.webp",
+        "amethyst-h-lat-r1.webp",
+        "amethyst-h-lateral-r1.webp",
+        "amethyst-h-leg-r1.webp",
+        "amethyst-h-legext-r1.webp",
+        "amethyst-h-lowrow-r1.webp",
+        "amethyst-h-lyingham-r1.webp",
+        "amethyst-h-mobilityAnkle-r1.webp",
+        "amethyst-h-mobilityHip-r1.webp",
+        "amethyst-h-mobilityShoulder-r1.webp",
+        "amethyst-h-overheadtri-r1.webp",
+        "amethyst-h-pal-r1.webp",
+        "amethyst-h-pec-r1.webp",
+        "amethyst-h-plank-r1.webp",
+        "amethyst-h-preacher-r1.webp",
+        "amethyst-h-press-r1.webp",
+        "amethyst-h-pullover-r1.webp",
+        "amethyst-h-rear-r1.webp",
+        "amethyst-h-ropewaves-r1.webp",
+        "amethyst-h-row-r1.webp",
+        "amethyst-h-sandbaglift-r1.webp",
+        "amethyst-h-seatedcalf-r1.webp",
+        "amethyst-h-shoulder-r1.webp",
+        "amethyst-h-sledpush-r1.webp",
+        "amethyst-h-standingham-r1.webp",
+        "amethyst-h-stepup-opposite-r2.webp",
+        "amethyst-h-stepup-r1.webp",
+        "amethyst-h-straightpull-r1.webp",
+        "amethyst-h-strideAgility-r1.webp",
+        "amethyst-h-strideBalance-r1.webp",
+        "amethyst-h-strideBox-opposite-r2.webp",
+        "amethyst-h-strideBox-r1.webp",
+        "amethyst-h-strideCircuit-3-r1.webp",
+        "amethyst-h-strideCoord-2-r1.webp",
+        "amethyst-h-strideCorePlay-2-r1.webp",
+        "amethyst-h-strideCorePlay-3-r1.webp",
+        "amethyst-h-strideDance-r1.webp",
+        "amethyst-h-strideHinge-r1.webp",
+        "amethyst-h-strideMarch-r1.webp",
+        "amethyst-h-strideRope-r1.webp",
+        "amethyst-h-strideSquat-r1.webp",
+        "amethyst-h-strideWallPush-r1.webp",
+        "amethyst-h-strideWarm-3-r1.webp",
+        "amethyst-h-tri-r1.webp",
+        "amethyst-h-triext-r1.webp",
+        "amethyst-h-trxpress-r1.webp",
+        "amethyst-h-trxrow-r1.webp",
+        "amethyst-h-walkmill-r1.webp",
+        "amethyst-h-wallpress-r1.webp"
+      ]
+    }
+  },
+  "files": {
+    "amethyst-h-abduct-r1.webp": "e5984b15c5b62c707508a7b54360258636f34208",
+    "amethyst-h-adduct-r1.webp": "e30fd976f1064faf8edf342294a874bf21c27397",
+    "amethyst-h-assistdip-r1.webp": "cfc4f7eed169d4df24a17a029341ac73e134bdde",
+    "amethyst-h-assistpull-r1.webp": "c3eb72fd46470a239225674a41ebc0eee0854fe9",
+    "amethyst-h-backext-r1.webp": "4d80a8893ac58953f0d0c3f59eecc8224ef77b75",
+    "amethyst-h-barbench-r1.webp": "126233e03b345484da51f715b15508a2dcb0f252",
+    "amethyst-h-belt-r1.webp": "d113fdd39f307da2908e4ff8735ee05ff9fbf821",
+    "amethyst-h-bike-r2.webp": "9e6c2630ad91b6e7f69705db2c4686f80edd65a9",
+    "amethyst-h-bird-opposite-r3.webp": "6c3eaf60dbc5f963ca30c65a700f087b8961c1a7",
+    "amethyst-h-bird-r1.webp": "1773e59dc7a86b414649e1cda2f2d3d9eddc63a1",
+    "amethyst-h-cablebarcurl-r1.webp": "3f2f39a16f0bc017b87e89fed655f0abbeb7f493",
+    "amethyst-h-cablebartri-r1.webp": "f0eef4f8ed7f71875f54bd438921e42fcb452872",
+    "amethyst-h-cablecrunch-r1.webp": "bb97b65c25e6eff1e01047900815434ab863187c",
+    "amethyst-h-cablecurl-r1.webp": "794bb71af0125e02a7dc779ccf02e071d3fd46ac",
+    "amethyst-h-cableezcurl-r1.webp": "c6a6e2fbb85955922b12a915af9fb541af0a2be9",
+    "amethyst-h-cablefly-r1.webp": "01680cf72cad9f9fff95f6a15554e4af4667e0db",
+    "amethyst-h-cableflyhigh-r1.webp": "0352edd5174dfa378d20cb3efd4c61b7cbcbafb5",
+    "amethyst-h-cableflylow-r1.webp": "c1beb48d00d1359f498eff0428ff13bc881be0b9",
+    "amethyst-h-cablekick-r1.webp": "5b638d539fdf5f4af04749667f9e4f0a9f1dba8a",
+    "amethyst-h-cablelat-r1.webp": "90a419f1cd6cbcc003aa49dca4c85d2090d3d1bf",
+    "amethyst-h-cablelatbar-r1.webp": "65fe8889490ec16fcb0bb68866a4cb32aa9bacb8",
+    "amethyst-h-cableone-r1.webp": "5bcd05e6c633cc0b41e1fc9600212d6f6faa8be2",
+    "amethyst-h-cablepress-r1.webp": "a0daf509231be7f686bc548bc389d052ec1b3d01",
+    "amethyst-h-calf-r1.webp": "5fe3421ceb54b3df54ca5b4c7c6eb2f4eb682ad2",
+    "amethyst-h-cardio-1-r1.webp": "2100dd13f328b4a57917c62b929f62fbfe687eac",
+    "amethyst-h-crunch-r1.webp": "eeb8694343955a49d1cad92527e506726d9df889",
+    "amethyst-h-curl-r1.webp": "a9a0b4be151c2321ac08566519fb23893a888f61",
+    "amethyst-h-dblateral-r1.webp": "89e5d6c4db1a39d373da64c58ec61c5d41a21e89",
+    "amethyst-h-dbpress-r1.webp": "2eefbc9b26204628daaad94492093d211e71378d",
+    "amethyst-h-dbrow-r1.webp": "315c6a11f80081ab34f31bbc9b9a26aa27aeb7df",
+    "amethyst-h-dbshoulder-r1.webp": "c6557428d304a90d56368b51d7047632ab6c18b2",
+    "amethyst-h-dead-opposite-r2.webp": "27b165946e15bc95c1f9fbaee6f965bb4d34cc19",
+    "amethyst-h-dead-r1.webp": "797249fc930ff56018ff8fdfef1d49680d274de5",
+    "amethyst-h-decline-r1.webp": "5ad08e49b906a5769f6c54cf52be5c60ca0c4af4",
+    "amethyst-h-ergair-r1.webp": "822404b6cdc04efa33034caa244303b663f0b0a4",
+    "amethyst-h-ergellip-r2.webp": "6bfca8bae765925e680abc3dcef53c1398cfe09f",
+    "amethyst-h-ergrow-r1.webp": "66000591c8f2da6cad84e7d18af14b472a7a561f",
+    "amethyst-h-ergski-r1.webp": "e60bed7375777dbbe7c6375c4d863e0524998a99",
+    "amethyst-h-ergstairs-r1.webp": "1becf1ef6379f4730ee5f2a433d938b411d09927",
+    "amethyst-h-facepull-r1.webp": "f1c7f5714f93438ab9248f6533faa644cb5c9d04",
+    "amethyst-h-glutebridge-r1.webp": "c8b9c3f3ae8b798bbf954065a53cf25c17796e75",
+    "amethyst-h-hack-r1.webp": "d1d4783c07eb4b0cb9995e694fe9fb0ef88176a5",
+    "amethyst-h-ham-r1.webp": "59221fb4bc5999ab35ef613ca33c7492e3072b03",
+    "amethyst-h-hammercurl-r1.webp": "e024a1283c7b90a014e6ff147e99cc31809900e8",
+    "amethyst-h-highrow-r1.webp": "2ddf92d4458af26f5cb0dcea9ea222f319739ae6",
+    "amethyst-h-hip-r1.webp": "06f6e4d384fb9ebc5392f2207fe4c804c97b54ee",
+    "amethyst-h-incline-r1.webp": "1ac4a0ef1ff091661c9b8f99ee9d276baf4a8a11",
+    "amethyst-h-kbdead-r1.webp": "a1b6e883cbc390cb8e86a9ce6a3708e3f3572d38",
+    "amethyst-h-kbgoblet-r1.webp": "557d194bcb632b2c780c09bf6f9ef3885f296175",
+    "amethyst-h-kick-r1.webp": "9f7fcfa261ab5799817a836a56d84b262d2910d5",
+    "amethyst-h-lat-r1.webp": "0f802bde0c01b750edc5637d9400d90129798cab",
+    "amethyst-h-lateral-r1.webp": "3661c26b1fa4da4185d77bb5a7beb9e5e8cf5f08",
+    "amethyst-h-leg-r1.webp": "c11374f3e7219e530e68ac3d848def45ef145ad4",
+    "amethyst-h-legext-r1.webp": "2471e04be8c7f4a6e975340c865aed63f26a0c7e",
+    "amethyst-h-lowrow-r1.webp": "a14b91dde6580533bf1006d06005cefb340b708b",
+    "amethyst-h-lyingham-r1.webp": "5259b0b231adab05b0322200df8df2fac529ec30",
+    "amethyst-h-mobilityAnkle-r1.webp": "72d0bb4325074152c1211e93574dcda1ba1d18ba",
+    "amethyst-h-mobilityHip-r1.webp": "d9a2ec08567492470508e98a0adfb1755d1ffcbb",
+    "amethyst-h-mobilityShoulder-r1.webp": "b697efc26c02096f923bd4bd008d6700e1628bf2",
+    "amethyst-h-overheadtri-r1.webp": "71f2912871004439a36a649cd7d93fefecb54600",
+    "amethyst-h-pal-r1.webp": "a52e8557b91e8c33ef1269089ead75a8ef4d898f",
+    "amethyst-h-pec-r1.webp": "a6b0819459ec3d6ea4264452fd10f8aa56c76939",
+    "amethyst-h-plank-r1.webp": "9ec41312c03414883cc38255a273d7c291425e0f",
+    "amethyst-h-preacher-r1.webp": "1181cff7956643b5c81e14c0d6a611ba88445fcc",
+    "amethyst-h-press-r1.webp": "bb8c29ee4ef28364ede31b4e98c178ccf54cf72d",
+    "amethyst-h-pullover-r1.webp": "c871c0c8a2745151209c5403bbde111e547404ab",
+    "amethyst-h-rear-r1.webp": "5d34ef9faac0cf2450e3f0d10252f8a5a3e72db8",
+    "amethyst-h-ropewaves-r1.webp": "17b0d040f82d1690186aedeb172ca88d57a06949",
+    "amethyst-h-row-r1.webp": "680f63b5fbd94b1250818bbd5f211205e499fddf",
+    "amethyst-h-sandbaglift-r1.webp": "1014206785ec319e16be72c8fed4ad32d5366277",
+    "amethyst-h-seatedcalf-r1.webp": "534db371f98735f5abf7d2e9d0e216c7d13b7de2",
+    "amethyst-h-shoulder-r1.webp": "071aa882542c32951eca13fa5192cc4723b6b16e",
+    "amethyst-h-sledpush-r1.webp": "72d5ad1ef9a302cc7508e376a105e7e35663ce4b",
+    "amethyst-h-standingham-r1.webp": "5d44972c03f1c2419eb3daf29dc7b2c873879422",
+    "amethyst-h-stepup-opposite-r2.webp": "ebadfe07a04158256c98e2dfd1f3d309f0679b68",
+    "amethyst-h-stepup-r1.webp": "42c20ee0616964cc79f43b346d92c3d094c32bb2",
+    "amethyst-h-straightpull-r1.webp": "f9aae7be5e012b7a1070111986f1b1d23e6743b2",
+    "amethyst-h-strideAgility-r1.webp": "b362c39f8b7f7950f2e764039e4f84e7db826664",
+    "amethyst-h-strideBalance-r1.webp": "d0b37591de046c12a52505f07fb5283745a10941",
+    "amethyst-h-strideBox-opposite-r2.webp": "2c04488a810cfe5a89431bf0391d34e8801f01f3",
+    "amethyst-h-strideBox-r1.webp": "8d6de1fe97aec53231439ecb9a54c8934708e3b0",
+    "amethyst-h-strideCircuit-3-r1.webp": "e60e2af613aea1268954d8135734731992ba92bf",
+    "amethyst-h-strideCoord-2-r1.webp": "0cf81f4e033d2f15a1df23b5ed8b3d0928d680e7",
+    "amethyst-h-strideCorePlay-2-r1.webp": "241118cce8b2a8af9073c00b8110849e760418fe",
+    "amethyst-h-strideCorePlay-3-r1.webp": "baa148a8de3d2fbf6f53c51a0b13c8fc341f422d",
+    "amethyst-h-strideDance-r1.webp": "c03e93be54657384d671b5efdf96667b7ef38834",
+    "amethyst-h-strideHinge-r1.webp": "4f79c585425ce3a975e1e3a25dc14eb741d429f5",
+    "amethyst-h-strideMarch-r1.webp": "15182b2b3868a284adca3595829c93b0a1544bfb",
+    "amethyst-h-strideRope-r1.webp": "a6680c3ab718935fe317979f169e780444d2e668",
+    "amethyst-h-strideSquat-r1.webp": "5f0978ba3beb7bf74b0ae8636f88229b33fdf6bb",
+    "amethyst-h-strideWallPush-r1.webp": "221a0398b5fc7d500203b3aad337d47a1d0fd242",
+    "amethyst-h-strideWarm-3-r1.webp": "40d16a247f1b4aa57402dc0c8918f614674f7d57",
+    "amethyst-h-tri-r1.webp": "9ca8e89dead4de39959d50c89ece74b501c19f64",
+    "amethyst-h-triext-r1.webp": "78b4ec0c8db12cdf5d87935d4073da2c7cc69cfe",
+    "amethyst-h-trxpress-r1.webp": "e432e5d24959b0599db385804290f1dedaeaa0b8",
+    "amethyst-h-trxrow-r1.webp": "8ff022aaa8bdf61a49c259267a838b59087f23c1",
+    "amethyst-h-walkmill-r1.webp": "e70a14d105c6c8b709df7ba2348d31eaeff233cc",
+    "amethyst-h-wallpress-r1.webp": "5a775769c845232d82cfb60f0773b183a4331935",
+    "emerald-abduct-r4.webp": "b81c70708c1bdbc989537a1709293e8c25a37da7",
+    "emerald-adduct-r4.webp": "6564cb312553a4bc1af224c3070357c0383dfb58",
+    "emerald-assistdip-r4.webp": "0e68c0329258cb012db3773bcd1cfa72ede4ed6b",
+    "emerald-assistpull-r2.webp": "974e5f8f6b3ab6e877d6013e454bf3cc4ec6b549",
+    "emerald-backext-r1.webp": "2f26474c8e43860705253ab9d3784e064fe28f8f",
+    "emerald-barbench-r2.webp": "852e980239c7aefab0ce03bc471eb6e9e6723d30",
+    "emerald-belt-r3.webp": "72097ce1c1a467e71c6d2bc03957bf6a2e0f625d",
+    "emerald-bird-opposite-r5.webp": "95f7ac50f56444fda5b77a0dbf3462843e790079",
+    "emerald-cablebarcurl-r5.webp": "1d4c4393e4d6fc82746516ea9390b70ab3954777",
+    "emerald-cablecrunch-r2.webp": "32ed566d37628a019b15e88cd5c96456b63c1274",
+    "emerald-cablecurl-r5.webp": "9c26a897715de034da520381bde15471781f0d88",
+    "emerald-cableezcurl-r4.webp": "e582a904424ce18e67539ad0f36547a601562545",
+    "emerald-cablefly-r2.webp": "5a9732c9d604e748e509f3c4048726237e0d8667",
+    "emerald-cableflyhigh-r2.webp": "3883c5b4415b5dadded2a7bf57a77bcef32b12a9",
+    "emerald-cableflylow-r3.webp": "37d551b8bfed5d3b45e4ab97d8c8c79156b5a717",
+    "emerald-cablekick-r6.webp": "eb204cbc470ac02829b3bf943b0a615587d03f17",
+    "emerald-cablelat-r3.webp": "154682a0e852979bbd34d294296735ee1f6698f9",
+    "emerald-cablelatbar-r4.webp": "5689987a57bc232bebc3bd807730d05ef911c053",
+    "emerald-cableone-r3.webp": "94745f800a2e32b82f0582dbd18eabcb73fe8518",
+    "emerald-cablepress-r2.webp": "2c465f105f5b9a4c634b806d55d31ccf92698bcc",
+    "emerald-calf-r5.webp": "2970c11e1dcd0c042d7126a580e7584081133347",
+    "emerald-cardio-1-r2.webp": "7c931498295dbc1c2202eaa272d1a38604b7dd8b",
+    "emerald-crunch-r3.webp": "d8fd1bc83ebfbf4c9e92f757dc89dc0b8d53fd09",
+    "emerald-curl-r3.webp": "3e89e22d6a4f88758ec45d9ed7156a8189a29b77",
+    "emerald-dblateral-r1.webp": "7a8dbb3942aa777140c834024eef3c95c23deb85",
+    "emerald-dbpress-r5.webp": "d56d27b0b12ac35f43056003c475d89a174302e6",
+    "emerald-dbrow-r1.webp": "fea29ece1d5db3cd5b2fa93f84d24024f8ddb7e8",
+    "emerald-dbshoulder-r2.webp": "78492ed5dd86f68a5ed1b8c775edd8f8f22be71f",
+    "emerald-dead-opposite-r6.webp": "49a97e86bf47aaa7b7b95fe05cb54d5fcbaaae7c",
+    "emerald-dead-r5.webp": "d7d8299f92a2b3971cc1427fcede6a37f4d410e2",
+    "emerald-decline-r2.webp": "62ad74861b6d4ee938dc7199e7c3824b1d52549f",
+    "emerald-ergair-r2.webp": "f669d05c0a9d1c46da7eaa72b8018f404095fa04",
+    "emerald-ergrow-r1.webp": "6e25b2d59e82df72a471e7711192ba9434435820",
+    "emerald-ergski-r4.webp": "42e6d64bd406e068087b0adab9605d2da86b3f01",
+    "emerald-ergstairs-r2.webp": "bc592c03f6053d777daee5e1bff3e1dca611e698",
+    "emerald-f-abduct-r1.webp": "8abe31536216a403b6127adc57a4245854387988",
+    "emerald-f-adduct-r1.webp": "70de8d69ca2c981b7bc8ad40edf2abb281da8632",
+    "emerald-f-assistdip-r1.webp": "bfda93fffe3479ca23922c6d5c58f353c8d4cfb6",
+    "emerald-f-assistpull-r1.webp": "7641372db6f3e35ce30fb1b9b43cc6dba4c69a06",
+    "emerald-f-backext-r1.webp": "e35ba3d47ffb6fef5be3b9118ebfa9d571c282bb",
+    "emerald-f-barbench-r1.webp": "6cb2fbe95d8fb736cd9bcd445aa6193f967ae2f2",
+    "emerald-f-belt-r1.webp": "ca38f284f7722444334a8a11cf648fbca10792fb",
+    "emerald-f-bike-r2.webp": "98932feb9006b56716465519a9366a08592588fc",
+    "emerald-f-bird-opposite-r3.webp": "df60d8adef1efea99f14caa57e73580fdad04c83",
+    "emerald-f-bird-r1.webp": "630a11410ad8630bb9c3c69bf4f2173617dc3d3f",
+    "emerald-f-cablebarcurl-r1.webp": "abd9d94753b0ea447b23b948445868e30664f556",
+    "emerald-f-cablebartri-r1.webp": "eec687c27c391c4b769249f66bd99ffbd891bac6",
+    "emerald-f-cablecrunch-r1.webp": "4a52aba0d3f053a0f4b227446262d6cd627b89ca",
+    "emerald-f-cablecurl-r1.webp": "4445673f6ed33ee5f3571a3062f20d0c51520303",
+    "emerald-f-cableezcurl-r1.webp": "f4155c517d23773b8914badc77e541b04fe8453b",
+    "emerald-f-cablefly-r1.webp": "d103052b5255903a2eb141dfefc8fa79ad4e069e",
+    "emerald-f-cableflyhigh-r1.webp": "d0444a44cd1ff00ee55876332e1de791dfccb1e4",
+    "emerald-f-cableflylow-r1.webp": "4386bab98da9c7b106b777e6f3c98edd8b1f9a0a",
+    "emerald-f-cablekick-r1.webp": "cfd24571ac17706aeefa17ca09b8c89129ff9a9d",
+    "emerald-f-cablelat-r1.webp": "c7c190a7117d5d5f62b8c8ea748c509b979599f6",
+    "emerald-f-cablelatbar-r1.webp": "038ec713eae4f8d6b519d1758a69ea4fe335480b",
+    "emerald-f-cableone-r1.webp": "bf017b3ee747fcc04b209b17c32cc0532cf1f64b",
+    "emerald-f-cablepress-r1.webp": "67181a1604a2f04b18100c7b2ff20555c2e3959e",
+    "emerald-f-calf-r1.webp": "037426e60ab897e46b7baa8705eb3c0c04bf2e94",
+    "emerald-f-cardio-1-r1.webp": "f2c764c7a84fd0de4b46c4f6d6dda73169cc13f8",
+    "emerald-f-crunch-r1.webp": "ba531cdfa22c34835f2bdcbb31f72a0eb72ac086",
+    "emerald-f-curl-r1.webp": "16c9867a3a442e4322e518310085095d6b44cbc2",
+    "emerald-f-dblateral-r1.webp": "4ff78e7885e6a5f9c47b5973f5e04b5689a518ca",
+    "emerald-f-dbpress-r1.webp": "e1c4baec95c2a7ae7fe35b7c62e79de4d6ef24b8",
+    "emerald-f-dbrow-r1.webp": "0aa944c455ca92d5d81ba1375164f2632d41ff3c",
+    "emerald-f-dbshoulder-r1.webp": "aa6f61362486ad7d4b00a76a5e95ea4128ce0d02",
+    "emerald-f-dead-opposite-r2.webp": "08c3ce0dc12b24c93ccce7873b09d15a1e2e611b",
+    "emerald-f-dead-r1.webp": "50d0b8bfe40e8cc3bbaf40e244ffbf04a9d5d985",
+    "emerald-f-decline-r1.webp": "98e1d8a148810d588b766e5de49a3d050b05f79a",
+    "emerald-f-ergair-r1.webp": "3d496cc0195b3d2143ca9b73ab144f712829d61e",
+    "emerald-f-ergellip-r2.webp": "1d1a78a47ec264c237680584d96e141c8f97b5aa",
+    "emerald-f-ergrow-r1.webp": "0123012b94a1249b8c5c2b7108e12931cd317404",
+    "emerald-f-ergski-r1.webp": "061e0fb0556b32c9410e17aa837090943103c93f",
+    "emerald-f-ergstairs-r1.webp": "12082eac397a7315a9b7bffe6fb8e70ebcbf55c9",
+    "emerald-f-facepull-r1.webp": "dd0301173543c1d8f3f0258f45b8a3fd18e793f9",
+    "emerald-f-glutebridge-r1.webp": "0615d8c0ff3308b524701273300fe4cff2e1ef8b",
+    "emerald-f-hack-r1.webp": "fe6b461f41806ac087c0c988abda997130c89481",
+    "emerald-f-ham-r1.webp": "478042647e7db6cf5847c59540795eac7b849a66",
+    "emerald-f-hammercurl-r1.webp": "ce7998d83e67fb2b4a772a99493d420e0993342b",
+    "emerald-f-highrow-r1.webp": "2f8357d1b99a3fc49ab481f464f8763ce717e7ff",
+    "emerald-f-hip-r1.webp": "8c80cd86b91d0416ea0bd6c057eb36eeee284893",
+    "emerald-f-incline-r1.webp": "0d59fe3f8093cc2c9e47354388319e067437d713",
+    "emerald-f-kbdead-r1.webp": "ccc24a0257c2084dac12931c292d53a8915a849b",
+    "emerald-f-kbgoblet-r1.webp": "3c780f5ce663c60870dd03ce816bbdb1d26344a8",
+    "emerald-f-kick-r1.webp": "448ec16a637f1d5f4b65b4af0bcdea5574248a38",
+    "emerald-f-lat-r1.webp": "c504c6ed7769d2303774ff5754246466d37e8770",
+    "emerald-f-lateral-r1.webp": "e444497c1818a7bd698d2c62e4ff8c744c3d121f",
+    "emerald-f-leg-r1.webp": "a9d726817103868e0ac0f04bedd5eb7c4a9e0cb6",
+    "emerald-f-legext-r1.webp": "6a3b28adbaf4ef3b412b794d3af24db7ac2dfc68",
+    "emerald-f-lowrow-r1.webp": "ac9f0ad1e2e82f0a59c64e034486bf30191b8b08",
+    "emerald-f-lyingham-r1.webp": "25ef9115e438acc0c3580f23431a92f4151d10d7",
+    "emerald-f-mobilityAnkle-r1.webp": "5ad4c1d17ec38e4abfc8423644804fdd0898c9f5",
+    "emerald-f-mobilityHip-r1.webp": "d81a9bc9ac1f592d7bb8c5e08a61e4e112158a2f",
+    "emerald-f-mobilityShoulder-r1.webp": "422f421a7bbd7af28f54881977f08349c56de345",
+    "emerald-f-overheadtri-r1.webp": "5e2b3b75270a7516146844364af760596f7ea9cd",
+    "emerald-f-pal-r1.webp": "e53414b574f679b7fe61d7f07f567d7ee5208372",
+    "emerald-f-pec-r1.webp": "2145417cf82462adaea1482c8557ee2c6bdc25b6",
+    "emerald-f-plank-r1.webp": "a824731ac88994a12c02f6289d622b2638be0c7d",
+    "emerald-f-preacher-r1.webp": "651cd960489c7e887fb3c9e52bdf129b4293cbdc",
+    "emerald-f-press-r1.webp": "aa63587c02c3d1c839ad8a3a215dbcbda1371a77",
+    "emerald-f-pullover-r1.webp": "1a381ace0181ec16fd7e675fc4822219942c5254",
+    "emerald-f-rear-r1.webp": "61f648060753b736c0655bb96654df9072b9a791",
+    "emerald-f-ropewaves-r1.webp": "317097c4fa4832b577d4a88c37d27979edbb94fb",
+    "emerald-f-row-r1.webp": "400dab434e550f8267f7b28df935be7984e5ef54",
+    "emerald-f-sandbaglift-r1.webp": "252abca41af1cc64f4dc5500f4a1edf274df931d",
+    "emerald-f-seatedcalf-r1.webp": "ad13aca6ae3446e4790415a4391d1ea81d32d5a2",
+    "emerald-f-shoulder-r1.webp": "dc1fd8ce87bc4fe55e262d0a3ac9214388572a82",
+    "emerald-f-sledpush-r1.webp": "de6d7372c606db106082bab8ae79fd42aafb0d1d",
+    "emerald-f-standingham-r1.webp": "07c55ae054c6dd5a01eedabcc867614ec50220eb",
+    "emerald-f-stepup-opposite-r2.webp": "6734cc3c2a307c204b7aa8e1219771a354c9ef36",
+    "emerald-f-stepup-r1.webp": "e99e3fe4e877c31edc547cdadc336e7ac3516cc9",
+    "emerald-f-straightpull-r1.webp": "bb7f94ee18f3a48d054be83240fcaa0ab9dbd22d",
+    "emerald-f-strideAgility-r1.webp": "ee26423270083d60a3b1dc1349f916a21ec52cd8",
+    "emerald-f-strideBalance-r1.webp": "db4cc065937b16175aaa18d118a03a39e09d2c78",
+    "emerald-f-strideBox-opposite-r2.webp": "ade73996d898590f558d8f6213c6a5fbc2c229d1",
+    "emerald-f-strideBox-r1.webp": "8e203cf25519899f22fd284e56ef711ced6a6567",
+    "emerald-f-strideCircuit-3-r1.webp": "edb7bc2b001ad530f4465feaf78b002cd76ee431",
+    "emerald-f-strideCoord-2-r1.webp": "e5b77a88b38f036dd3cb72f4dfb2535e7124cb73",
+    "emerald-f-strideCorePlay-2-r1.webp": "73085a87999091136cfd3d7e77e1de47b921f983",
+    "emerald-f-strideCorePlay-3-r1.webp": "98d00d0e81b9992de8266c29cfa56a1cb01d89c4",
+    "emerald-f-strideDance-r1.webp": "1273e77435967bc5895ab7fa2c799e71d24e81dc",
+    "emerald-f-strideHinge-r1.webp": "53a4289c2cfc8cce067619f07274640abe080414",
+    "emerald-f-strideMarch-r1.webp": "7228c908892f7d03ef5e2a8aa2a3cc778e676c81",
+    "emerald-f-strideRope-r1.webp": "21261d75484c8f61d0cac6fa65b1b983503af9d4",
+    "emerald-f-strideSquat-r1.webp": "37a1bb33ce17037512797adf121b866b2a060426",
+    "emerald-f-strideWallPush-r1.webp": "04e8a0691bd46f82930110b5fef3af2ae1d939da",
+    "emerald-f-strideWarm-3-r1.webp": "4009d856a9b4a2466feb945426c938c395c45873",
+    "emerald-f-tri-r1.webp": "b84cb39c3bc6ad0bcabaccfa6ecaea79027bd6ff",
+    "emerald-f-triext-r1.webp": "b67ce1cc59b848ad34810e7a898dad11737e9bd0",
+    "emerald-f-trxpress-r1.webp": "2406f01525b008cd60da42b34425bb55f1daaa3c",
+    "emerald-f-trxrow-r1.webp": "db68a432da9bcd3a98c06ab7830b49275c561719",
+    "emerald-f-walkmill-r1.webp": "1b54ea4a1af66fd0878a9e9cb9e761c1101ca966",
+    "emerald-f-wallpress-r1.webp": "dc672fd41d288bac314c7d7774304280d1778ed7",
+    "emerald-facepull-r7.webp": "60b7b31abc7853226b0f29ae755428defef2797d",
+    "emerald-glutebridge-r1.webp": "885f444c99f54308109680ee452bb539dc3335b5",
+    "emerald-h-bike-fixed-r4.webp": "86381ae2b5b7086039fe98f242149b7808e10915",
+    "emerald-h-bird-opposite-r6.webp": "43331781dc8dffc2fbfb06a836f5571e33c553b9",
+    "emerald-h-ergellip-fixed-r7.webp": "cdfbdefae6993afd7ebd3be0aace31781e0529ac",
+    "emerald-h-stepup-opposite-r8.webp": "d513ba202bf713c37c88f79d674e3f02ab56f01a",
+    "emerald-hack-r4.webp": "37908ac9073afc4ca696b87164f30b8dfef669af",
+    "emerald-ham-r4.webp": "f3dcbd592e02c1e534238ab6ecaed77234f98016",
+    "emerald-hammercurl-r3.webp": "3651412afa8eb298884bcd2cd1a8827a106f5cb2",
+    "emerald-highrow-r1.webp": "5166ff7d54a302fab6c9fb4f164cabcf82dc506e",
+    "emerald-hip-r3.webp": "e7876e7fa8361148324cd44914198e551d96a9ee",
+    "emerald-incline-r4.webp": "8818bb8bfe9c830d630c5f8d5d363a88782a9fd9",
+    "emerald-kbdead-r3.webp": "c691f11fe543db6934c92e6f425f679924cb5dc7",
+    "emerald-kbgoblet-r2.webp": "ddc704c5dcbaae05c3f2bf451e0a7a3acc3102eb",
+    "emerald-kick-r5.webp": "df71b9362664dfb8bd5114d045140836b8ffdb0c",
+    "emerald-lat-r6.webp": "e63c4bce41a77431d246fa68a89c3f7aa2bf3b44",
+    "emerald-lateral-r4.webp": "25231a97f3ea7f37d41663c8d69b3e0020b73728",
+    "emerald-leg-r2.webp": "3a05de41e0a4856c82a13d86eafe86fb125758f0",
+    "emerald-legext-r2.webp": "b8e9bee0ba16c36098953811cc91adc05141fce1",
+    "emerald-lowrow-r3.webp": "0ca46e231f42b2170b079df01617be6ff6d6b9de",
+    "emerald-lyingham-r3.webp": "06fc820ed40ecaeeef9b61d172e21a3b81667abd",
+    "emerald-mobilityAnkle-r1.webp": "2021c0620fc7767c780d96336188126b6837c3a2",
+    "emerald-mobilityHip-r7.webp": "c467df98895a9f3e40fd1fb04a803875ddd8601d",
+    "emerald-mobilityShoulder-r1.webp": "fffa47d5c194331278a0fc5a6cb80a732e6de79e",
+    "emerald-overheadtri-r2.webp": "e4b0d1c5692b84c5cd454c93341b1138fb8c83c9",
+    "emerald-pal-r3.webp": "547fe6f0b614027c7ff886916601e1dc3bf9ddf1",
+    "emerald-pec-r1.webp": "f8a87b2547dafc382907e5aa4fa43fb0c55ba6cd",
+    "emerald-plank-r1.webp": "9dbaaf4db43743d9c255c1e3da0314c0a8c200a8",
+    "emerald-preacher-r1.webp": "07ca5023bb4f615a7c7f4b39ed1563c663c91ed5",
+    "emerald-press-r6.webp": "afef66097fa9a1cf403cada59b5eecee868018f1",
+    "emerald-pullover-r4.webp": "f2ce3b5cb8b7e723e6302e2ada4ce7b42de0cdd7",
+    "emerald-rear-r1.webp": "7ea926c653415da54ffce7b3c8ffbfd72ce81ba6",
+    "emerald-ropewaves-r1.webp": "05bb7d3a187e878531a2b834f3975e552b5b4f99",
+    "emerald-row-r2.webp": "efdee264d1a1ee7ece813ce636768811c054a604",
+    "emerald-sandbaglift-r2.webp": "95373bfacdb24c562a4a2e0d47008c451da176b0",
+    "emerald-seatedcalf-r3.webp": "76858b4b6853a57541b02a323375d2634f0ed42e",
+    "emerald-shoulder-r2.webp": "68b815d59c6f2113f0563bd08b8f8b3b9cbe196f",
+    "emerald-sledpush-r3.webp": "e62c3f60f1d3402ea7717ace75c3ab2e9128fb34",
+    "emerald-standingham-r3.webp": "5623371717ec1a19ed556856cc6fa7dc0700bd5c",
+    "emerald-stepup-r10.webp": "670b3a5a8ac949701a8e51cdd6a73689b833e83b",
+    "emerald-straightpull-r4.webp": "f2c6800657599d3aff46125944765b7b40325b4c",
+    "emerald-strideBalance-r2.webp": "399c003efaa1aa9f1d8e9d472e9bd0626e0ea53b",
+    "emerald-strideBox-opposite-r3.webp": "64b63495cae1f12259c714f6ac95981d7d0cf87f",
+    "emerald-strideBox-r2.webp": "f0ec081cf9a0dc21f9b12ab76b9bbaaf5a6d3c51",
+    "emerald-strideCircuit-3-r2.webp": "615df64e68224503c95e7204cd8d1306ca4952fc",
+    "emerald-strideCoord-2-r2.webp": "78325d59676f383c6e21c36ca20c5b0fc2306898",
+    "emerald-strideCoord-2-r3.webp": "b7b368b25b1a3ae8c1a76c8e462aef5a09be4a89",
+    "emerald-strideCorePlay-2-r5.webp": "f27ad8f151eb3da176575b5302e830b313939841",
+    "emerald-strideCorePlay-3-r2.webp": "12b88fa2775f1f5c8a9f125bd68d2ede5bf16f10",
+    "emerald-strideDance-r2.webp": "6529cdd1312615020a22914e913162e30cc1f56a",
+    "emerald-strideHinge-r1.webp": "aec2de9dbe1b714ca3b28bb87147a5de8f6d78eb",
+    "emerald-strideMarch-r2.webp": "f9f47a2721609102c0347aac849d5b9299930c31",
+    "emerald-strideRope-r2.webp": "fe28a3ff9c39fd1d09eca361f8d7b40b337a7db6",
+    "emerald-strideSquat-r1.webp": "69adc19774f41efe5c0be82488e1856e35f28e87",
+    "emerald-strideWallPush-r1.webp": "08a1f93489b94a3cb342a003e66caa92e6002e4a",
+    "emerald-strideWarm-3-r1.webp": "f17dd59eb7440f0ca5b2be75043f1768908f623d",
+    "emerald-tri-r1.webp": "51c96f92276ae9af10f3081ef4f9b020dd3966a1",
+    "emerald-tri-r4.webp": "5273da6afec736aa52d59e0d6643ef43b8963b8c",
+    "emerald-triext-r1.webp": "7b0e7230f9fb9e0c305c871feed84554c63f10c3",
+    "emerald-trxpress-r5.webp": "e3f9924bdce4ef8c34e053cc8bbb66b64d591fc6",
+    "emerald-trxrow-r6.webp": "532efa8418e6e21ed501f143ef4f914546d28cd2",
+    "emerald-walkmill-r2.webp": "7ee29c5e03dcb4ddf23a2c958d83ae288c85b43a",
+    "emerald-wallpress-r2.webp": "26150d19fae519d11a316ae5a9797814249953ab"
+  }
+}
