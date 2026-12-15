@@ -40,15 +40,15 @@ def once(s, old, new):
 assert lock['sourceCommit'] == '042497dd514495f59de2bd50de0771a8b049e3da'
 assert lock['sourceOfficial'] == '717181c5ba83c1b3c995649d58ee3f03bed373e7'
 assert (lock['version'], lock['revision']) == ('1.2.20','r80')
-assert set(lock['avatars']) == {'emerald-h','emerald-f','amethyst-h'}
-assert len(lock['files']) == 294
-assert all(len(p['entries']) == 104 and len(p['files']) == 98 for p in lock['avatars'].values())
+assert set(lock['avatars']) == {'emerald-h','emerald-f','amethyst-h','amethyst-f'}
+assert len(lock['files']) == 393
+assert all(len(p['entries']) == 104 and len(p['files']) == (99 if who=='amethyst-f' else 98) for who,p in lock['avatars'].items())
 assert not any(k in a['entries'] for k in ('smithsquat','smithbench','barpullover','reverse-lunge','split-squat','rdl','sideplank','farmcarry') for a in lock['avatars'].values())
 
 # Validate every byte before any writes to the isolated build. No Lab access at runtime.
 by_file = {}
 for name, expected in lock['files'].items():
-    if not re.fullmatch(r'(?:emerald-|amethyst-h-)[a-zA-Z0-9-]+\.webp', name):
+    if not re.fullmatch(r'(?:emerald-|amethyst-[hf]-)[a-zA-Z0-9-]+\.webp', name):
         raise ValueError('Unexpected illustration path: '+name)
     if args.source_repo:
         b = subprocess.check_output(['git', '-C', str(args.source_repo), 'show',
@@ -129,8 +129,8 @@ sw=once(sw, "  if(url.origin===location.origin&&(url.pathname.startsWith(new URL
 assert 'stride-officiel-illustrations-v7-1' in sw and 'stride-officiel-avatars-v1' in sw
 
 notes=[
-  'Les illustrations validées de Viren (Émeraude Homme), Sylva (Émeraude Femme) et Noctis (Améthyste Homme) remplacent leurs mannequins sur les exercices déjà disponibles.',
-  'La montée sur step de Viren montre le départ et le retour au sol des deux côtés. Le vélo et l’elliptique sont en image fixe.',
+  'Les illustrations validées de Viren (Émeraude Homme), Sylva (Émeraude Femme), Noctis (Améthyste Homme) et Vespera (Améthyste Femme) remplacent leurs mannequins sur les exercices déjà disponibles.',
+  'La montée sur step de Viren et Vespera montre le départ et le retour au sol des deux côtés. Le vélo et l’elliptique sont en image fixe.',
   'Le Coach, les programmes, le journal et les autres personnages ne changent pas.',
 ]
 log=once(content['CHANGELOG.md'],'## V1.2.15\n','## V1.2.20\n'+''.join('- '+n+'\n' for n in notes)+'\n## V1.2.15\n')
@@ -152,4 +152,4 @@ for f,s in out.items():
     p.write_text(s)
 for f in (*out, 'exercise-art/approved-r80/manifest.json'):
     print(sha((root/f).read_bytes()), f)
-print('Officielle image-only:',len(by_file),'WebP, 104 fiches compatibles par personnage, 3 personnages.')
+print('Officielle image-only:',len(by_file),'WebP, 104 fiches compatibles par personnage, 4 personnages.')

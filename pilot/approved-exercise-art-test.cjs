@@ -28,7 +28,7 @@ assert.equal(sha(Buffer.from(revert)),'a61f2411fa85f4f0e1578763ef51538dfa920119b
 const ctx={window:{}};vm.runInNewContext(read(src[0][1]+'.'+src[0][2]+'.js').toString(),ctx,{timeout:1000});
 const people=JSON.parse(JSON.stringify(ctx.window.STRIDE_OFFICIAL_APPROVED_ART));
 assert.deepEqual(people,lock.avatars);
-assert.deepEqual(Object.keys(people).sort(),['amethyst-h','emerald-f','emerald-h']);
+assert.deepEqual(Object.keys(people).sort(),['amethyst-f','amethyst-h','emerald-f','emerald-h']);
 const assets=path.join(root,'exercise-art','approved-r80');
 assert.deepEqual(fs.readdirSync(assets).filter(s=>s.endsWith('.webp')).sort(),Object.keys(lock.files).sort());
 const manifest=JSON.parse(fs.readFileSync(path.join(assets,'manifest.json')));
@@ -41,7 +41,9 @@ for(const [person,pack] of Object.entries(people)){
  for(const absent of ['smithsquat','smithbench','barpullover','reverse-lunge','split-squat','rdl','sideplank','farmcarry'])assert(!Object.hasOwn(pack.entries,absent));
  assert.equal(Object.keys(pack.entries).length,104);
 }
-const step=people['emerald-h'].entries.stepup;
+for(const person of ['emerald-h','amethyst-f']){
+const step=people[person].entries.stepup;
 assert.deepEqual(step.map(x=>x[5]),['Départ au sol','Appui côté A','Debout sur la marche','Appui côté A','Départ au sol','Appui côté B','Debout sur la marche','Appui côté B']);
 assert.equal(new Set(step.map(x=>x.slice(0,5).join(','))).size,4);
-console.log('Official r80 image-only: exact source r75 HTML outside asset references, stock Coach and PWA immutable; '+Object.keys(lock.files).length+' WebP ('+total+' bytes) verified; 3 avatars and 104 compatible illustrations each.');
+}
+console.log('Official r80 image-only: exact source r75 HTML outside asset references, stock Coach and PWA immutable; '+Object.keys(lock.files).length+' WebP ('+total+' bytes) verified; 4 avatars and 104 compatible illustrations each.');

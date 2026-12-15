@@ -177,14 +177,14 @@ jobs:
           node release/pilot/approved-exercise-art-test.cjs site
           cd site
           sha256sum --check <<'ART_CHECKSUMS'
-          ecea1aa19931af36526bf3635513ad765c83cd51b54e168264cc1ca43641d437  index.html
-          c3a5ca9c3d10cda6655227baf4c824bf83d7bc72fc9ae26c45d10a21cbc17634  sw.js
+          1a86bf628970b59559ff7dbb46b8b7c708273b2fd7851ec287cddbf1a8703eaa  index.html
+          734ac92aab5ca31bb1dba2b1aaef13286fca8206b75eecd0c85a466f1fbf4de3  sw.js
           5bf3b3a21387ef9be48e428492643f087b7388a97fe4121aee6c425bcea9a1ce  VERSION
           68318def57e607169450d72a20a509bba37f78d9c288751da81ee05f8a919298  BUILD_REVISION
-          3b50bd51628c8414387234024742a696f4b72c33cc17fed85c2fba8f018abd6e  stride-official-art-r80.3b50bd51628c.js
+          3e83c27f0c2e68f1b20f5865ff47289083ef20c99e0663d014069ff79471ceac  stride-official-art-r80.3e83c27f0c2e.js
           3b73e08123c1f8b9152ec126975e1ccc987be8f555c7a7e8b229dbee8f774cc3  stride-session-ui.3b73e08123c1.js
           744a4c05a4860394645fe11c6e7397172cc6336cbcf7f4ef171eae4cc423a3f6  stride-offline-media.744a4c05a486.js
-          b40434b2c1a6f975a15c0ff64be0722c2433b90d78cd7724bf26b20551887b60  exercise-art/approved-r80/manifest.json
+          e6fd445e1274711d482cff58f8609789133415adb336614242e667c319f9192b  exercise-art/approved-r80/manifest.json
           ART_CHECKSUMS
       - name: Configurer Pages
         uses: actions/configure-pages@v5
