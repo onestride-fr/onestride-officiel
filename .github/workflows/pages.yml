@@ -186,6 +186,14 @@ jobs:
           744a4c05a4860394645fe11c6e7397172cc6336cbcf7f4ef171eae4cc423a3f6  stride-offline-media.744a4c05a486.js
           e6fd445e1274711d482cff58f8609789133415adb336614242e667c319f9192b  exercise-art/approved-r80/manifest.json
           ART_CHECKSUMS
+      - name: Ajouter uniquement les illustrations approuvées d’Azura (1.2.21 r81)
+        shell: bash
+        run: |
+          set -euo pipefail
+          AZURA=8f3cca0be5144f4168528cf62a0d287afab54470
+          git -C source fetch --no-tags --depth=1 origin "$AZURA"
+          python3 release/pilot/prepare-azura-exercise-art.py site --source-repo source
+          node release/pilot/personal-index-test.cjs site
       - name: Configurer Pages
         uses: actions/configure-pages@v5
       - name: Charger uniquement le site officiel
