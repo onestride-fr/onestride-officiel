@@ -195,6 +195,114 @@ jobs:
           python3 release/pilot/prepare-azura-exercise-art.py site --source-repo source
           node release/pilot/approved-azura-exercise-art-test.cjs site
           node release/pilot/personal-index-test.cjs site
+      - name: Autoriser le saut du retour au calme après travail complet (1.2.22 r82)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - site <<'PY'
+          from pathlib import Path
+          import base64, hashlib, json, sys, zlib
+          root = Path(sys.argv[1])
+          def digest(data):
+              return hashlib.sha256(data).hexdigest()
+          delta = json.loads(zlib.decompress(base64.b64decode(
+              'eNrVWWtzo8oR/S/+ep27MDDA3Kp8WMnW27KtF4hbqRQzAwIJEGuE9Ujlv+cMyLLl9Sb5mFStjARMTz9Od5+e/cdN'
+              'a94f3f19cr/oT/uP45s//nHDw2j7Et78ccMjGgidG7ohzTCgkhpMk1ZEeeAQ2zFpRJmjBVEYSJtpoWPrkR5ppiCh'
+              'Exi65YQ3tzdBtAtfIMoyKdMCLqRhW5RLYeiOSTSpO46ls4A5OoscJllADGYKk1vcNGTESSQ0ZgszUqKKYCfisLz5'
+              '488/ya1xe/Ow+utfb/72t3/e3rR738fd+9Fj9/dMXhng2FHEDJuGAXa1bEJkFASUwwDd1IRtWY6mSxISZmuawRgj'
+              'kWNpTApqsSi0pPhggCEINLINIah0hCWpRSIK0TS0A2aGNLKcgIUmE7oV6JToDDYJy7KFEVoRc6JrA3TTulWfm3by'
+              'sO53lofRul/h23A0bc2Caav0py1NZB2ydNOy32sdA5euA68V83YrFcbzSnYXR+6m1d7a4PlExzup9FYr0e2cBFkc'
+              '+91D2u8NUtllukhasZy21kv3sIPc09Klp36vo6s9lvi9t9KYZ2O8P34NvOfVkhxiYTzd/XDnSt5RdtOUQ95otd31'
+              '7yG3W7xKb1At3T3eZZXaT2bzFe/OlV470XtYifKx8N1D6bt6yvPnle/6me+ONSkei1HSWnC8L5zHArqsoUeB/V+5'
+              '1yr3Vqz5jf1H3xvj+37lQyfeXZz6XbyTjwuf0FQcWxu/0X0NXQr58Fj0uxS6jbeQmfsu1eCTWBzNYQOSxf3kJ4BT'
+              'RgNpMMsxdBthC5gd2MQ0eCiocGzOqQxJRKQVOA7VtdBmtsGow0zKGfBvOx/wQSmROteAcKzGcmEA0RyQdqhlRoYZ'
+              'AnphFMrAwrqQ6SGnJjZlBrIhpEZwjQ96a30EeJLL8PB7vMvSK/VN6ggaQEONMJ0IEUY6J4IT4jBDRKY0JUyj0hCG'
+              'RJ5FjukENHQks62QBjxkH9TnjiWkcHTNsgIhuGMHwtZMwplOkZCcw3bN0R2VAYEIJJY7AHcQOToSHXlzrb5hareG'
+              'qb+ZcPsnMR2DkltcTEehPvN1RFwLXFYBdUB6uvHniC453HNDVnOyKwQQ7bfjeOiVwxrJPSA+abU5YUBVpxp277+N'
+              '8vELsqIjs0Ulew/q9yt359twrf0WJvTlaaaxgfFR/j4fJL41ygfp0sPvtcaepvJV9CYFJzTmHbYPkEH+VBRRbz/s'
+              't1vx05GWnMgTridO9HTY27KnfFsFp3rtSfYGhd9d3Cm9Bsdlhn2P0A/vmgz759xo1XYi+yLRjWNB5vlwurHbuTb0'
+              '80W1NNTe5koYE2T5JJ2rDNbefQE7i3C/bTINmR+cdKXTnnc7Fa58OaWFN4OPumk2bHfiqHfYjLLOGllL/Ok9e3I7'
+              'TtS9r86ZHPPewcGaOrue1i08K2Ol59v+z4S98rYoRLbQVJb3uz7WjNNH6BC4y63fZWvZZHXlk4U2cQ8pd+H/+wGd'
+              'us/bAfFT393nw5lTyaxTSnde+wH7FzwRRUgOr/5xVTwal5hm8M3J97Q3G9acdNZBZ7yGDinfdEreBaCPMewavy7d'
+              '8XZOxvDxohp6BwfvxH43rWDPaW5MYtmdb4dTWvqen/K7c4y6bD8wDk7fG8d+tmhBrwL+S1CxtsExdaLv21W//X0F'
+              'v9Sx/oQjVK5F2WCpFQeumcPHnzG0R6Wu1B6f4w/9aoyc45wrndvJ95XC1r/Dr3s8yzzuf5LhIebIH/h2gkoYv+uS'
+              'bIqht8P+dON7/e1whu/eRBeZufIRC1Rq1k5a8C89Sewv7/T7pTdJRxl9lSomNc46exUXf55WqsuIfLHHdbPopjsl'
+              'czndf4npUbejDWscAmsqf+8XRFVhcXK+PS128pF8ug8MS2+8HfZ2L6Pemy+3v5Bdx9Vaes8l8mAn0I2UTo/rFnvb'
+              'M5iWL/UeJ22vsCWMxc6fT1LE+wj/bVQePRrjGJ2q8csXPoKPdR/youcik+hMyBf4tHWV4xNgkW904IB63Bi8QG4J'
+              'fWK+1hHPVrl0zTpfVa4Ab/++tk3Tn/Y+dzmtj3xdkrgANjZPXi23QhesfGOyVVh8mC6zet+03Huzr2vRs4e/3qYK'
+              'vHFL5IM4nMaxwkrjm7c4bLJBBr8pjCGvJypv8slplCGvM6kFd+YeNfO8nhZC68CfHQq7K9iPbpyqWD2rejR8Rh7d'
+              'sXiUMdQSCYx2ynntm6KuV48f6hj2O0gX9rvPjGcLo98ZpxI+Edl4G0AHv02zwD1oKkaotb8Fx/uPNnpLb7BTNn66'
+              'f7Z9UzxeYgB7vYWqZxvkVxFm8y9r26W+ZmBMGXrBnf6DG6hPsGHixSn0KpA/pxpHeP8io1NWI5XzXkcPsJff0SpV'
+              'e0S+afR+k9d+6x+DV4n7ImPGKCtRI/QX+PfIDYH9gfPe4lTXGtIwIuAjbewp2HXf/BrjqK/wY+vlyVU1X+Fjh3ik'
+              'Tf6daowirqgjmZxBtuproMO6E919t5W/UAP3KjeA73yO+i6OwK+r8m2++umZvnvxPP0qVwKS7odv+ZyktUxVowX8'
+              '29jVScDQNqqOwe73XoV+0eSRU7nkGZiCnfAj9Cu+xvd77vy6d77LQZ2oqQgmD0ezb8+Xm6u2dz95lYSOVdldEED4'
+              'qFJ0mTXLMEgYt+fLf1w26p69nyDq3RQcd7Wv772ty1iF6teGl1KwgWxwJkoGYRiUbs+X/1o7BnbG6C0mGMpg1Bc1'
+              '1BroX04De2gAFr1ZDZELS2NRStRxxKwYHA/xMutU6PfVYyI7IXrBkihL3tdwA5hwB5geJq88s+9+TAXq1OCk6grW'
+              'jJfe7O4H2LmvJoXzfchF3ZhEPvKCZ8/WQNNjVefURBCoeoT76M+qN+eqLygvLglw3sj8qAdqh67qyhq6qB4BLHRq'
+              'uz3Uf7+3WKO2QD7uq2lkepkYztPOCBPOBDmr8usALLVeRf5c+0l02bGZKBaqRoC3XK/F+69LMtYFJiP/bpvPXPAV'
+              'xUGmreb+g9pPlEL16+4Bg+wYU0qraPR5t1fFo64P+cOqeedOTV2wW9XgReqRzmbpYUrz6r6PtVe/V0tPTV1pinhu'
+              'zG3br+t51rt7yWjDydpC9XxMhMjNlNU8SKi+mcjZxQ/dc5/P0Fd7i7Mv6r7V5DR68vyaf9Rx525HgwzAc1EqGU1f'
+              'Vv4flMp2qfjCrPZNhfqLfSbw+SRFTTv12w5ire9VXGSu+ruP/p7m4Iqw8fId95kWQDfo25Le5Aj/7oCdwk8kGy52'
+              '4DGT1AOfGhzldW28TKiHN7yAXz5sw3Zqo4eit4KDGg/si/5oou+pZ8WTsUK/Zbk4Fdybov41HO3rNdc8rl57zYFq'
+              'GQ1nnzf9EzX5dJYFvRo+P5wx88whLFfXyvf+uv+Frp/6bLL5BlmviF2OXMI88y4rIAuK+s9HCXjEe79tfr/vU6rf'
+              'MzL4oab1UbZLw9pvVzIVPsDN032Njxyc19CKUdusRhuWBNliLdv0xffS07AHP6gcBl+Hf+rYgDvb0XRT79NUyL3q'
+              'n2/+rYCr/WXGOjbv1XE40t3S+36Z7YZTtc5UutU9R4B7w87Cm6ZylCFngTWRxO/z4geeV/viLE/16HPPRA/GnOfW'
+              '8a/8LC1VXlzNe25ZjLoL8uReOOyFo3ycOZXeiOcJ/DqVCY1le7V7gM2opSd/pl/H7ZN/Lv34C981z7Qmt8CbgIU5'
+              '8khxSfjjgLowyH3vmZ2ff5vli90S3GDYnbyiB3wbZXqBugJ9gdH192/ITS1oU9gNXtmON9wYpx/e+TFefy8eN1Tn'
+              '7kD5svZP7dvs+c3eGrfA0wZ8QM0VG3Ey98O3Xo465ANnilv5yAvEvpLuofwgU+VOKu87myBHjenqNfc82/mtftY7'
+              '6/pmi/ILuMezO/mBDqrVda43Vu/X98FnrZ/s/kpO8+znNWf5uPfbwx17BCdO6vgCZ4ovDWdFbQPmnTW4muKJWh2D'
+              'O9b4Jz/3nulqy5ODNZxpv/Gk3L7JV3k/ydJK9R1gC35BfarrOZ0h59BH1R4MvXOyRSzisA3m8Mv3tnvkAfxdvMem'
+              'wb31NKNvfAk8D1dv/IDZNgcutmECxgFM+2q+bt+/z6/N+cVJcQDpPcTnub05N2iL4jITtA/1+08euCxyBdwOXKLe'
+              '04IOav7/MPNLYHlbXXHA8xytZmHfW16v/2quRj75XrxXTAp+m6l8f3qvuyfgCvUVtRE8lPcWG1Xr67keufpppr5w'
+              'GjVXf8GTaham67auUf22vlogVF8e9pycfH45blUAUw2utVWUbnDaXp7VA7xqBmjGv5LzXxHYqbCa48CXMA2DMvxL'
+              'nJS77cvx93W5za8OBnVigd8GZmgwzoU0LZPrUUik6diRZgemCBwqGR470gotG39Majk8cCTRbRnoHw4GiR1x4ZiM'
+              '2erEj4owwKshJOk8tG2DROpEU+NCF5ptBFitTg0JE3YoZCisT+eaxLkl7P1Y0LRv8e9GHb30exh91VV9cjU+jRXV'
+              'SB6T78nD1DyO1v1jP9m/v4MRRhhob17qAt6nuu2vMX6u76uHxDw+JP2yOWZRn4EabVHuB1S94+63q4uc9uB/98D9'
+              'ygZ8Nv93h+/JRf+O1sSup5Xty8F2uQd4r6Ab2IFFQ4NowjTMyCEBkCxZaAtLhhGnGsDMbGoCqSbjOoAY4KoRzRYR'
+              'kyQ0PkKX27YwIksPddsmliUpw99InZNHXP03j0ODUGfcZKYk3KE6loeYabHIEZr56f+cDGBVHcon+vHxrq+wpI3c'
+              'OlM3KlOVPf/8FzRbGSM='
+          )))
+          allowed = {'BUILD_REVISION', 'CHANGELOG.md', 'VERSION', 'index.html', 'release-history.json', 'sw.js'}
+          assert set(delta) == allowed
+          assert (root / 'VERSION').read_text().strip() == '1.2.21'
+          assert (root / 'BUILD_REVISION').read_text().strip() == 'r81'
+          def snapshot():
+              return {p.relative_to(root).as_posix(): digest(p.read_bytes()) for p in root.rglob('*') if p.is_file()}
+          before = snapshot()
+          assert before['stride-coach-stock.0944b0f6058e.js'] == '0944b0f6058ea6b8aaa140c4139aa4b78af5e7ea7070b231cacd1d9cf9db9dad'
+          manifests = {
+              'approved-r80': (393, 'e6fd445e1274711d482cff58f8609789133415adb336614242e667c319f9192b'),
+              'approved-r81': (99, 'a697bfddd6944f7f1db34801f9b7cc761c5b28dd53506d84223d3753360728f2'),
+          }
+          for pack, (count, manifest_sha) in manifests.items():
+              directory = 'exercise-art/' + pack
+              manifest = directory + '/manifest.json'
+              assert before[manifest] == manifest_sha
+              entries = json.loads((root / manifest).read_text())['files']
+              assert len(entries) == count
+              assert {p.name for p in (root / directory).glob('*.webp')} == set(entries)
+              assert all(before[directory + '/' + name] == sha for name, sha in entries.items())
+          out = {}
+          for rel, patch in delta.items():
+              old = (root / rel).read_bytes()
+              assert digest(old) == patch['before'], rel
+              parts, pos = [], 0
+              for start, end, payload in patch['patches']:
+                  assert 0 <= pos <= start <= end <= len(old), rel
+                  parts.extend((old[pos:start], base64.b64decode(payload)))
+                  pos = end
+              rendered = b''.join((*parts, old[pos:]))
+              assert digest(rendered) == patch['after'], rel
+              out[rel] = rendered
+          assert digest(out['index.html']) == 'b86cdc81066accb87ac7042b91594cbbe790818df73acad5ab8667af8116892f'
+          assert digest(out['sw.js']) == '2b77c3f61e177266d59266fcceffb09dc85ae19b494d2b8512e3e0c17c38c04e'
+          for rel, rendered in out.items():
+              (root / rel).write_bytes(rendered)
+          after = snapshot()
+          assert set(before) == set(after)
+          assert {p for p in before if before[p] != after[p]} == allowed
+          print('OneStride 1.2.22 r82 : six chemins approuvés; Coach et 492 illustrations inchangés.')
+          PY
       - name: Configurer Pages
         uses: actions/configure-pages@v5
       - name: Charger uniquement le site officiel
