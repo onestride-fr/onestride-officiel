@@ -193,6 +193,7 @@ jobs:
           AZURA=8f3cca0be5144f4168528cf62a0d287afab54470
           git -C source fetch --no-tags --depth=1 origin "$AZURA"
           python3 release/pilot/prepare-azura-exercise-art.py site --source-repo source
+          node release/pilot/approved-azura-exercise-art-test.cjs site
           node release/pilot/personal-index-test.cjs site
       - name: Configurer Pages
         uses: actions/configure-pages@v5
