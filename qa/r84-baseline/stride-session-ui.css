@@ -1,0 +1,743 @@
+/* Photos are paged by controls/swipes, not positioned by the dialog's scroll offset. */
+body :is(#strideLargeViewer,#strideBikePilotZones)[open]{
+ position:fixed;inset:0;margin:0;width:100%;height:100vh;height:100dvh;
+ max-width:none;max-height:none;box-sizing:border-box;border:0;border-radius:0;
+ background:#101519!important;color:#f5f7fa!important;
+ display:grid!important;grid-template-rows:auto minmax(0,1fr) auto;gap:6px;justify-content:stretch;
+ padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+ overflow:hidden!important;
+}
+:is(#strideLargeViewer,#strideBikePilotZones)::backdrop{background:#101519}
+:is(#strideLargeViewer,#strideBikePilotZones) .slv-head{
+ display:flex;align-items:center;justify-content:space-between;gap:8px;
+ position:relative;z-index:2;min-height:44px;font-size:15px;
+}
+#strideLargeViewer .slv-stage{
+ position:relative;min-width:0;min-height:0;margin:0;display:grid;place-items:center;overflow:hidden;
+}
+#strideLargeViewer .slv-stage img{
+ display:block;width:100%;height:100%;min-height:0;max-height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;
+}
+#strideLargeViewer .slv-stage span:not([hidden]){position:absolute;inset:0;display:grid;place-items:center}
+#strideLargeViewer .slv-footer{
+ display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;
+ gap:8px;font-size:13px;text-align:center;min-height:44px;
+}
+#strideLargeViewer .slv-footer span{grid-column:2;grid-row:1}
+#strideLargeViewer .slv-footer button:last-child{grid-column:3;grid-row:1}
+:is(#strideLargeViewer,#strideBikePilotZones) button{
+ margin:0;padding:0;width:44px;height:44px;min-width:44px;min-height:44px;
+ border-radius:12px;font-size:27px;line-height:1;touch-action:manipulation!important;
+}
+#strideLargeViewer button:disabled{opacity:.42}
+#strideLargeViewer [hidden],.stride-rest-photo[hidden]{display:none!important}
+.routepause.stride-gym-pause{gap:10px}
+.stride-pause-timer #clock{line-height:1.04}
+.stride-rest-next{
+ display:flex;align-items:center;gap:10px;padding:12px;min-width:0;
+}
+.stride-rest-next>div{min-width:0;overflow-wrap:anywhere}
+.stride-rest-next small{display:block}
+.stride-rest-photo{
+ padding:0!important;margin:0;width:84px;min-width:84px;height:67px;display:grid;place-items:center;
+ overflow:hidden;border-radius:12px;
+}
+.stride-rest-photo img{width:100%;height:100%;object-fit:contain}
+.stride-busy-return{margin:4px 0;min-height:44px;color:var(--stride-highlight,#a6d9b8)}
+.stride-pause-actions{display:grid;gap:5px}
+.stride-pause-actions button{margin:0}
+.stride-pause-actions>.stride-rest-extra-set{min-height:44px;min-width:0;white-space:normal}
+.stride-rest-set-status:not([hidden]){
+ display:block;grid-column:1/-1;font-size:.8rem;line-height:1.2;
+}
+.stride-rest-extra-set small{display:block;color:inherit;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+@media (orientation:landscape) and (min-width:550px){
+ body:not(.training),body.training{
+  width:100%;max-width:1120px;
+  padding-left:max(14px,env(safe-area-inset-left))!important;
+  padding-right:max(14px,env(safe-area-inset-right))!important;
+ }
+ body:not(.training) nav{max-width:720px;align-self:center}
+ body.training .routework:not(.stride-video-work){
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-areas:"head head" "progress progress" "remaining remaining" "visual controls" "instruction controls";
+  grid-template-rows:auto auto auto auto 1fr;align-items:start;gap:5px 16px!important;
+ }
+ .routeworkhead{grid-area:head}
+ .routeprogress{grid-area:progress}
+ .routework .stride-remaining{grid-area:remaining;margin-top:0}
+ .routework .routevisual,.routework>.coach-inline-note{grid-area:visual;min-width:0}
+ .routeinstruction{grid-area:instruction}
+ .routeconsole{grid-area:controls;min-width:0}
+ body.training .routework .routevisual .stride-mannequin-frame{
+  max-width:none!important;height:clamp(84px,37dvh,230px)!important;
+  max-height:37dvh!important;
+ }
+ .routeinstruction h2{margin:2px 0 4px!important;font-size:clamp(16px,2.4vw,25px)!important}
+ body.training .stride-target-box strong{font-size:clamp(23px,3.8vw,36px)}
+ body.training .stride-target-box>small{font-size:10px!important}
+ .routepause.stride-gym-pause{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-areas:"timer next" "actions actions";align-items:center;justify-content:stretch;
+  width:100%;min-height:100%;padding-block:8px;gap:12px 18px;
+ }
+ .stride-pause-timer{grid-area:timer}
+ .routepause .routenext{grid-area:next}
+ .stride-pause-actions{grid-area:actions;grid-auto-flow:column;grid-auto-columns:1fr}
+ .routepause #clock{font-size:clamp(56px,18dvh,110px)}
+ .stride-rest-photo{width:clamp(82px,14vw,138px);height:clamp(68px,23dvh,115px)}
+ .stride-video-work .stride-yt-frame{height:min(53dvh,460px);min-height:112px;aspect-ratio:auto}
+ .stride-video-work .stride-yt-frame iframe{min-height:0}
+}
+
+.routeconsole .stride-effort-feel{
+ display:grid;gap:3px;min-width:0;margin:0;
+}
+.routeconsole .stride-effort-feel>span{
+ font-size:.75rem;line-height:1.15;font-weight:650;
+ color:inherit;padding-inline:4px;
+}
+.routeconsole .stride-effort-feel>select{width:100%;min-width:0;margin:0}
+
+/* Phone turned sideways: every live workout control stays inside the viewport.
+   Keep the portrait layout, dialog scrolling and larger accessibility text intact. */
+@media (orientation:landscape) and (min-width:550px) and (max-height:540px){
+ body.training #app:has(>.routework,>.routepause.stride-gym-pause,>.routefinish){
+  padding-block-end:3px;overscroll-behavior-y:contain;
+ }
+ body.training .routework:not(.stride-video-work){
+  grid-template-areas:"head head" "progress progress" "remaining remaining" "visual controls" "instruction controls";
+  grid-template-rows:auto auto auto auto auto;gap:3px 12px!important;
+ }
+ body.training .routework .routeprogress{height:5px;margin:0}
+ body.training .routework .stride-remaining{line-height:1;margin:0;padding:1px 0;font-size:.7rem}
+ body.training .routework:not(.stride-video-work) .routevisual .stride-mannequin-frame{
+  height:var(--stride-fit-frame,clamp(72px,31dvh,155px))!important;
+  max-height:31dvh!important;
+ }
+ body.training .routework:not(.stride-video-work) .routevisual .machinephoto img{
+  max-height:var(--stride-fit-frame,30dvh)!important;
+ }
+ body.training .routework .routevisual .stride-mannequin-dots{min-height:26px!important}
+ body.training .routework .routevisual .stride-mannequin-dots button{height:26px!important}
+ body.training .routework .routevisual figcaption{line-height:1!important;padding:2px 0!important}
+ .routeinstruction>small{font-size:.77rem;line-height:1}
+ body.training .routeinstruction h2{margin:2px 0!important;line-height:1.04}
+ body.training .routeinstruction .routehelp button{min-height:44px;margin:0;padding:4px 7px;font-size:.8rem}
+ body.training .routework .routeconsole{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);
+  align-items:center;gap:4px;padding:6px;border-radius:16px;
+ }
+ body.training .routeconsole>:is(.coach-inline-note,.routevalues,.stride-target-grid,.stride-quick-actions,.stride-session-loads,.stride-busy-return){
+  grid-column:1/-1;margin:0!important;
+ }
+ body.training .routeconsole>.coach-inline-note{
+  display:flex;align-items:center;justify-content:space-between;gap:4px;
+  min-height:44px;padding:0 3px 0 7px;font-size:.72rem;line-height:1.13;
+ }
+ body.training .routeconsole>.coach-inline-note button{
+  margin:0;padding:0 7px;min-height:44px;font-size:.73rem;flex-shrink:0;
+ }
+ body.training .routeconsole .stride-cardio-clock{
+  grid-column:1/-1;font-size:clamp(36px,14dvh,65px);padding:0;line-height:1.04;
+ }
+ body.training .routeconsole>.primary,
+ body.training .routeconsole>.stride-effort-feel>select{
+  margin:0;width:100%;min-height:44px;padding:4px 6px;font-size:clamp(.77rem,1.8vw,1.03rem);line-height:1.12;
+ }
+ body.training .routeconsole>.stride-quick-actions button{
+  flex-direction:row;gap:3px;min-height:44px;font-size:clamp(9px,1.36vw,12px)!important;
+ }
+ body.training .routeconsole>.stride-quick-actions svg{width:15px!important;height:15px!important}
+ body.training .routeconsole .stride-target-grid{gap:4px}
+ body.training .routeconsole .stride-target-box{
+  flex-direction:row;gap:2px;padding:0 3px;border-radius:10px;
+ }
+ body.training .routeconsole .stride-target-box small{font-size:clamp(7px,1vw,10px)!important;white-space:normal;text-align:center}
+ body.training .routeconsole .stride-target-count{width:auto;gap:0;flex:0 1 auto}
+ body.training .routeconsole .stride-target-count button{width:clamp(25px,4vw,36px);min-height:44px}
+ body.training .routeconsole .stride-target-box strong{font-size:clamp(16px,2.7vw,27px);letter-spacing:-.4px}
+ body.training .routeconsole .routevalues{gap:4px}
+ body.training .routeconsole .routevalues label{
+  display:flex;align-items:center;gap:0;justify-content:stretch;flex-direction:column;margin:0;
+  font-size:.65rem;line-height:1.05;min-width:0;
+ }
+ body.training .routeconsole .stepper{width:100%;height:44px}
+ body.training .routeconsole .stepper button{min-height:44px;margin:0;padding:0;width:34px}
+ body.training .routeconsole .stepper input{height:44px;min-width:0;padding:2px;font-size:.92rem!important}
+ body.training .routeconsole>.stride-busy-return{font-size:.77rem;min-height:44px;padding:4px 5px}
+ body.training .routepause.stride-gym-pause{min-height:0;padding:4px 0;gap:6px 12px}
+ body.training .routepause .routenext{margin:0;padding:7px;min-height:0}
+ body.training .stride-pause-actions button{margin:0;min-height:44px;padding:4px}
+ body.training .routefinish{gap:4px;justify-content:center}
+ body.training .routefinish>div{font-size:clamp(25px,15dvh,70px)}
+ body.training .routefinish h2{font-size:clamp(23px,7dvh,38px)!important;margin:0}
+ body.training .routefinish p{margin:2px 0}
+ body.training .routefinish button{margin:2px 0;min-height:44px}
+}
+@media (orientation:landscape) and (min-width:550px) and (max-height:360px){
+ body.training .routework:not(.stride-video-work) .routevisual .stride-mannequin-frame{
+  height:var(--stride-fit-frame,clamp(62px,29dvh,105px))!important;
+ }
+ body.training .routeinstruction>:is(.coach-inline-note,.stride-busy-return){
+  margin:2px 0 0;padding:0 6px;min-height:44px;font-size:.72rem;line-height:1.13;
+ }
+ body.training .routeinstruction>.coach-inline-note{
+  display:flex;align-items:center;justify-content:space-between;gap:4px;
+ }
+ body.training .routeinstruction>.coach-inline-note button{
+  margin:0;padding:0 7px;min-height:44px;font-size:.73rem;flex-shrink:0;
+ }
+ body.training .routeinstruction>.stride-busy-return{width:100%}
+}
+@media (orientation:landscape) and (min-width:550px) and (max-height:360px){
+ body.training .routeinstruction{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(112px,1.15fr);
+  grid-template-areas:"category help" "title help";grid-auto-rows:auto;
+  align-items:center;gap:0 6px;
+ }
+ body.training .routeinstruction>small{grid-area:category}
+ body.training .routeinstruction>h2{grid-area:title;overflow-wrap:anywhere}
+ body.training .routeinstruction>.routehelp{grid-area:help;gap:4px}
+ body.training .routeinstruction .routehelp button{font-size:.72rem;padding:3px 4px;white-space:nowrap}
+ body.training .routeinstruction>:is(.coach-inline-note,.stride-busy-return){grid-column:1/-1}
+}
+@media (orientation:landscape) and (min-width:550px) and (max-height:360px){
+ body.training .routeinstruction:has(>.coach-inline-note):has(>.stride-busy-return)>.coach-inline-note{
+  grid-column:1;
+ }
+ body.training .routeinstruction:has(>.coach-inline-note):has(>.stride-busy-return)>.stride-busy-return{
+  grid-column:2;grid-row:3;
+ }
+}
+@media (orientation:landscape) and (min-width:550px) and (max-height:540px){
+ body.training .stride-video-work .stride-video-sheet{
+  display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);
+  gap:8px;align-items:start;padding:5px;margin:0;
+ }
+ body.training :is(.stride-video-media,.stride-video-actions){min-width:0}
+ body.training .stride-video-media h2{font-size:clamp(15px,2.4vw,24px)!important;line-height:1.04;margin:2px 0}
+ .stride-video-media p,.stride-video-safety{font-size:.76rem;line-height:1.15;margin:3px 0}
+ body.training .stride-video-media .stride-yt-frame{height:clamp(94px,32dvh,167px);min-height:0}
+ body.training .stride-video-actions{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;
+ }
+ body.training .stride-video-actions>:is(button,.stride-yt-link){
+  display:grid;place-items:center;min-height:44px;margin:0;padding:4px;
+  font-size:clamp(.65rem,1.7vw,.92rem);line-height:1.16;text-align:center;
+ }
+ body.training .stride-video-actions>.stride-yt-hint{grid-column:1/-1;order:-1;margin:0!important}
+}
+
+/* Each pose occupies its own viewport within the shared original artwork. */
+.stride-avatar-pose{width:100%;height:100%;display:block;max-width:100%;min-height:0;pointer-events:none}
+.stride-avatar-frame-button{width:100%!important;height:100%!important;margin:0!important;padding:0!important;min-height:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;display:block!important}
+#strideLargeViewer .slv-stage{touch-action:pinch-zoom}
+#strideLargeViewer .slv-stage .stride-avatar-pose{grid-area:1/1;user-select:none}
+
+/* Fit the small photo to its own proportions, not the wide carousel shell. */
+body.training .routevisual .stride-character-exercise .stride-mannequin-frame{
+ container-type:size;display:grid;place-items:center;
+ background:transparent!important;box-shadow:none!important;border:0!important;
+}
+body.training .routevisual .stride-character-exercise .stride-avatar-frame-button{
+ width:min(100%,calc(100cqh * var(--stride-pose-ratio,1)))!important;
+ height:min(100%,calc(100cqw / var(--stride-pose-ratio,1)))!important;
+ border-radius:14px!important;overflow:hidden;
+ box-shadow:0 6px 16px #0003!important;
+}
+body.training .routevisual .stride-character-exercise figcaption{display:none!important}
+.stride-avatar-preview-controls{display:flex;align-items:center;justify-content:center;gap:8px;min-height:28px;line-height:1.15;padding:2px 6px}
+.stride-avatar-preview-controls small{max-width:70%;color:inherit;opacity:.88;font-size:12px}
+.stride-character-exercise:not(.routevisual *) .stride-avatar-preview-controls small{display:none}
+
+/* Demo-only artwork A, shown alongside the unchanged pose preview. */
+.stride-bike-pilot-side,.stride-bike-pilot-fixed{display:none!important}
+.stride-bike-pilot-media{position:relative}
+/* The carousel itself is the central square; sliding poses cannot enter the side gutters. */
+body.training .routevisual .stride-bike-pilot-media>.stride-mannequin-track{
+ width:min(100%,340px,23dvh,var(--stride-fit-frame,clamp(115px,23dvh,205px)))!important;
+ margin-inline:auto;overflow-y:hidden!important;border-radius:14px;
+ box-shadow:0 6px 16px #0003;
+}
+
+body.training .routevisual .stride-bike-pilot-fixed{
+ position:absolute;display:block!important;z-index:1;top:0;bottom:0;left:50%;transform:translateX(-50%);
+ width:min(100%,340px);container-type:size;pointer-events:none;
+}
+body.training .routevisual .stride-bike-pilot-fixed .stride-bike-pilot-side{pointer-events:auto}
+
+body.training .routevisual .stride-character-exercise .stride-bike-pilot-side{
+ --bike-side-space:max(0px,calc((100cqw - 100cqh) * .5 - 4px));
+ position:absolute;top:0;transform:none;
+ width:min(calc(100cqh * .41),var(--bike-side-space))!important;height:calc(100cqh + 32px)!important;
+ min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;
+ display:grid!important;grid-template-rows:minmax(0,1fr) 32px;gap:0;justify-items:center;
+ overflow:hidden;border:0!important;border-radius:4px;background:none!important;box-shadow:none!important;
+ font-size:10px;line-height:1;color:inherit;
+}
+body.training .routevisual .stride-bike-pilot-side span{align-self:center}
+body.training .routevisual .stride-bike-pilot-media+.stride-avatar-preview-controls{height:32px;min-height:32px}
+.stride-bike-pilot-front{left:0}.stride-bike-pilot-back{right:0}
+.stride-bike-pilot-art{width:100%;height:100%;min-height:0;display:block;pointer-events:none}
+body #strideBikePilotZones[open]{background:var(--stride-surface,#171d1a)!important;grid-template-rows:auto minmax(0,1fr);touch-action:pinch-zoom!important}
+#strideBikePilotZones .slv-head strong{min-width:0;outline:0!important}
+#strideBikePilotZones .slv-head button{width:44px!important;height:44px!important;flex:0 0 44px}
+.stride-bike-pilot-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;justify-self:center;width:min(100%,520px);gap:clamp(12px,4vw,36px);text-align:center;min-height:0}
+.stride-bike-pilot-pair figure{display:grid;justify-items:center;gap:4px;margin:0;min-width:0}
+.stride-bike-pilot-pair svg{width:min(100%,39vw,175px);height:min(64dvh,380px)}
+.stride-bike-pilot-pair figcaption{width:100%;margin:0;text-align:center;overflow-wrap:anywhere;font-size:clamp(10px,3vw,14px)}
+
+/* Standardise focus on all controls, including dynamically opened dialogs. */
+html[data-stride-input] :is(button,a[href],input,select,textarea,summary,[tabindex]):focus{
+ outline:0!important;
+}
+html:not([data-stride-input="pointer"]) :is(button,a[href],input,select,textarea,summary,[tabindex="0"]):focus-visible{
+ outline:2px solid var(--stride-highlight,#a6d9b8)!important;outline-offset:2px!important;
+}
+html:not([data-stride-input="pointer"]) .stride-mannequin-track:focus-visible{outline-offset:-3px!important}
+:is(button,a[href],summary,[role="button"],.stride-mannequin-track){-webkit-tap-highlight-color:transparent}
+
+/* Guide uses the same aspect-fit as the exercise thumbnail, without cutting the pose. */
+#techdialog .stride-character-exercise .stride-mannequin-frame,
+#strideExerciseInfo .stride-character-exercise .stride-mannequin-frame{
+ container-type:size;display:grid;place-items:center;
+ background:transparent!important;box-shadow:none!important;border:0!important;
+}
+#techdialog .stride-character-exercise .stride-avatar-frame-button,
+#strideExerciseInfo .stride-character-exercise .stride-avatar-frame-button{
+ width:min(100%,calc(100cqh * var(--stride-pose-ratio,1)))!important;
+ height:min(100%,calc(100cqw / var(--stride-pose-ratio,1)))!important;
+ max-height:100%!important;border-radius:14px!important;overflow:hidden;
+ box-shadow:0 6px 16px #0003!important;
+}
+
+/* Exercise silhouettes for explicitly selected submovements and neutral video. */
+.stride-zone-indicator{display:none}
+body.training .routevisual .stride-zone-indicator{display:block;text-align:center;font-size:10px;line-height:1.1;margin:0 auto}
+.stride-zone-modal-content{display:grid;align-content:center;min-height:0;gap:4px;padding-block:4px;overflow:auto}
+.stride-zone-modal-content .stride-bike-pilot-pair svg{height:min(53dvh,350px)}
+.stride-zone-phase-picker{align-self:center;justify-self:center;display:flex;align-items:center;gap:8px;font-size:12px}
+.stride-zone-phase-picker select{max-width:62vw;margin:0}
+.stride-zone-note{margin:0;text-align:center;font-size:12px}
+.stride-zone-note:empty{display:none}
+.stride-video-zone-neutral{text-align:center}
+.stride-video-zone-open span{display:flex;justify-content:center;gap:10px}
+.stride-video-zone-open .stride-bike-pilot-art{width:24px;height:53px}
+.stride-video-zone-open small{display:block}
+
+/* Keep press-to-hold on exercise artwork from invoking iOS image previews. */
+:is(.routevisual,#techdialog,#strideExerciseInfo) .stride-mannequin-frame,
+:is(.routevisual,#techdialog,#strideExerciseInfo) .stride-mannequin-frame *,
+#strideLargeViewer .slv-stage,#strideLargeViewer .slv-stage *{-webkit-touch-callout:none;user-select:none}
+
+/* Keep the prescription legible inside its tile at every phone width. */
+body.training .stride-target-box.stride-rep-target{text-align:center;gap:2px}
+body.training .stride-rep-target>small,body.training .stride-rep-target strong,body.training .stride-rep-target .stride-rep-unit{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+body.training .stride-rep-target .stride-rep-unit{display:block;color:var(--stride-muted,#a1b0aa);font-size:clamp(10px,2.7vw,13px);line-height:1.15;font-weight:650}
+body.training .stride-rep-target strong.stride-rep-fallback{font-size:clamp(15px,4vw,25px)}
+body.training .stride-rep-value{display:grid;justify-items:center;min-width:0;max-width:100%;gap:1px}
+
+/* Landscape: the photo and the two fixed silhouettes share one visual height. */
+@media (orientation:landscape) and (min-width:550px) and (max-height:540px){
+ body.training .routework:not(.stride-video-work) .routevisual .stride-bike-pilot-media{
+  --stride-land-pose:min(50dvh,var(--stride-fit-frame,212px),50cqw);
+  container-type:inline-size;
+ }
+ body.training .routework:not(.stride-video-work) .routevisual .stride-bike-pilot-media>.stride-mannequin-track{
+  width:var(--stride-land-pose)!important;
+ }
+ body.training .routework:not(.stride-video-work) .routevisual .stride-bike-pilot-media .stride-mannequin-frame{
+  height:var(--stride-land-pose)!important;max-height:none!important;
+ }
+ body.training .routework:not(.stride-video-work) .routevisual .stride-bike-pilot-media .stride-bike-pilot-fixed{
+  width:min(100%,calc(var(--stride-land-pose) * 1.82 + clamp(16px,3vw,30px)));
+ }
+ body.training .routework:not(.stride-video-work) .routevisual .stride-bike-pilot-media .stride-bike-pilot-side{
+  width:calc(100cqh * .41)!important;height:calc(100cqh + 28px)!important;
+  grid-template-rows:100cqh 28px;
+ }
+ body.training .routework:not(.stride-video-work) .routevisual .stride-bike-pilot-media .stride-bike-pilot-side svg{
+  width:100%!important;height:100cqh!important;max-height:none!important;
+ }
+ body.training .routework:not(.stride-video-work) .routevisual .stride-bike-pilot-media+.stride-avatar-preview-controls{
+  height:28px;min-height:28px;
+ }
+ body.training .routework:not(.stride-video-work) .routevisual .stride-bike-pilot-media .stride-avatar-pose,
+ #strideLargeViewer .slv-stage .stride-avatar-pose{height:100%!important;max-height:none!important}
+ #strideBikePilotZones .stride-zone-modal-content .stride-bike-pilot-pair svg{
+  height:min(350px,calc(100dvh - 106px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)))!important;max-height:none!important;
+ }
+ #strideBikePilotZones .stride-zone-modal-content:has(.stride-zone-phase-picker) .stride-bike-pilot-pair svg{
+  height:min(300px,calc(100dvh - 162px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)))!important;
+ }
+}
+
+/* Keep both save options visible when the session feedback is opened sideways. */
+@media (orientation:landscape) and (min-width:550px) and (max-height:540px){
+ body #feedbackdialog[open]{
+  display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));
+  align-content:start;align-items:end;gap:6px clamp(6px,1.35vw,14px);
+  padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))!important;
+  overflow:auto;overscroll-behavior:contain;
+ }
+ #feedbackdialog h2,#feedbackdialog>p,#feedbackdialog>.stride-feedback-actions{grid-column:1/-1;margin:0!important}
+ #feedbackdialog h2{font-size:clamp(18px,3vw,26px)!important;line-height:1.16}
+ #feedbackdialog>p{font-size:12px;line-height:1.2}
+ #feedbackdialog>label{display:grid!important;grid-column:span 2;justify-self:stretch;width:100%;min-width:0;margin:0!important;gap:2px;align-items:stretch;font-size:12px;line-height:1.2}
+ #feedbackdialog>label.stride-feedback-comment{grid-column:1/-1}
+ #feedbackdialog>label.stride-feedback-reason,#feedbackdialog:has(.stride-feedback-reason)>label.stride-feedback-comment{grid-column:span 3}
+ #feedbackdialog>label :is(select,textarea){
+  width:100%!important;min-width:0!important;min-height:44px!important;margin:0!important;padding:5px 8px!important;font-size:16px!important;
+ }
+ #feedbackdialog #fn{height:48px!important;resize:none;overflow-y:auto}
+ #feedbackdialog .stride-feedback-actions{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+ #feedbackdialog .stride-feedback-actions button{
+  height:auto;min-width:0;min-height:44px;margin:0!important;padding:4px 7px!important;font-size:clamp(12px,2.1vw,16px)!important;line-height:1.15;white-space:normal;
+ }
+}
+
+
+/* Lift the artwork in landscape and use the free width alongside progress. */
+@media (orientation:landscape) and (min-width:550px) and (max-height:540px){
+ body.training .routework:not(.stride-video-work):has(.stride-bike-pilot-media){
+  grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+  grid-template-areas:"head head" "progress remaining" "visual controls" "instruction controls";
+  grid-template-rows:auto auto auto auto;align-content:start;
+ }
+ body.training .routework:not(.stride-video-work):has(.stride-bike-pilot-media)>.routeprogress,
+ body.training .routework:not(.stride-video-work):has(.stride-bike-pilot-media)>.stride-remaining{align-self:center}
+ body.training .routework:not(.stride-video-work):has(.stride-bike-pilot-media) .routeinstruction{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(118px,1fr);
+  grid-template-areas:"category help" "title help";grid-auto-rows:auto;align-items:center;gap:0 6px;
+ }
+ body.training .routework:not(.stride-video-work):has(.stride-bike-pilot-media) .routeinstruction>small{grid-area:category}
+ body.training .routework:not(.stride-video-work):has(.stride-bike-pilot-media) .routeinstruction>h2{grid-area:title;overflow-wrap:anywhere}
+ body.training .routework:not(.stride-video-work):has(.stride-bike-pilot-media) .routeinstruction>.routehelp{grid-area:help;gap:4px}
+ body.training .routework:has(.stride-bike-pilot-media) .routeinstruction .routehelp button{font-size:.72rem;padding:3px 4px;white-space:nowrap}
+ body.training .routework:has(.stride-bike-pilot-media) .routeinstruction>:is(.coach-inline-note,.stride-busy-return){grid-column:1/-1}
+ body.training .routeconsole .stride-rep-target>small{flex:1 1 auto;min-width:0}
+ body.training .routeconsole .stride-rep-number{white-space:nowrap;overflow-wrap:normal}
+ body.training .routeconsole .stride-rep-value{flex:0 0 auto;min-width:max-content}
+}
+
+/* Home on a sideways phone: a small toolbar, progress left, actions right. */
+@media (orientation:landscape) and (min-width:550px) and (max-height:540px){
+ body[data-page=home] #app>.routehome{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);
+  align-items:start;align-content:start;gap:4px 10px;padding-block:0;
+ }
+ body[data-page=home] .routehome .routebrand{
+  grid-column:1/-1;grid-row:1;align-items:center;grid-template-columns:92px minmax(0,1fr) 92px;
+  min-height:44px;margin:0;
+ }
+ body[data-page=home] .routehome .stride-home-brand{
+  display:flex;flex-direction:row;align-self:center;align-items:baseline;justify-content:center;flex-wrap:wrap;
+  gap:0 6px;padding:0;margin:0;
+ }
+ body[data-page=home] .routehome .stride-home-brand b{font-size:clamp(23px,3.8vw,34px);line-height:1}
+ body[data-page=home] .routehome .stride-home-brand .stride-home-motto{font-size:10px;line-height:1.15}
+ body[data-page=home] .routehome .stride-home-build{width:auto;margin:0}
+ body[data-page=home] .routehome .stride-home-version{font-size:10px}
+ body[data-page=home] .routehome .stride-home-refresh-status{
+  position:static;max-width:170px;font-size:10px;line-height:1.12;white-space:normal;
+ }
+ body[data-page=home] .routehome .stride-home-account{grid-auto-flow:column;gap:4px}
+ body[data-page=home] .routehome .routebrand button{margin:0!important}
+ body[data-page=home] .routehome .routegreeting{grid-column:1;grid-row:2;align-self:start;margin:1px 0;min-width:0}
+ body[data-page=home] #app .routehome .routegreeting h2{
+  margin:2px 0!important;font-size:clamp(17px,3.6vw,27px)!important;line-height:1.1;overflow-wrap:anywhere;
+ }
+ body[data-page=home] .routehome .routegreeting small{font-size:11px}
+ body[data-page=home] .routehome>.stridepower{
+  grid-column:1;grid-row:3/6;height:100%;min-height:110px;align-self:stretch;border-radius:16px;
+ }
+ body[data-page=home] .routehome .stridepower[data-wide-art=ready] .lab-wide-art{
+  width:auto;max-width:82%;height:100%;object-fit:cover;object-position:right bottom;
+ }
+ body[data-page=home] .routehome .stridepower>.powerart{width:62%;height:100%}
+ @container stride-dashboard (min-height:290px){
+  body[data-page=home] .routehome>.stridepower{min-height:145px}
+ }
+ body[data-page=home] .routehome .stridepower .powerinfo{padding:7px 10px}
+ body[data-page=home] .routehome .stridepower .powerpct{font-size:clamp(29px,7dvh,42px);margin:2px 0}
+ body[data-page=home] .routehome .stridepower :is(.powertag,.powersub,.powerstage){font-size:11px;line-height:1.14;margin:2px 0}
+ body[data-page=home] .routehome>.routeprogram{
+  grid-column:2;grid-row:2;min-height:0;margin:0!important;padding:5px 9px!important;border-radius:14px!important;
+ }
+ body[data-page=home] .routehome .routeprogram b{margin:1px 0 2px;font-size:clamp(13px,2.4vw,16px)!important;line-height:1.1;overflow-wrap:anywhere}
+ body[data-page=home] .routehome .routeprogram .programtop strong{font-size:16px;line-height:1}
+ body[data-page=home] .routehome .routeprogram .programtop small,
+ body[data-page=home] .routehome .programnumbers small{font-size:9px!important;line-height:1.1}
+ body[data-page=home] .routehome .programnumbers{margin:0;padding-top:3px;gap:4px}
+ body[data-page=home] .routehome .programnumbers strong{font-size:17px!important;line-height:1.05}
+ body[data-page=home] .routehome .programnumbers em{font-size:11px}
+ body[data-page=home] .routehome>.routequick{grid-column:2;grid-row:3}
+ body[data-page=home] .routehome>.routelaunch{grid-column:2;grid-row:4}
+ body[data-page=home] .routehome>.stride-duration-preview{grid-column:2;grid-row:5;margin:0!important;line-height:1.1;font-size:11px!important;min-height:0}
+ body[data-page=home] .routehome>button:last-child:not(.routeprogram){grid-column:1;grid-row:6;margin:0!important}
+ body[data-page=home] .routehome :is(.routequick,.routelaunch)>:is(button,select){
+  min-width:0;min-height:44px;margin:0!important;padding:3px 6px!important;font-size:clamp(12px,2.08vw,16px)!important;line-height:1.12;
+ }
+ body[data-page=home] .routehome :is(.routequick,.routelaunch){gap:4px}
+ body:not(.training):is([data-page=home],[data-page=journey],[data-page=stats],[data-page=history],[data-page=health],[data-page=body]) nav{padding-top:2px!important}
+ body:not(.training):is([data-page=home],[data-page=journey],[data-page=stats],[data-page=history],[data-page=health],[data-page=body]) nav button{
+  display:flex!important;flex-direction:row!important;align-items:center;justify-content:center;
+  gap:5px;min-height:44px;margin:0!important;padding:3px!important;font-size:17px!important;
+ }
+ body:not(.training):is([data-page=home],[data-page=journey],[data-page=stats],[data-page=history],[data-page=health],[data-page=body]) nav button :is(svg,i){margin:0!important}
+}
+@media (orientation:landscape) and (min-width:550px) and (max-height:540px){
+ body:not(.training):is([data-page=home],[data-page=journey],[data-page=stats],[data-page=history],[data-page=health],[data-page=body]){
+  padding-block: max(6px,env(safe-area-inset-top)) 0!important;
+ }
+ body:not(.training) :is(#app[data-route],#app) .routehead{
+  gap:8px;margin:0 0 7px;
+ }
+ body:not(.training) #app .routehead h2{font-size:clamp(18px,3.8vw,25px);line-height:1.04}
+ body:not(.training) #app .routehead :is(p,small){margin:1px 0 0;line-height:1.1;font-size:12px}
+ body:not(.training):is([data-page=home],[data-page=journey],[data-page=stats],[data-page=history],[data-page=health],[data-page=body]) nav{
+  flex:0 0 auto!important;align-self:stretch;min-height:44px;
+  margin:0 auto!important;padding:2px 4px max(5px,env(safe-area-inset-bottom))!important;
+  border-radius:14px 14px 0 0!important;
+ }
+ body:not(.training):is([data-page=home],[data-page=journey],[data-page=stats],[data-page=history],[data-page=health],[data-page=body]) nav button span{font-size:17px!important;line-height:1}
+}
+
+/* iOS can briefly reuse the portrait notch inset after a second rotation.
+   In phone landscape the cutout is on the side; keep the horizontal and
+   bottom safe areas intact and let the actual viewport size drive layout. */
+@media (orientation:landscape) and (min-width:550px) and (max-height:540px){
+ :root{--stride-landscape-top:8px}
+ html body[data-page]:is(.training,:not(.training)){padding-top:var(--stride-landscape-top)!important}
+ body.training dialog[open]:not(.stride-quick-modal),
+ body :is(#strideLargeViewer,#strideBikePilotZones,#feedbackdialog)[open]{
+  padding-top:var(--stride-landscape-top)!important;
+ }
+ #strideBikePilotZones .stride-zone-modal-content .stride-bike-pilot-pair svg{
+  height:min(350px,calc(100dvh - 106px - var(--stride-landscape-top) - env(safe-area-inset-bottom,0px)))!important;
+ }
+ #strideBikePilotZones .stride-zone-modal-content:has(.stride-zone-phase-picker) .stride-bike-pilot-pair svg{
+  height:min(300px,calc(100dvh - 162px - var(--stride-landscape-top) - env(safe-area-inset-bottom,0px)))!important;
+ }
+}
+
+/* The installed iPhone app may briefly retain the landscape top inset
+   when turning back upright. Reserve space for its visible status bar. */
+@media (orientation:portrait){
+ html[data-stride-ios-portrait-bar]{--stride-portrait-status-floor:20px;--stride-portrait-status-ceiling:24px}
+ html[data-stride-ios-portrait-bar=tall]{--stride-portrait-status-floor:47px;--stride-portrait-status-ceiling:62px}
+ html[data-stride-ios-portrait-bar] body[data-page],
+ html[data-stride-ios-portrait-bar] body.training dialog[open]:not(.stride-quick-modal),
+ html[data-stride-ios-portrait-bar] body :is(#strideLargeViewer,#strideBikePilotZones,#machineviewer,#feedbackdialog)[open]{
+  padding-top:max(8px,calc(clamp(var(--stride-portrait-status-floor),env(safe-area-inset-top,0px),var(--stride-portrait-status-ceiling)) - var(--stride-native-status-space,0px)))!important;
+ }
+}
+
+/* Align the two dashboard columns as a single composition in landscape. */
+@media (orientation:landscape) and (min-width:550px) and (max-height:540px){
+ body[data-page=home] #app>.routehome{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body[data-page=home] .routehome .routegreeting{
+  grid-column:1/-1;grid-row:2;display:flex;flex-direction:row-reverse;justify-content:space-between;
+  align-items:baseline;gap:6px 12px;flex-wrap:wrap;margin:0;
+ }
+ body[data-page=home] .routehome>.stridepower{grid-row:3/7;justify-self:stretch}
+ body[data-page=home] .routehome:not(:has(>.stride-duration-preview:not(:empty)))>.stridepower{grid-row:3/6}
+ body[data-page=home] .routehome>.routeprogram{grid-row:3}
+ body[data-page=home] .routehome>.routequick{grid-row:4}
+ body[data-page=home] .routehome>.routelaunch{grid-row:5}
+ body[data-page=home] .routehome>.stride-duration-preview{grid-row:6}
+ body[data-page=home] .routehome>.stride-duration-preview:empty{display:none}
+ body[data-page=home] .routehome>button:last-child:not(.routeprogram){grid-row:7}
+}
+
+/* Use authored font sizes on rotation, without disabling pinch zoom. */
+html,body{ -webkit-text-size-adjust:100%;text-size-adjust:100% }
+.stride-secondary-body,.stride-secondary-footer{display:contents}
+@media (orientation:landscape) and (min-width:550px) and (max-height:540px){
+ html body dialog:is(#profilepicker,#createprofile,#goaldialog,#dashsettings,#inventorydialog,#gymCreateDialog,#strideGymManage,#strideConfirmGym,#strideEquipmentDialog)[open]{
+  position:fixed;inset:0;margin:auto!important;
+  width:min(calc(100% - max(12px,env(safe-area-inset-left)) - max(12px,env(safe-area-inset-right))),1000px)!important;
+  max-width:none!important;height:auto;max-height:calc(100dvh - max(6px,env(safe-area-inset-bottom)) - 6px)!important;
+  display:flex!important;flex-direction:column;justify-content:flex-start;gap:4px;
+  padding:8px 12px!important;overflow:hidden!important;box-sizing:border-box;
+ }
+ dialog[data-stride-secondary-watching]>h2{
+  margin:0!important;font-size:clamp(18px,3vw,24px)!important;line-height:1.13;
+  flex:0 0 auto;overflow-wrap:anywhere;outline:none;
+ }
+ dialog[data-stride-secondary-watching]>.stride-secondary-body{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;align-items:start;
+  flex:1 1 auto;min-height:0;gap:5px 10px;overflow:auto;overscroll-behavior:contain;
+  padding:1px 3px 4px 1px;scroll-padding-block:5px;
+ }
+ .stride-secondary-body>*{grid-column:1/-1;min-width:0;max-width:100%;overflow-wrap:anywhere}
+ .stride-secondary-body>:is(label,button){grid-column:auto}
+ .stride-secondary-body :is(p,small,label,legend,summary){margin:0!important;font-size:13px;line-height:1.22}
+ .stride-secondary-body label{display:grid;gap:3px;min-width:0}
+ .stride-secondary-body :is(input:not([type=checkbox],[type=radio]),select,textarea){
+  width:100%!important;min-width:0;max-width:100%;min-height:44px;
+  margin:2px 0!important;padding:5px 8px!important;font-size:16px!important;
+ }
+ .stride-secondary-body :is(input[type=checkbox],input[type=radio]){
+  display:inline-block;width:19px!important;height:19px;min-height:0;margin:0 4px 0 0!important;vertical-align:middle;
+ }
+ .stride-secondary-body fieldset{margin:0;min-width:0;padding:5px 8px}
+ .stride-secondary-body fieldset label:has(input:is([type=checkbox],[type=radio])){display:block!important;padding:4px 0}
+ .stride-secondary-body button,.stride-secondary-footer button{min-height:44px;margin:0!important;padding:4px 7px!important;font-size:14px!important;line-height:1.13;white-space:normal}
+ .stride-secondary-footer{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;flex:0 0 auto;padding-top:4px}
+ #goaldialog .stride-secondary-body>:is(#goaltext,#aibutton),#goaldialog .stride-secondary-body>label:has(#focus,#secondaryPicker){grid-column:1/-1}
+ #goaldialog #goaltext{height:clamp(62px,22dvh,100px)}
+ #inventorydialog .stride-secondary-body>div{max-height:none!important;overflow:visible!important}
+ #inventorydialog .stride-secondary-body>div>div{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,.72fr);gap:5px 10px;padding-block:2px!important}
+ #inventorydialog .stride-secondary-body>div>div>b{min-width:0;font-size:14px;overflow-wrap:anywhere}
+ :is(#createprofile,#profilepicker) .stride-secondary-body>.profileavatar{width:48px;height:48px;margin:0 auto}
+}
+@media (orientation:portrait){
+ body:not(.training) dialog[data-stride-secondary-watching]>.stride-secondary-footer>button:last-child{margin-top:auto}
+ #goaldialog label:has(input[type=checkbox]){min-height:32px}
+ #goaldialog input[type=checkbox]{display:inline-block;width:20px!important;height:20px;min-height:0;margin:0 6px 0 0!important;vertical-align:middle}
+}
+
+/* Séance ponctuelle : mêmes commandes que la séance du programme. */
+.stride-once-check{display:flex;align-items:center;gap:.45rem}
+.stride-once-check input[type=checkbox]{inline-size:1.15rem;block-size:1.15rem;min-block-size:0;flex:none}
+.stride-once-actions{display:flex;flex-wrap:wrap;gap:.45rem}
+.stride-once-badge{align-self:flex-start;border:1px solid currentColor;border-radius:.5rem;padding:.1rem .35rem;font-size:.73rem}
+.stride-once-program>span{display:grid;gap:.28rem}
+.stride-once-entry{margin-block:.35rem .7rem}
+.stride-once-fields{display:contents}
+@media (orientation:landscape) and (max-height:540px){
+ html body #strideOnceDialog[open]{
+  box-sizing:border-box;position:fixed;inset:0;margin:auto!important;
+  width:min(calc(100% - max(12px,env(safe-area-inset-left)) - max(12px,env(safe-area-inset-right))),1000px)!important;
+  min-width:0!important;max-width:none!important;height:auto!important;max-height:calc(100dvh - max(6px,env(safe-area-inset-bottom)) - 6px)!important;
+  display:flex!important;flex-direction:column;justify-content:flex-start;gap:6px;padding:8px 12px!important;overflow:hidden!important;
+ }
+ #strideOnceDialog>h2{flex:none;margin:0;font-size:clamp(18px,3vw,24px);line-height:1.13}
+ #strideOnceDialog .stride-once-fields{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;align-items:start;
+  flex:1 1 auto;min-height:0;gap:6px 12px;overflow:auto;overscroll-behavior:contain;
+  padding:2px 3px 4px;scroll-padding-block:3px;
+ }
+ #strideOnceDialog .stride-once-fields>*{min-width:0;margin:0}
+ #strideOnceDialog .stride-once-fields>:is(p,button,label:has(textarea)){grid-column:1/-1}
+ #strideOnceDialog .stride-once-fields :is(label,p){font-size:.875rem;line-height:1.25}
+ #strideOnceDialog .stride-once-fields :is(select,textarea){
+  min-width:0;min-height:44px;width:100%;margin:2px 0 0;padding:5px 8px;font-size:16px;
+ }
+ #strideOnceDialog .stride-once-fields>.stride-once-check{margin:0;min-height:36px}
+ #strideOnceDialog .stride-once-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;flex:none}
+ #strideOnceDialog :is(.stride-once-actions button,#onceAI){width:100%;min-height:44px;margin:0;padding:5px 8px;font-size:.875rem;line-height:1.15}
+}
+#strideOnceDialog #onceNotes,#strideOnceDialog #onceAI{box-sizing:border-box;width:100%}
+#strideOnceDialog #onceAI{margin-block:0 .4rem}
+#strideOnceDialog #onceStatus:not([hidden]){font-size:.875rem;line-height:1.35;margin-block:.1rem .5rem}
+#strideOnceDialog .stride-once-check{margin-block:.45rem}
+
+/* Only the native mannequin image differs from the shared Demo frame. */
+.stride-mannequin-with-zones .stride-mannequin-frame{--stride-pose-ratio:1}
+.stride-mannequin-with-zones .stride-mannequin-frame>img{width:100%;height:100%;max-height:100%;object-fit:contain}
+.stride-mannequin-with-zones:not(.routevisual *) .stride-avatar-preview-controls:not(:has(.stride-mannequin-dots)){display:none!important}
+
+/* The two approved seated bicycle photos are very wide with empty margins.
+   Fill the agreed frame without clipping the athlete or the equipment. */
+body.training .routevisual .stride-mannequin-with-zones[data-exercise-key="bike"] .stride-mannequin-frame>img{
+ transform:scale(1.64);transform-origin:54% 50%;
+}
+
+/* Compact look-ahead; the series counter remains on the current exercise. */
+.routepause .stride-rest-upcoming{width:min(100%,520px);box-sizing:border-box;margin:0 auto;text-align:left}
+.stride-rest-upcoming .stride-rest-photo{width:64px;min-width:64px;height:53px}
+.stride-rest-upcoming>div{line-height:1.15}
+.stride-rest-upcoming small{font-weight:750;margin-bottom:3px}
+@media (orientation:landscape) and (min-width:550px){
+ .routepause.stride-gym-pause:has(>.stride-rest-upcoming){grid-template-areas:"upcoming upcoming" "timer next" "actions actions";min-height:0}
+ .routepause .routenext.stride-rest-upcoming{grid-area:upcoming;justify-self:center}
+}
+@media (max-height:620px) and (orientation:portrait){
+ .routepause.stride-gym-pause:has(>.stride-rest-upcoming){gap:6px;padding-block:6px}
+ .routepause:has(>.stride-rest-upcoming) .stride-rest-next{padding:7px}
+}
+
+/* Keep account feedback available on the dashboard without displacing an exercise. */
+body.training #onestride-account-status{display:none!important}
+body.training #app:has(> :is(.routework:not(.stride-video-work),.routepause.stride-gym-pause)){
+ scrollbar-width:none;
+}
+body.training #app:has(> :is(.routework:not(.stride-video-work),.routepause.stride-gym-pause))::-webkit-scrollbar{display:none}
+@media (orientation:portrait) and (max-height:745px){
+ body.training .routework:not(.stride-video-work){gap:4px!important}
+ body.training .routework .routeprogress{margin-block:0!important}
+ body.training .routework .stride-remaining{margin:0!important;padding:0!important;line-height:1.04}
+ body.training .routeinstruction{
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-areas:"category help" "title help";gap:2px 6px;align-items:center;
+ }
+ body.training .routeinstruction>small{grid-area:category;margin:0!important;justify-self:start}
+ body.training .routeinstruction>h2{grid-area:title;font-size:clamp(16px,5vw,24px)!important;line-height:1.05;margin:0!important;overflow-wrap:anywhere}
+ body.training .routeinstruction>.routehelp{grid-area:help;display:flex;gap:4px}
+ body.training .routeinstruction>.routehelp button{
+  margin:0!important;width:auto!important;flex:1 1 0;min-width:0;min-height:44px;
+  padding:4px 2px!important;font-size:clamp(10px,2.95vw,13px)!important;line-height:1.15;
+ }
+ body.training .routeinstruction>:is(.coach-inline-note,.stride-busy-return){grid-column:1/-1}
+ body.training .routework .routeconsole{
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:end;padding:6px;gap:4px;border-radius:16px;
+ }
+ body.training .routeconsole>:not(.stride-effort-feel):not(.primary){grid-column:1/-1}
+ body.training .routeconsole>:is(.stride-effort-feel,.primary){width:100%;margin:0!important}
+ body.training .routeconsole>.primary{min-height:44px;font-size:clamp(12px,3.8vw,16px)!important;padding:4px!important;white-space:normal;line-height:1.12}
+ body.training .routeconsole>.stride-effort-feel>select{min-height:44px;font-size:.95rem;margin:0!important}
+ body.training .routeconsole :is(.routevalues,.stride-target-grid,.stride-quick-actions){margin:0!important}
+ body.training .routeconsole .stride-target-box{padding-block:3px}
+ body.training .routeconsole .stride-quick-actions button{margin:0!important;min-height:44px;font-size:clamp(10px,2.95vw,13px)!important}
+ body.training .routeconsole .stride-quick-actions svg{width:17px!important;height:17px!important}
+ body.training .routeconsole :is(#strideCardioClock,.stride-cardio-clock){font-size:clamp(36px,12vw,58px);line-height:1.02;padding:0}
+ body.training .routeconsole>.coach-inline-note{
+  display:flex;align-items:center;justify-content:space-between;gap:5px;
+  padding:0 6px;min-height:44px;margin:0!important;font-size:.78rem;line-height:1.15;
+ }
+ body.training .routeconsole>.coach-inline-note button{flex:none;padding:0 7px;min-height:44px;margin:0!important;font-size:.76rem}
+}
+
+/* Only when a later exercise exists. The series reminder stays below the clock. */
+body.training .routepause.stride-gym-pause:has(>.stride-rest-upcoming){
+ justify-content:stretch;
+}
+body.training .routepause .routenext.stride-rest-upcoming{
+ align-self:start;justify-self:center;gap:8px;
+ margin:0 auto;padding:5px 8px;min-height:0;
+ border-radius:16px;
+}
+body.training .routepause .stride-rest-upcoming .stride-rest-photo{
+ position:relative;display:grid;place-items:center;
+ width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+ flex:none;border-radius:10px;
+}
+body.training .routepause .stride-rest-upcoming .stride-rest-photo :is(img,svg){max-width:100%;max-height:100%}
+body.training .routepause .stride-rest-upcoming small{
+ margin:0 0 2px;font-size:clamp(10px,2.7vw,12px)!important;
+ font-weight:750;line-height:1.13;
+}
+body.training .routepause .stride-rest-upcoming b{
+ display:block;font-size:clamp(13px,3.8vw,16px)!important;line-height:1.15;
+}
+@media (orientation:portrait), (max-width:549px){
+ body.training .routepause.stride-gym-pause:has(>.stride-rest-upcoming){
+  display:grid;grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"upcoming" "timer" "next" "actions" ".";
+  grid-template-rows:auto minmax(min-content,1fr) auto auto minmax(0,.6fr);
+  align-items:center;gap:8px;padding-block:4px 0;
+ }
+ body.training .routepause:has(>.stride-rest-upcoming)>.stride-rest-upcoming{grid-area:upcoming}
+ body.training .routepause:has(>.stride-rest-upcoming)>.stride-pause-timer{grid-area:timer}
+ body.training .routepause:has(>.stride-rest-upcoming)>.stride-rest-next:not(.stride-rest-upcoming){grid-area:next}
+ body.training .routepause:has(>.stride-rest-upcoming)>.stride-pause-actions{grid-area:actions}
+}
+@media (orientation:landscape) and (min-width:550px){
+ body.training .routepause.stride-gym-pause:has(>.stride-rest-upcoming){
+  grid-template-rows:auto minmax(min-content,1fr) auto;align-content:stretch;
+ }
+}
