@@ -17,7 +17,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -338,6 +338,43 @@ jobs:
           
           console.log('PASS byte identity: stock sharing, saving, safety and prescription functions. Candidate HTML only.');
           JS
+      - name: Intégrer la parité des séances validée (1.2.24 r84)
+        shell: bash
+        run: |
+          set -euo pipefail
+          ( cd site && sha256sum --check <<'R83_CHECKSUMS'
+          9052c160995db1893e4ddd17da03fc895fe5140f3787db5c37c996c877a59c02  BUILD_REVISION
+          9d645ef4f78e6492539fe822721f5c6e5d2e28734e0b02fb4dab270912dd3270  CHANGELOG.md
+          246b82376b3d8d6ec04a7c1866ac13662246ef31a7ff03434752d1aacaf68cc7  VERSION
+          1c992d3f8e0e7d442f35b70ffc38a3bda4aa78267526b1100c5f7a664a6e7923  index.html
+          2ffa71038872406c647437ed0a14746ddce2efbad639edb02e7e2e75fdc26747  release-history.json
+          27d56043698e1212dd60a1f7f9e67a80a5bcc17ae323080e1bc1972c266a4d6b  stride-session-ui.27d56043698e.js
+          3b73e08123c1f8b9152ec126975e1ccc987be8f555c7a7e8b229dbee8f774cc3  stride-session-ui.3b73e08123c1.js
+          7c1ddae78177965b5bf4c17afa94369404146ebe17e798d8a4d5e06442fdb9b8  stride-session-ui.7c1ddae78177.js
+          e4fd0ed1f1feb0d5f55e9c869f02876e8c5a17ffe546e7254c12810c1b938d3f  stride-session-ui.css
+          27d56043698e1212dd60a1f7f9e67a80a5bcc17ae323080e1bc1972c266a4d6b  stride-session-ui.js
+          1a27e0d98fba1cae636cd195f08f7af247e6cc5d47a397f80333d73c343003c9  sw.js
+          R83_CHECKSUMS
+          )
+          ( cd site && find . -type f -print0 | sort -z | xargs -0 sha256sum ) > /tmp/onestride-r83-sums
+          node release/pilot/session-parity-r84.cjs site
+          node release/pilot/session-policy-r84.cjs site
+          ( cd site && find . -type f -print0 | sort -z | xargs -0 sha256sum ) > /tmp/onestride-r84-sums
+          python3 - <<'PY'
+          from pathlib import Path
+          def read(p): return {line[66:]:line[:64] for line in Path(p).read_text().splitlines()}
+          a,b=read('/tmp/onestride-r83-sums'),read('/tmp/onestride-r84-sums')
+          changed={k for k in a.keys()|b.keys() if a.get(k)!=b.get(k)}
+          expected={'./index.html','./sw.js','./VERSION','./BUILD_REVISION','./CHANGELOG.md','./release-history.json','./stride-session-ui.css','./stride-session-ui.r84.js'}
+          assert changed == expected, changed
+          print('PASS: all other files identical, including accounts, sharing, stock coach script and approved artwork')
+          PY
+          node release/pilot/personal-index-test.cjs site
+          node release/pilot/coach-recovery-r84.cjs site
+          node release/pilot/coach-bonus-r84.cjs site
+          npm install --no-save playwright
+          npx playwright install chromium
+          NODE_PATH="$PWD/node_modules" node release/pilot/session-parity-r84-browser.cjs site
       - name: Configurer Pages
         uses: actions/configure-pages@v5
       - name: Charger uniquement le site officiel

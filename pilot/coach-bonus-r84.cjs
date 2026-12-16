@@ -1,0 +1,23 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const h=fs.readFileSync(path.join(process.argv[2]||path.resolve(__dirname,'..'),'index.html'),'utf8');
+const extract=n=>h.match(new RegExp('function '+n+'\\([^\\n]*\\)\\{[\\s\\S]*?\\n\\}'))[0];
+const src=['strideBonusCatalogMatches','strideBonusSessionSets','strideEndBonusCandidates','strideBonusSlots','strideRestInsertSlots'].map(extract).join('\n');
+const run=new Function(src+`
+const E=Object.fromEntries(['anchor','a','b','c','d1','e','f','g','x','hinge'].map(k=>[k,[k,['f','g'].includes(k)?'Dos':k==='x'?'Pectoraux':'Fessiers']]));
+const ms={anchor:'glutes',a:'glutes',b:'glutes',c:'glutes',d1:'glutes',e:'glutes',f:'back',g:'back',x:'chest',hinge:'hamstrings'};
+const a={plan:['anchor'],originalPlan:['anchor'],programId:'p',logs:Array.from({length:4},()=>({k:'anchor',status:'complete',reps:10,feel:'normal'})),prescription:{anchor:{sets:4}},strideBonusAddedCount:12,strideRestInserted:['one','two']};
+const d={program:{id:'p',focus:'glutes',secondary:['back']}};
+const goalMuscles={glutes:['glutes'],back:['back'],chest:['chest']},strideBonusGroups={glutes:1,back:1,chest:1};
+const equipmentDeps={},strideQaOrdinaryVolumeToken={};let restricted=false,blocked=false,absent=new Set();
+const strideBonusEligible=()=>!blocked,strideAtHome=()=>false,muscleFor=k=>ms[k],strideUsesEffortClock=()=>false,strideRestComplementScores=()=>()=>0,strideRestKnownProgramKeys=()=>['anchor','f'],strideRestComplementFamily=k=>['a','b'].includes(k)?'same':k,exercisePresent=()=>true,safeAvailable=k=>!absent.has(k)&&(!restricted||E[k][1]!=='Fessiers'),strideCompound=()=>false;
+const externalExposure=()=>({muscles:[],hard:false}),recentMuscles=()=>new Set(['glutes']),weeklyCounts=()=>({glutes:99}),strideSeriesLogged=()=>true,muscleCredits=k=>({[ms[k]]:1}),hardFatigue=()=>false,readinessState=()=>({factor:1}),eventContext=()=>({factor:1}),strideSeriesMinutes=()=>5;
+const plannedSets=()=>3,goalCap=()=>12;
+const strideSeriesBudget=(p,[k],now,o)=>o.strideOrdinaryVolume===strideQaOrdinaryVolumeToken?[{k,sets:1,rest:60,reps:'10'}]:[];
+const list=(group)=>strideEndBonusCandidates(a,group,[],null,{});
+const first=list('program');const outside=list('glutes');const categoryExact=strideBonusCatalogMatches('hinge','glutes')&&!strideBonusCatalogMatches('hinge','legs');const slots=[strideBonusSlots(a),strideRestInsertSlots(a)];const joint=strideEndBonusCandidates(a,'glutes',outside.slice(0,4),outside[4].k,{});absent.add('a');const material=list('glutes');absent.clear();a.plan.push(...outside.map(x=>x.k));const next=list('glutes');a.plan=['anchor'];restricted=true;const fallback=list('program');const forbidden=list('glutes');blocked=true;const stop=list('program');const log=(k,n)=>Array.from({length:n},()=>({k,status:'complete',reps:10,feel:'normal'}));
+const sample=(counts,prescribed={},skips=[])=>strideBonusSessionSets({plan:Object.keys(counts),logs:Object.entries(counts).flatMap(([k,n])=>log(k,n)),prescription:Object.fromEntries(Object.entries(prescribed).map(([k,sets])=>[k,{sets}])),skips},'a',d.program);
+const doseCases=[sample({a:4,b:4,c:4},{a:3,b:3,c:3}),sample({a:2,b:2,c:3}),sample({a:3,b:3,c:8}),sample({a:4,b:1},{a:4,b:3}),sample({a:2,b:4}),sample({},{a:2}),strideBonusSessionSets({plan:['a'],logs:[],prescription:{a:{sets:2}}},'b',d.program),sample({}),sample({a:4,b:1},{a:4,b:1},['b'])];
+return {first,outside,fallback,forbidden,stop,categoryExact,slots,joint,material,next,doseCases};
+`);
+const r=run();assert.equal(r.first.length,5);assert(r.first.every(x=>x.advisory&&x.sets===4&&['a','b','c','d1','e'].includes(x.k)));assert.equal(r.outside.length,5);assert(r.categoryExact);assert.deepEqual(r.slots,[79,79]);assert.equal(r.joint.length,1);assert(!r.material.some(x=>x.k==='a'));assert.deepEqual(r.next.map(x=>x.k),['hinge']);assert.deepEqual(r.fallback.map(x=>x.k),['f','g']);assert.deepEqual(r.forbidden,[]);assert.deepEqual(r.stop,[]);assert(r.outside.every(x=>x.sets===4));assert.deepEqual(r.doseCases,[4,2,3,4,2,3,2,3,4]);console.log('BONUS-001: five selectable variants, exact category, repeated additions, material, programme fallback and safety OK');
