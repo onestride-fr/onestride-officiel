@@ -1,15 +1,15 @@
-name: R84 - extraire la base officielle pour la recette isolée
+name: R84 - recette isolée du portage officiel
 on:
   push:
     branches: [release/r84-session-parity]
-    paths: ['.github/workflows/r84-candidate.yml']
+    paths: ['.github/workflows/r84-candidate.yml', 'pilot/session-parity-r84.cjs', 'pilot/session-parity-r84-browser.cjs']
 permissions:
-  contents: write
+  contents: read
   actions: read
 jobs:
-  baseline:
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v6
       - uses: actions/download-artifact@v4
@@ -18,23 +18,38 @@ jobs:
           run-id: 49677461956
           github-token: ${{ github.token }}
           path: published
-      - name: Extract verified public release files
+      - name: Apply exact patch to published r83 and verify unchanged files
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p /tmp/r83 qa/r84-baseline
-          tar -xf published/artifact.tar -C /tmp/r83
-          test "$(cat /tmp/r83/VERSION)" = '1.2.23'
-          test "$(cat /tmp/r83/BUILD_REVISION)" = 'r83'
-          for f in index.html sw.js VERSION BUILD_REVISION CHANGELOG.md release-history.json stride-session-ui.css; do
-            cp "/tmp/r83/$f" qa/r84-baseline/
-          done
-          for f in /tmp/r83/stride-session-ui.*.js /tmp/r83/stride-session-ui.js; do
-            if test -f "$f"; then cp "$f" qa/r84-baseline/; fi
-          done
-          sha256sum qa/r84-baseline/* > qa/r84-baseline/SHA256SUMS
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add qa/r84-baseline
-          git commit -m 'QA: snapshot exact du site officiel 1.2.23 r83 publié'
-          git push origin HEAD:release/r84-session-parity
+          mkdir site
+          tar -xf published/artifact.tar -C site
+          ( cd site && find . -type f -print0 | sort -z | xargs -0 sha256sum ) > /tmp/r83-sums
+          node pilot/session-parity-r84.cjs site
+          ( cd site && find . -type f -print0 | sort -z | xargs -0 sha256sum ) > /tmp/r84-sums
+          python3 - <<'PY'
+          from pathlib import Path
+          def read(p): return {line[66:]:line[:64] for line in Path(p).read_text().splitlines()}
+          a,b=read('/tmp/r83-sums'),read('/tmp/r84-sums')
+          changed={k for k in a.keys()|b.keys() if a.get(k)!=b.get(k)}
+          expected={'./index.html','./sw.js','./VERSION','./BUILD_REVISION','./CHANGELOG.md','./release-history.json','./stride-session-ui.css','./stride-session-ui.r84.js'}
+          assert changed == expected, changed
+          print('PASS: all other files identical, including accounts, sharing, stock coach script and approved artwork')
+          PY
+          node pilot/personal-index-test.cjs site
+      - name: Install browser test runner
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+      - name: Run recovery, bonuses, resets and layout tests
+        run: node pilot/session-parity-r84-browser.cjs site
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r84-validation-only
+          path: |
+            site/index.html
+            site/sw.js
+            site/stride-session-ui.css
+            site/stride-session-ui.r84.js
+            site/VERSION
+            site/BUILD_REVISION
