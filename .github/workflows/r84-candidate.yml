@@ -1,0 +1,40 @@
+name: R84 - extraire la base officielle pour la recette isolée
+on:
+  push:
+    branches: [release/r84-session-parity]
+    paths: ['.github/workflows/r84-candidate.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with:
+          name: pages-49677461956-2
+          run-id: 49677461956
+          github-token: ${{ github.token }}
+          path: published
+      - name: Extract verified public release files
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/r83 qa/r84-baseline
+          tar -xf published/artifact.tar -C /tmp/r83
+          test "$(cat /tmp/r83/VERSION)" = '1.2.23'
+          test "$(cat /tmp/r83/BUILD_REVISION)" = 'r83'
+          for f in index.html sw.js VERSION BUILD_REVISION CHANGELOG.md release-history.json stride-session-ui.css; do
+            cp "/tmp/r83/$f" qa/r84-baseline/
+          done
+          for f in /tmp/r83/stride-session-ui.*.js /tmp/r83/stride-session-ui.js; do
+            if test -f "$f"; then cp "$f" qa/r84-baseline/; fi
+          done
+          sha256sum qa/r84-baseline/* > qa/r84-baseline/SHA256SUMS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qa/r84-baseline
+          git commit -m 'QA: snapshot exact du site officiel 1.2.23 r83 publié'
+          git push origin HEAD:release/r84-session-parity
